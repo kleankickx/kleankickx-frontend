@@ -11,6 +11,8 @@ import api from '../api';
 import { trackEvent } from '../utils/analytics';
 import { useCartNotice } from '../components/CartNotice';
 import { useCartDrawer } from '../components/CartDrawer';
+import useCreditBalance, { daysUntil } from '../hooks/useCreditBalance';
+import { SIGNUP_CREDIT_LABEL } from '../config/offers';
 
 
 const fadeInUp = {
@@ -211,8 +213,9 @@ const Services = () => {
         console.log('Sorted services:', sorted);
         
         if (mounted) {
-          setServices(servicesWithSavings);
-          setSortedServices(sorted);
+          // The free sign-up Klean is replaced by sign-up credit; never list it.
+          setServices(servicesWithSavings.filter((s) => !s.is_free_signup_service));
+          setSortedServices(sorted.filter((s) => !s.is_free_signup_service));
         }
         
         if (mounted && isAuthenticated && !user?.free_signup_service_used) {
@@ -248,8 +251,8 @@ const Services = () => {
                 return a.price - b.price;
               });
               
-              setServices(publicServices);
-              setSortedServices(sortedPublicServices);
+              setServices(publicServices.filter((s) => !s.is_free_signup_service));
+              setSortedServices(sortedPublicServices.filter((s) => !s.is_free_signup_service));
             }
           } catch (fallbackErr) {
             if (mounted && !axios.isCancel(fallbackErr)) {
@@ -440,28 +443,29 @@ const handleAddToCart = async (service) => {
     );
   };
 
-  // Free first-Klean note under the header
+  // Sign-up credit note under the header: the offer for visitors, the balance for customers.
+  const credit = useCreditBalance();
   const renderFreeServiceBanner = () => {
-    const freeServiceStatus = getUserFreeServiceStatus();
-    const freeService = services.find((s) => s.is_free_signup_service);
-    if (isAuthenticated && freeServiceStatus.hasUsed) {
-      return <p className="kksv-note">You've used your free <b>{freeServiceStatus.serviceName}</b>. Thanks for coming back.</p>;
-    }
-    if (!freeService) return null;
-    if (isAuthenticated) {
+    if (!isAuthenticated) {
       return (
         <div className="kksv-offer">
-          <div><p className="kksv-eyebrow">For you</p><b>Your first Klean is free</b><span>Add your free {freeService.name} to the cart. One per account.</span></div>
-          <button type="button" className="kksv-btn go" onClick={() => serviceCardRefs.current[freeService.id]?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>Claim it <span className="ar" aria-hidden="true">→</span></button>
+          <div><p className="kksv-eyebrow">New here?</p><b>Get {SIGNUP_CREDIT_LABEL} credit</b><span>Create an account and {SIGNUP_CREDIT_LABEL} lands in your account for any Klean. Use it within 30 days.</span></div>
+          <Link to="/auth/register" className="kksv-btn go">Sign up <span className="ar" aria-hidden="true">→</span></Link>
         </div>
       );
     }
-    return (
-      <div className="kksv-offer">
-        <div><p className="kksv-eyebrow">New here?</p><b>First Klean free</b><span>Create an account and your first {freeService.name} is on us.</span></div>
-        <Link to="/auth/register" className="kksv-btn go">Sign up <span className="ar" aria-hidden="true">→</span></Link>
-      </div>
-    );
+    if (credit?.balance > 0) {
+      const days = daysUntil(credit.expiresAt);
+      return (
+        <div className="kksv-offer">
+          <div><p className="kksv-eyebrow">For you</p><b>₵{credit.balance.toFixed(0)} credit ready</b><span>Switch it on at checkout. It covers your Kleans{days != null ? `, and ${days <= 1 ? 'expires today' : `expires in ${days} days`}` : ''}.</span></div>
+        </div>
+      );
+    }
+    if (credit?.pending) {
+      return <p className="kksv-note">Verify your email and your <b>{SIGNUP_CREDIT_LABEL} sign-up credit</b> lands in your account.</p>;
+    }
+    return null;
   };
 
   const renderServiceCard = (service) => {

@@ -134,6 +134,19 @@ export const trackOrderPurchase = (order, source = 'order_page') => {
 
   const value = parseFloat(order.total_amount ?? order.total ?? 0) || 0;
   const shipping = (parseFloat(order.delivery_cost) || 0) + (parseFloat(order.pickup_cost) || 0);
+  const credit = parseFloat(order.credit_applied) || 0;
+
+  // Sign-up credit used on this order: its own event, so credit cost and use can be
+  // reported in GA4 alongside the revenue that came with it.
+  if (credit > 0) {
+    trackEvent('use_signup_credit', {
+      transaction_id: String(order.reference_code),
+      currency: 'GHS',
+      value: credit,
+      source,
+      transport_type: 'beacon',
+    });
+  }
 
   if (value <= 0) {
     trackEvent('claim_free_klean', {
@@ -155,7 +168,7 @@ export const trackOrderPurchase = (order, source = 'order_page') => {
     items: items.length ? items : [{ item_id: 'order', item_name: 'KleanKickx order', price: value, quantity: 1 }],
     payment_type: order.payment_method || 'paystack',
     shipping,
-    coupon,
+    coupon: coupon || (credit > 0 ? 'SIGNUP_CREDIT' : null),
   });
   if (ok) markSent(order.reference_code);
   return ok;

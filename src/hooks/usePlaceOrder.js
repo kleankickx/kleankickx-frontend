@@ -202,6 +202,8 @@ export const usePlaceOrder = (
                 phone_number: phoneNumber,
                 discounts_applied: appliedDiscounts,
                 is_self_handled: isSelfHandled,
+                // The server works out how much credit to take; this only says the customer wants it.
+                use_credit: Boolean(summary.useCredit),
             };
             
             if (!isSelfHandled) {

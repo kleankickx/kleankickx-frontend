@@ -28,6 +28,7 @@ const OrderSummaryCard = ({
   redeemedPointsDiscount,
   redeemedPointsDiscountAmount,
   promoDiscountAmount,
+  creditAmount = 0,
   deliveryFee,
   pickupFee,
   useSame,
@@ -36,7 +37,7 @@ const OrderSummaryCard = ({
   isSelfHandled = false,
   bare = false,
 }) => {
-  const hasDiscount = canUseSignup || canUseReferral || canUseRedeemedPoints || promoDiscountAmount > 0;
+  const hasDiscount = canUseSignup || canUseReferral || canUseRedeemedPoints || promoDiscountAmount > 0 || creditAmount > 0;
   const itemCount = cart.reduce((n, item) => n + (item.quantity || 0), 0);
   const pickupValue = useSame ? deliveryFee : pickupFee;
   const fee = (value) => (value ? money(value) : 'Add address');
@@ -72,6 +73,10 @@ const OrderSummaryCard = ({
           appliedPromotion.is_public === false
             ? <Row tone="g" label={`Code ${appliedPromotion.code}`} value={`−${money(promoDiscountAmount)}`} note={`${Number(appliedPromotion.discount_percentage)}% off your Kleans`} />
             : <Row tone="g" label="Promotion" value={`−${money(promoDiscountAmount)}`} note={`${appliedPromotion.discount_percentage}% off today`} />
+        )}
+
+        {creditAmount > 0 && (
+          <Row tone="g" label="Sign-up credit" value={`−${money(creditAmount)}`} note="Covers Kleans, not pickup or delivery" />
         )}
 
         {isSelfHandled ? (

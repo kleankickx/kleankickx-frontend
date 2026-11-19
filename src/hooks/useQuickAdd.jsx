@@ -22,28 +22,16 @@ export default function useQuickAdd() {
     if (!service) return;
     const { id, name, price, is_free_signup_service: isFree } = service;
 
-    // Free first Standard Klean: needs an account, one per account (same rules as Services.jsx)
+    // The free sign-up Klean is retired (replaced by sign-up credit); send people to sign up instead.
     if (isFree) {
-      if (!isAuthenticated) {
-        navigate('/auth/register', {
-          state: { from: location.pathname, message: `Sign up to claim your free ${name}.`, highlightServiceId: id },
-        });
-        return;
-      }
-      if (user?.free_signup_service_used) {
-        toast.info('You have already used your free Standard Klean.');
-        return;
-      }
+      navigate(isAuthenticated ? '/services' : '/auth/register', { state: { from: location.pathname } });
+      return;
     }
 
     setAddingId(id);
     try {
-      if (isFree) {
-        await addToCart(id, 1, { name, price });
-      } else {
-        await addToCart(id, 1, { id, name, price, service_type: service.service_type });
-      }
-      showAdded({ id, name: isFree ? `Free ${name}` : name, price: isFree ? 0 : price, image: service.image });
+      await addToCart(id, 1, { id, name, price, service_type: service.service_type });
+      showAdded({ id, name, price, image: service.image });
     } catch (err) {
       console.error('Quick add failed:', err);
       toast.error('Could not add that to your cart. Please try again.');

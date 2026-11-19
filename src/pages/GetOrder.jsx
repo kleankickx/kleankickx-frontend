@@ -282,6 +282,7 @@ const GetOrder = () => {
     // What vouchers / the free signup offer paid for (their items are stored at GHS 0)
     const coverage = order?.coverage;
     const isCovered = Boolean(coverage?.has_voucher || coverage?.has_free_item);
+    const creditUsed = parseFloat(coverage?.credit_total || order?.credit_applied || 0);
     const cancelled = order?.status === 'CANCELLED';
     const status = orderStatus(order?.status, order?.is_self_handled);
 
@@ -291,7 +292,7 @@ const GetOrder = () => {
         FAILED: ['Failed', 'bad'],
         REFUNDED: ['Refunded', 'done'],
         PARTIAL_REFUND: ['Partly refunded', 'done'],
-        COVERED: [coverage?.has_voucher ? 'Paid with voucher' : 'Free', 'live'],
+        COVERED: [coverage?.has_voucher ? 'Paid with voucher' : creditUsed > 0 && !coverage?.has_free_item ? 'Paid with credit' : 'Free', 'live'],
     }[s?.toUpperCase()] || ['N/A', 'done']);
 
     const items = order?.items || [];
@@ -491,6 +492,7 @@ const GetOrder = () => {
                                 {order.is_self_handled && <span className="kkd-tag">Drop-off &amp; collect</span>}
                                 {coverage?.has_voucher && <span className="kkd-tag g">Voucher</span>}
                                 {coverage?.has_free_item && <span className="kkd-tag a">Free signup service</span>}
+                                {creditUsed > 0 && <span className="kkd-tag g">Sign-up credit</span>}
                             </div>
                         )}
                     </div>
@@ -605,6 +607,9 @@ const GetOrder = () => {
                                     <Row k="Subtotal" v={cedi(isCovered ? coverage.items_value : (order.subtotal || order.total))} />
                                     {coverage?.has_voucher && (
                                         <Row tone="g" k={`Voucher${coverage.voucher_codes?.length ? ` (${coverage.voucher_codes.join(', ')})` : ''}`} v={`−${cedi(coverage.voucher_total)}`} />
+                                    )}
+                                    {creditUsed > 0 && (
+                                        <Row tone="g" k="Sign-up credit" v={`−${cedi(creditUsed)}`} />
                                     )}
                                     {coverage?.has_free_item && (
                                         <Row tone="a" k="Free signup service" v={parseFloat(coverage.free_total) > 0 ? `−${cedi(coverage.free_total)}` : 'Free'} />
