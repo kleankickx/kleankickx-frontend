@@ -9,6 +9,7 @@ import api from '../api';
 import { trackOrderPurchase } from '../utils/analytics';
 import OrderStatusStepper from '../components/OrderStatusStepper';
 import PairPhotos from '../components/PairPhotos';
+import WorkshopPanel from '../components/WorkshopPanel';
 import { orderStatus, STATUS_TAG_CSS } from '../utils/orderStatus';
 
 const ease = [0.77, 0, 0.18, 1];
@@ -354,6 +355,13 @@ const GetOrder = () => {
                 .kkd-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
                 .kkd-card-head h2{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:30px;line-height:1}
                 .kkd-card-head span{font-size:13px;color:var(--muted)}
+                .kkd-damage{margin-top:16px;padding:14px;background:#FFF6DC;color:#6B4E00}
+                .kkd-damage p{margin:0}
+                .kkd-damage-note{margin-top:6px!important;font-size:13.5px}
+                .kkd-damage-act{display:flex;gap:10px;margin-top:12px}
+                .kkd-stages{list-style:none;margin:16px 0;padding:0}
+                .kkd-stages li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+                .kkd-stages b{color:var(--green)}
 
                 .kkd-items{list-style:none;margin:0;padding:0}
                 .kkd-item{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -557,6 +565,9 @@ const GetOrder = () => {
                                         </ul>
                                     </section>
                                 )}
+
+                                {/* FooseTrak: where each pair is, damage to approve, the before/after report */}
+                                <WorkshopPanel reference={order.reference_code} />
 
                                 {/* Customer's photo of each pair (record of condition) */}
                                 <PairPhotos order={order} />

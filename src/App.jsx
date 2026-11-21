@@ -16,6 +16,8 @@ import Home from './pages/Home';
 import Impact from './pages/Impact';
 import ChangePassword from './pages/ChangePassword';
 import AccountProfile from './pages/AccountProfile';
+import OrderReport from './pages/OrderReport';
+import HeroPage from './pages/HeroPage';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import Promotions from './pages/Promotions';
@@ -278,6 +280,22 @@ const AppContent = () => {
             element={
               <ProtectedRoute>
                 <GetOrder />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/orders/:orderReferenceCode/report"
+            element={
+              <ProtectedRoute>
+                <OrderReport />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/account/hero"
+            element={
+              <ProtectedRoute>
+                <HeroPage />
               </ProtectedRoute>
             }
           />
