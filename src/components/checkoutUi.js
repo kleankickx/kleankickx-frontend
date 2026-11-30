@@ -207,13 +207,6 @@ export const CHECKOUT_CSS = `
   .kkco-credit-txt strong{font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
   .kkco-credit-txt small{font-size:13px;color:var(--muted);line-height:1.4}
   .kkco-credit-txt small b{color:var(--amber);font-weight:600}
-  .kkco-switch{position:relative;flex:none;width:48px;height:28px}
-  .kkco-switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-  .kkco-switch span{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .2s}
-  .kkco-switch span::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s var(--spring,ease)}
-  .kkco-switch input:checked+span{background:var(--green)}
-  .kkco-switch input:checked+span::after{transform:translateX(20px)}
-  .kkco-switch input:focus-visible+span{outline:3px solid var(--green);outline-offset:3px}
   .kkco-promo-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
   .kkco-promo-toggle span{font-size:20px;line-height:1;transition:transform .3s var(--spring)}
   .kkco-promo-toggle:hover span{transform:rotate(90deg);color:var(--green)}
