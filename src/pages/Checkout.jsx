@@ -1,3 +1,4 @@
+import { PICKUP_DELIVERY_ENABLED } from '../config/checkoutConfig';
 import { useState, useEffect, useContext, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
@@ -81,7 +82,8 @@ const Checkout = () => {
   const [availablePromotions, setAvailablePromotions] = useState([]);
   const [appliedPromotion, setAppliedPromotion] = useState(null);
   const [activeInput, setActiveInput] = useState(null);
-  const [isSelfHandled, setIsSelfHandled] = useState(false);
+  // Drop-off only while pickup & delivery is paused (see checkoutConfig).
+  const [isSelfHandled, setIsSelfHandled] = useState(!PICKUP_DELIVERY_ENABLED);
   const [checkingPendingOrder, setCheckingPendingOrder] = useState(false);
   // Store credit (the GHS 50 sign-up credit). On by default when there is some.
   const [credit, setCredit] = useState({ balance: 0, expiresAt: null });

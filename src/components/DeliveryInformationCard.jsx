@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { toast } from 'react-toastify';
 import PlaceAutoCompleteElementWrapper from './PlaceAutoCompleteElementWrapper';
 import { card, cardBody } from './checkoutUi';
+import { PICKUP_DELIVERY_ENABLED, STUDIO } from '../config/checkoutConfig';
 
 // One of the two ways to get sneakers to us
 const MethodOption = ({ selected, onSelect, title, description, badge }) => (
@@ -20,7 +21,8 @@ const DeliveryInformationCard = (props) => {
       props.handlePlaceSelect(null, 'pickup', true);
       props.handlePlaceSelect(null, 'delivery', true);
       props.setUseSame(false);
-      toast.info('Drop-off selected. No pickup or delivery fees will be charged.');
+      // Only when the customer switches; drop-off is the default while pickup is paused.
+      if (PICKUP_DELIVERY_ENABLED) toast.info('Drop-off selected. No pickup or delivery fees will be charged.');
     }
   }, [props.isSelfHandled]);
 
@@ -32,6 +34,27 @@ const DeliveryInformationCard = (props) => {
           <p className="kkco-sub">How should your sneakers get to us and back?</p>
         </div>
 
+        {!PICKUP_DELIVERY_ENABLED ? (
+          <div className="kkco-note warn" style={{ marginTop: 4 }} role="note">
+            <p style={{ margin: 0 }}>
+              <strong>Pickup &amp; delivery is paused for now.</strong> Here&apos;s how to get your sneakers to us:
+            </p>
+            <ul style={{ gridTemplateColumns: '1fr' }}>
+              {/* One span per item: the note's list items are flex rows */}
+              <li><span>
+                <strong>We arrange a Yango or Uber pickup:</strong> call{' '}
+                <a href={STUDIO.tel}><strong>{STUDIO.phone}</strong></a> or{' '}
+                <a href={STUDIO.whatsapp} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.
+              </span></li>
+              <li><span>
+                <strong>Send them with Yango or Uber</strong> to our studio:{' '}
+                <a href={STUDIO.maps} target="_blank" rel="noopener noreferrer">{STUDIO.address}</a>.
+              </span></li>
+              <li><span><strong>Or drop them off yourself</strong> at the studio. No pickup or delivery fees.</span></li>
+            </ul>
+            <p style={{ margin: '8px 0 0' }}>Place your order below and we&apos;ll have it ready for when your sneakers arrive.</p>
+          </div>
+        ) : (
         <div role="radiogroup" aria-label="Pickup method" className="kkco-opts">
           <MethodOption
             selected={!props.isSelfHandled}
@@ -47,6 +70,7 @@ const DeliveryInformationCard = (props) => {
             badge="No pickup or delivery fees"
           />
         </div>
+        )}
 
         {!props.isSelfHandled ? (
           <div style={{ marginTop: 24, display: 'grid', gap: 20 }}>
@@ -102,7 +126,7 @@ const DeliveryInformationCard = (props) => {
               </div>
             )}
           </div>
-        ) : (
+        ) : PICKUP_DELIVERY_ENABLED && (
           <div className="kkco-note" style={{ marginTop: 24 }}>
             Drop off your sneakers at our <strong>Achimota Golf Hills studio</strong> (search "KleanKickx" on Google Maps).
             Check our opening hours before you head out.
