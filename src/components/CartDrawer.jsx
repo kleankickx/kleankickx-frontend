@@ -10,6 +10,9 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CartContext } from '../context/CartContext';
 import { trackBeginCheckout, trackEvent } from '../utils/analytics';
+import useCreditBalance from '../hooks/useCreditBalance';
+import { AuthContext } from '../context/AuthContext';
+import { SIGNUP_CREDIT_LABEL } from '../config/offers';
 import api from '../api';
 import useQuickAdd from '../hooks/useQuickAdd';
 import { prepareCartPhoto, photoSrc } from '../utils/cartPhoto';
@@ -263,6 +266,8 @@ export const CartPanel = ({ onNavigate, inDrawer = false }) => {
   const count = items.reduce((n, i) => n + (Number(i.quantity) || 1), 0);
   const pairs = items.reduce((n, i) => n + pairsOf(i), 0);
   const subtotal = Number(cartMeta?.total) || 0;
+  const credit = useCreditBalance();
+  const { isAuthenticated } = useContext(AuthContext);
 
   const go = (to) => { onNavigate?.(); navigate(to); };
   const checkout = () => { trackBeginCheckout(items, subtotal); go('/checkout'); };
@@ -305,6 +310,12 @@ export const CartPanel = ({ onNavigate, inDrawer = false }) => {
           </div>
           <Rolling value={money(subtotal)} className="kkc-total-n" />
         </div>
+        {credit?.balance > 0 && (
+          <p className="kkc-credit"><b>₵{credit.balance.toFixed(0)} credit</b> ready to use at checkout</p>
+        )}
+        {!isAuthenticated && (
+          <p className="kkc-credit"><b>{SIGNUP_CREDIT_LABEL} credit</b> when you sign up, for any Klean</p>
+        )}
         <p className="kkc-note">Discounts, pickup and delivery are added at checkout. Pay by Mobile Money or card.</p>
         <button type="button" className="kkc-btn go wide" onClick={checkout}>
           Checkout <span className="ar" aria-hidden="true">→</span>
@@ -380,6 +391,8 @@ const CartStyles = () => (
 
     .kkc-foot{padding:20px 24px 22px;border-top:2px solid var(--ink);background:var(--card);display:flex;flex-direction:column;gap:12px}
     .kkc-total{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+    .kkc-credit{margin:12px 0 0;padding:10px 12px;background:var(--tint);color:var(--ink);font-size:14px;border-radius:2px}
+    .kkc-credit b{color:var(--green)}
     .kkc-sub{margin:4px 0 0;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
     .kkc-total-n{font-family:var(--display);font-size:56px;line-height:.9}
     .kkc-note{margin:0;font-size:13px;line-height:1.4;color:var(--muted)}

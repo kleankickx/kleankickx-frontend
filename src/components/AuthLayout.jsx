@@ -10,7 +10,7 @@ import { EyeIcon, EyeSlashIcon } from '@heroicons/react/24/outline';
 
 const SWIFT = [0.77, 0, 0.18, 1];
 const PERKS = [
-  'Your first Standard Klean is free',
+  '₵50 credit when you sign up',
   'Pickup and delivery across Accra',
   'Pay by Mobile Money or card',
 ];

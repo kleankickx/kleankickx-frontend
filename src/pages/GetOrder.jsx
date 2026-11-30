@@ -9,6 +9,7 @@ import api from '../api';
 import { trackOrderPurchase } from '../utils/analytics';
 import OrderStatusStepper from '../components/OrderStatusStepper';
 import PairPhotos from '../components/PairPhotos';
+import WorkshopPanel from '../components/WorkshopPanel';
 import { orderStatus, STATUS_TAG_CSS } from '../utils/orderStatus';
 
 const ease = [0.77, 0, 0.18, 1];
@@ -282,6 +283,7 @@ const GetOrder = () => {
     // What vouchers / the free signup offer paid for (their items are stored at GHS 0)
     const coverage = order?.coverage;
     const isCovered = Boolean(coverage?.has_voucher || coverage?.has_free_item);
+    const creditUsed = parseFloat(coverage?.credit_total || order?.credit_applied || 0);
     const cancelled = order?.status === 'CANCELLED';
     const status = orderStatus(order?.status, order?.is_self_handled);
 
@@ -291,7 +293,7 @@ const GetOrder = () => {
         FAILED: ['Failed', 'bad'],
         REFUNDED: ['Refunded', 'done'],
         PARTIAL_REFUND: ['Partly refunded', 'done'],
-        COVERED: [coverage?.has_voucher ? 'Paid with voucher' : 'Free', 'live'],
+        COVERED: [coverage?.has_voucher ? 'Paid with voucher' : creditUsed > 0 && !coverage?.has_free_item ? 'Paid with credit' : 'Free', 'live'],
     }[s?.toUpperCase()] || ['N/A', 'done']);
 
     const items = order?.items || [];
@@ -353,6 +355,13 @@ const GetOrder = () => {
                 .kkd-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
                 .kkd-card-head h2{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:30px;line-height:1}
                 .kkd-card-head span{font-size:13px;color:var(--muted)}
+                .kkd-damage{margin-top:16px;padding:14px;background:#FFF6DC;color:#6B4E00}
+                .kkd-damage p{margin:0}
+                .kkd-damage-note{margin-top:6px!important;font-size:13.5px}
+                .kkd-damage-act{display:flex;gap:10px;margin-top:12px}
+                .kkd-stages{list-style:none;margin:16px 0;padding:0}
+                .kkd-stages li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+                .kkd-stages b{color:var(--green)}
 
                 .kkd-items{list-style:none;margin:0;padding:0}
                 .kkd-item{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -491,6 +500,7 @@ const GetOrder = () => {
                                 {order.is_self_handled && <span className="kkd-tag">Drop-off &amp; collect</span>}
                                 {coverage?.has_voucher && <span className="kkd-tag g">Voucher</span>}
                                 {coverage?.has_free_item && <span className="kkd-tag a">Free signup service</span>}
+                                {creditUsed > 0 && <span className="kkd-tag g">Sign-up credit</span>}
                             </div>
                         )}
                     </div>
@@ -556,6 +566,9 @@ const GetOrder = () => {
                                     </section>
                                 )}
 
+                                {/* FooseTrak: where each pair is, damage to approve, the before/after report */}
+                                <WorkshopPanel reference={order.reference_code} />
+
                                 {/* Customer's photo of each pair (record of condition) */}
                                 <PairPhotos order={order} />
 
@@ -605,6 +618,9 @@ const GetOrder = () => {
                                     <Row k="Subtotal" v={cedi(isCovered ? coverage.items_value : (order.subtotal || order.total))} />
                                     {coverage?.has_voucher && (
                                         <Row tone="g" k={`Voucher${coverage.voucher_codes?.length ? ` (${coverage.voucher_codes.join(', ')})` : ''}`} v={`−${cedi(coverage.voucher_total)}`} />
+                                    )}
+                                    {creditUsed > 0 && (
+                                        <Row tone="g" k="Sign-up credit" v={`−${cedi(creditUsed)}`} />
                                     )}
                                     {coverage?.has_free_item && (
                                         <Row tone="a" k="Free signup service" v={parseFloat(coverage.free_total) > 0 ? `−${cedi(coverage.free_total)}` : 'Free'} />
