@@ -111,7 +111,6 @@ export default function OrderReport() {
       <div className="kkr-wrap">
         <Link className="kkr-back" to={`/orders/${orderReferenceCode}`}>← Order {orderReferenceCode}</Link>
         <header className="kkr-top">
-          <p className="kkr-eyebrow">Your Klean report</p>
           <h1>Before and after</h1>
           {report && <p>{report.co2e_kg} kg CO2e kept out of the air because {report.pairs.length === 1 ? 'this pair stays' : 'these pairs stay'} in use. Scores are estimates from photos.</p>}
         </header>

@@ -27,7 +27,6 @@ export default function HeroPage() {
         <Link className="kkac-back" to="/orders"><span aria-hidden="true">←</span> Orders</Link>
         <header className="kkac-hero">
           <div>
-            <p className="kkac-eyebrow">Climate hero</p>
             <h1>Every Klean counts</h1>
             <p className="sub">Each pair you Klean, trade in or donate gets a second life and keeps 6.2 kg CO2e out of the air. Climb from Sole Sidekick to Climate Superhero.</p>
           </div>
