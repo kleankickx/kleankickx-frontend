@@ -28,11 +28,10 @@ export default function CreditBox({ balance, expiresAt, applied, on, onChange })
             {expiry && <> · <b>{expiry}</b></>}
           </small>
         </span>
-        <span className="kkco-switch">
-          <input id="kkco-credit-switch" type="checkbox" role="switch" checked={on}
-            onChange={(e) => onChange(e.target.checked)} aria-label={`Use ${money(balance)} credit`} />
-          <span aria-hidden="true" />
-        </span>
+        {/* Same square toggle as "Deliver to the same address" */}
+        <input id="kkco-credit-switch" type="checkbox" role="switch" className="sr-only" checked={on}
+          onChange={(e) => onChange(e.target.checked)} aria-label={`Use ${money(balance)} credit`} />
+        <span className="kkco-toggle" aria-hidden="true" />
       </label>
     </div>
   );
