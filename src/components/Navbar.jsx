@@ -337,7 +337,11 @@ const Navbar = () => {
                       .kkam{position:absolute;right:0;top:100%;padding-top:10px;z-index:50;font-family:"League Spartan",system-ui,sans-serif;
                         animation:kkamIn .28s cubic-bezier(.77,0,.18,1)}
                       @keyframes kkamIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-                      .kkam-panel{width:300px;background:#F7F9F6;color:#0A0B0A;border:2px solid #0A0B0A;box-shadow:0 30px 60px -34px rgba(10,11,10,.55)}
+                      .kkam-panel{width:300px;background:#F7F9F6;color:#0A0B0A;border:2px solid #0A0B0A;box-shadow:0 30px 60px -34px rgba(10,11,10,.55);
+                        display:flex;flex-direction:column;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px)}
+                      /* Short windows: name stays at the top, Log out at the bottom, the links scroll between */
+                      .kkam-panel > .kkam-head,.kkam-panel > .kkam-more,.kkam-panel > .kkam-out{flex:none}
+                      .kkam-main{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
                       .kkam-head{display:block;width:100%;padding:18px 20px 14px;border:0;border-bottom:2px solid #0A0B0A;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .2s}
                       .kkam-head:hover{background:#fff}
                       .kkam-head:hover .kkam-name{color:#1A7A1A}
