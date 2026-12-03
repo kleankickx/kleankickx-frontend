@@ -1,5 +1,6 @@
 // src/pages/AccountProfile.jsx
-// Account details: name and phone (editable), email and sign-in, referral code.
+// Account dashboard: overview tiles and recent orders, then name and phone (editable),
+// email and sign-in, referral code.
 import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
@@ -8,10 +9,16 @@ import api from '../api';
 import { AuthContext } from '../context/AuthContext';
 import Footer from '../components/Footer';
 import { ACCOUNT_CSS, firstError } from '../components/AccountShell';
+import AccountOverview, { OVERVIEW_CSS } from '../components/AccountOverview';
 
 const GH_PHONE = /^(233|0)?(20|24|25|26|27|28|29|30|50|54|55|56|57|59)[0-9]{7}$/;
 const validPhone = (v) => !v || GH_PHONE.test(String(v).replace(/\D/g, ''));
 const formatDate = (d) => (d ? new Date(d).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '—');
+
+const EXTRA_CSS = `
+  .kkac-sec{margin:44px 0 0;padding-bottom:12px;border-bottom:2px solid var(--ink);font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,4vw,42px);line-height:1}
+  .kkac .kkac-sec + .kkac-grid,.kkac .kkac-sec + .kkac-card{margin-top:22px}
+`;
 
 export default function AccountProfile() {
   const { refreshUserData } = useContext(AuthContext);
@@ -92,16 +99,19 @@ export default function AccountProfile() {
 
   return (
     <div className="kkac">
-      <style>{ACCOUNT_CSS}</style>
+      <style>{ACCOUNT_CSS + OVERVIEW_CSS + EXTRA_CSS}</style>
       <div className="kkac-wrap">
         <header className="kkac-hero" style={{ paddingTop: 44 }}>
           <div>
-            <h1>Account details</h1>
-            <p className="sub">Your name and phone number, how you sign in, and your referral code.</p>
+            <h1>{profile?.first_name ? `Hi, ${profile.first_name}` : 'Your account'}</h1>
+            <p className="sub">Your orders, credit and impact at a glance. Your details are further down.</p>
           </div>
           {profile && <span className="kkac-ini" aria-hidden="true">{initials}</span>}
         </header>
 
+        <AccountOverview />
+
+        <h2 className="kkac-sec">Account details</h2>
         {failed ? (
           <div className="kkac-card" style={{ marginTop: 26, textAlign: 'center', padding: '48px 22px' }} role="alert">
             <p style={{ margin: '0 0 16px', color: 'var(--muted)' }}>We couldn't load your account details.</p>
