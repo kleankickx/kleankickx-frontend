@@ -18,14 +18,25 @@ export function useOrderWorkshop(reference) {
   return { data, error, reload: load };
 }
 
-export function useHero() {
+// { hero, error, reload }: error is true when the hero couldn't be loaded.
+export function useHeroStatus() {
   const [hero, setHero] = useState(null);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let alive = true;
-    api.get('/api/workshop/hero/').then(({ data }) => alive && setHero(data)).catch(() => alive && setHero(null));
+    setError(false);
+    api.get('/api/workshop/hero/')
+      .then(({ data }) => { if (alive) setHero(data); })
+      .catch(() => { if (alive) { setHero(null); setError(true); } });
     return () => { alive = false; };
-  }, []);
-  return hero;
+  }, [attempt]);
+  const reload = useCallback(() => setAttempt((n) => n + 1), []);
+  return { hero, error, reload };
+}
+
+export function useHero() {
+  return useHeroStatus().hero;
 }
 
 export const STAGE_LABEL = {
