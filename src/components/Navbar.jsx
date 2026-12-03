@@ -193,7 +193,7 @@ const Navbar = () => {
     { to: '/account/hero', label: 'Climate hero', hint: 'Your level, shields and CO2e' },
     { to: '/account/vouchers', label: 'Vouchers', hint: 'Vouchers you bought or were given' },
     { to: '/referral-dashboard', label: 'Referrals', hint: 'Invite friends, earn rewards' },
-    { to: '/account', label: 'Account details', hint: 'Name, phone and password' },
+    { to: '/account', label: 'Account', hint: 'Overview, your details and password' },
   ];
   const accountExtras = [
     { to: '/redeem', label: 'Redeem a voucher' },
