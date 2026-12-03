@@ -1,8 +1,8 @@
 // src/pages/AccountProfile.jsx
 // Account dashboard: overview tiles and recent orders, then name and phone (editable),
 // email and sign-in, referral code.
-import React, { useContext, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { AnimatePresence, motion } from 'framer-motion';
 import api from '../api';
@@ -18,6 +18,13 @@ const formatDate = (d) => (d ? new Date(d).toLocaleDateString('en-US', { month: 
 const EXTRA_CSS = `
   .kkac-sec{margin:44px 0 0;padding-bottom:12px;border-bottom:2px solid var(--ink);font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,4vw,42px);line-height:1}
   .kkac .kkac-sec + .kkac-grid,.kkac .kkac-sec + .kkac-card{margin-top:22px}
+  .kkac-sec{scroll-margin-top:96px}
+  .kkac-sec:focus{outline:none}
+  .kkac-top{display:flex;align-items:center;gap:12px;flex:none}
+  .kkac-jump{height:44px;padding:0 16px;font-size:14px}
+  .kkac-jump .ar{display:inline-block}
+  .kkac-jump:hover:not(:disabled) .ar{transform:translateY(3px)}
+  @media (max-width:560px){.kkac .kkac-hero{flex-wrap:wrap;align-items:flex-start}.kkac-top{width:100%;justify-content:space-between}.kkac-top .kkac-ini{order:-1}}
 `;
 
 export default function AccountProfile() {
@@ -29,6 +36,22 @@ export default function AccountProfile() {
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState(0);
   const [copied, setCopied] = useState(false);
+  const detailsRef = useRef(null);
+  const location = useLocation();
+
+  // Scroll to the details section and move focus there, so the form is one Tab away.
+  const goToDetails = (smooth) => {
+    const el = detailsRef.current;
+    if (!el) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
+    el.focus({ preventScroll: true });
+  };
+  const jumpToDetails = (e) => {
+    e.preventDefault();
+    window.history.replaceState(null, '', '#details');
+    goToDetails(true);
+  };
 
   const load = async () => {
     setFailed(false);
@@ -41,6 +64,14 @@ export default function AccountProfile() {
     }
   };
   useEffect(() => { load(); }, []);
+  useEffect(() => {
+    if (profile && location.hash === '#details') {
+      const t = setTimeout(() => goToDetails(false), 350);
+      return () => clearTimeout(t);
+    }
+    return undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profile, location.hash, location.key]);
 
   const dirty = useMemo(() => profile && (
     form.first_name.trim() !== (profile.first_name || '')
@@ -106,12 +137,17 @@ export default function AccountProfile() {
             <h1>{profile?.first_name ? `Hi, ${profile.first_name}` : 'Your account'}</h1>
             <p className="sub">Your orders, credit and impact at a glance. Your details are further down.</p>
           </div>
-          {profile && <span className="kkac-ini" aria-hidden="true">{initials}</span>}
+          <div className="kkac-top">
+            <a href="#details" className="kkac-btn kkac-jump" onClick={jumpToDetails}>
+              Account details <span className="ar" aria-hidden="true">↓</span>
+            </a>
+            {profile && <span className="kkac-ini" aria-hidden="true">{initials}</span>}
+          </div>
         </header>
 
         <AccountOverview />
 
-        <h2 className="kkac-sec">Account details</h2>
+        <h2 className="kkac-sec" id="details" ref={detailsRef} tabIndex={-1}>Account details</h2>
         {failed ? (
           <div className="kkac-card" style={{ marginTop: 26, textAlign: 'center', padding: '48px 22px' }} role="alert">
             <p style={{ margin: '0 0 16px', color: 'var(--muted)' }}>We couldn't load your account details.</p>

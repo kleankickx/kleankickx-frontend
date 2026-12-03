@@ -196,6 +196,7 @@ const Navbar = () => {
     { to: '/account', label: 'Account', hint: 'Overview, your details and password' },
   ];
   const accountExtras = [
+    { to: '/account#details', label: 'Account details' },
     { to: '/redeem', label: 'Redeem a voucher' },
   ];
 
