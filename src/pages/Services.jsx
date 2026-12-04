@@ -26,7 +26,6 @@ const stagger = {
 };
 
 const Services = () => {
-  const [services, setServices] = useState([]);
   const [sortedServices, setSortedServices] = useState([]);
   const [error, setError] = useState('');
   const [expandedDescriptions, setExpandedDescriptions] = useState({});
@@ -36,12 +35,11 @@ const Services = () => {
   const trackedServices = useRef(new Set());
   
   // Get cart from context
-  const { cart, addToCart } = useContext(CartContext);
+  const { addToCart } = useContext(CartContext);
   const { showAdded } = useCartNotice();
   const { openCart } = useCartDrawer();
   const [loading, setLoading] = useState(true);
   const { user, isAuthenticated, refreshUserData } = useContext(AuthContext);
-  const backendUrl = import.meta.env.VITE_BACKEND_URL || 'http://127.0.0.1:10000';
   const navigate = useNavigate();
   const location = useLocation();
   
@@ -214,7 +212,6 @@ const Services = () => {
         
         if (mounted) {
           // The free sign-up Klean is replaced by sign-up credit; never list it.
-          setServices(servicesWithSavings.filter((s) => !s.is_free_signup_service));
           setSortedServices(sorted.filter((s) => !s.is_free_signup_service));
         }
         
@@ -251,7 +248,6 @@ const Services = () => {
                 return a.price - b.price;
               });
               
-              setServices(publicServices.filter((s) => !s.is_free_signup_service));
               setSortedServices(sortedPublicServices.filter((s) => !s.is_free_signup_service));
             }
           } catch (fallbackErr) {
@@ -398,15 +394,6 @@ const handleAddToCart = async (service) => {
       ...prev,
       [serviceId]: !prev[serviceId]
     }));
-  };
-
-  const scrollToServices = () => {
-    if (servicesSectionRef.current) {
-      servicesSectionRef.current.scrollIntoView({ 
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
   };
 
   const closeAlreadyClaimedModal = () => {
