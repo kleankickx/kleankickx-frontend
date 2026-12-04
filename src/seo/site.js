@@ -37,7 +37,7 @@ export const BUNDLES = [
 ];
 
 export const FAQ = [
-  ['How much does sneaker cleaning cost in Accra?', 'A Standard Klean is ₵50 a pair, Priority Klean (next day) is ₵70 and Deep Klean is ₵80. Bundles: 3 pairs for ₵130, 5 pairs for ₵210, 10 pairs for ₵410. Your first Standard Klean is free when you sign up.'],
+  ['How much does sneaker cleaning cost in Accra?', 'A Standard Klean is ₵50 a pair, Priority Klean (next day) is ₵70 and Deep Klean is ₵80. Bundles: 3 pairs for ₵130, 5 pairs for ₵210, 10 pairs for ₵410. New customers get ₵50 credit when they sign up, enough for a Standard Klean, valid for 30 days.'],
   ['Do you pick up and deliver?', `Yes. We pick up and deliver across Accra, including ${AREAS.join(', ')}. Delivery fees apply. You can also drop off at the studio on 29 Golf Hills St.`],
   ['How long does a Klean take?', 'Standard and Deep Klean take about 72 hours. Priority Klean comes back the next day.'],
   ['How do I pay?', 'Add your services to the cart and pay by Mobile Money or card through Paystack.'],
@@ -72,7 +72,7 @@ export const businessSchema = {
     itemListElement: [
       ...SERVICES.map((s) => offer(s.name, s.price, s.desc)),
       ...BUNDLES.map((b) => offer(b.name, b.price, `Standard Klean for ${b.pairs} pairs.`)),
-      offer('Free first Standard Klean', 0, 'One free Standard Klean when you sign up.'),
+      offer('₵50 sign-up credit', 0, 'New customers get ₵50 credit for any Klean when they sign up. Valid 30 days.'),
     ],
   },
 };
@@ -87,7 +87,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const priceList = () => `
 <h2>Services</h2>
 <ul>${SERVICES.map((s) => `<li><h3>${s.name}</h3><p>₵${s.price} per ${s.unit}. ${esc(s.desc)}</p></li>`).join('')}
-<li><h3>Free first Standard Klean</h3><p>Free when you sign up. One per account.</p></li></ul>
+<li><h3>₵50 sign-up credit</h3><p>New customers get ₵50 to spend on any Klean. Valid 30 days, one per account.</p></li></ul>
 <h2>Bundles</h2>
 <ul>${BUNDLES.map((b) => `<li><h3>${b.name}</h3><p>₵${b.price} for ${b.pairs} pairs (Standard Klean).</p></li>`).join('')}</ul>`;
 const areas = () => `<h2>Pickup and delivery across Accra</h2><ul>${AREAS.map((a) => `<li>${a}</li>`).join('')}</ul>`;
@@ -102,7 +102,7 @@ const faq = () => `<h2>Questions</h2>${FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p
 export const PAGES = {
   '/': {
     title: 'Sneaker Cleaning & Restoration in Accra | KleanKickx',
-    description: 'Sneaker cleaning in Accra from ₵50 a pair. Standard, next-day Priority and Deep Klean, bundles from ₵130, pickup and delivery across Accra. First Standard Klean free.',
+    description: 'Sneaker cleaning in Accra from ₵50 a pair. Standard, next-day Priority and Deep Klean, bundles from ₵130, pickup and delivery across Accra. ₵50 credit when you sign up.',
     schema: [faqSchema],
     body: () => `${nav()}<h1>Sneaker cleaning and restoration in Accra</h1>
 <p>We pick up your sneakers, clean them by hand at our studio on Golf Hills St, and deliver them back. Pay by Mobile Money or card.</p>

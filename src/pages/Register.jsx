@@ -97,7 +97,7 @@ const Register = () => {
       headline="Fresh pairs start here"
       eyebrow="Create your account"
       title="Sign up"
-      subtitle="Book Kleans, track every pair and claim your first Standard Klean free."
+      subtitle="Book Kleans, track every pair and get ₵50 credit for your first Klean."
     >
       {message && <p className="kka-note warn" role="status">{message}</p>}
       {usingReferral && <p className="kka-note" role="status">Referral code applied. Your discount unlocks once you verify your email.</p>}

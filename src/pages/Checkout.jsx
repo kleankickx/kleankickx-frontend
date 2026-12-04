@@ -18,6 +18,8 @@ import REGION_CONFIG from '../utils/regionConfig'
 import PersonalInformationCard from "../components/PersonalInformationCard";
 import PromotionCard from "../components/PromotionCard";
 import PromoCodeBox from "../components/PromoCodeBox";
+import CreditBox from "../components/CreditBox";
+import { trackEvent } from "../utils/analytics";
 import { getSavedPromoCode, clearSavedPromoCode } from "../utils/promoCode";
 import OrderSummaryCard from "../components/OrderSummaryCard";
 import { calculateOrderSummary } from '../utils/calculateOrderSummary'
@@ -83,6 +85,9 @@ const Checkout = () => {
   // Drop-off only while pickup & delivery is paused (see checkoutConfig).
   const [isSelfHandled, setIsSelfHandled] = useState(!PICKUP_DELIVERY_ENABLED);
   const [checkingPendingOrder, setCheckingPendingOrder] = useState(false);
+  // Store credit (the GHS 50 sign-up credit). On by default when there is some.
+  const [credit, setCredit] = useState({ balance: 0, expiresAt: null });
+  const [useCredit, setUseCredit] = useState(true);
 
   // Base URL for backend API
   const baseURL = import.meta.env.VITE_BACKEND_URL || 'http://127.0.0.1:10000';
@@ -108,6 +113,7 @@ const Checkout = () => {
         await fetchRedeemedPointsDiscount();
         await fetchAvailablePromotions();
         await applySavedPromoCode();
+        await fetchCredit();
       } catch (error) {
         console.error("Error during checkout init:", error);
       } finally {
@@ -117,6 +123,15 @@ const Checkout = () => {
 
     init();
   }, []);
+
+  const fetchCredit = async () => {
+    try {
+      const { data } = await api.get('/api/credits/');
+      setCredit({ balance: parseFloat(data.balance) || 0, expiresAt: data.next_expiry });
+    } catch {
+      setCredit({ balance: 0, expiresAt: null }); // checkout works without it
+    }
+  };
 
   // Fetch user discount status
   const fetchUserDiscountStatus = async () => {
@@ -212,6 +227,8 @@ const Checkout = () => {
       referralDiscountUsed,
       redeemedPointsDiscount,
       isSelfHandled,
+      creditBalance: credit.balance,
+      useCredit,
     });
   }, [
     cart, 
@@ -224,12 +241,23 @@ const Checkout = () => {
     signupDiscountUsed, 
     referralDiscountUsed, 
     redeemedPointsDiscount,
-    isSelfHandled
+    isSelfHandled,
+    credit,
+    useCredit
   ]);
 
   // The day's public promotion, if any (applied automatically when no code is in use).
   const publicPromotion = availablePromotions.find((p) => new Date(p.end_date) > new Date() && p.is_active === true) || null;
   const typedCode = appliedPromotion && appliedPromotion.is_public === false ? appliedPromotion : null;
+  const creditBox = (
+    <CreditBox
+      balance={credit.balance}
+      expiresAt={credit.expiresAt}
+      applied={summary?.creditAmount || 0}
+      on={useCredit}
+      onChange={(on) => { setUseCredit(on); trackEvent(on ? 'credit_applied' : 'credit_removed', { value: credit.balance, currency: 'GHS' }); }}
+    />
+  );
   const promoBox = (
     <PromoCodeBox
       appliedCode={typedCode}
@@ -580,7 +608,7 @@ const Checkout = () => {
                       <PromotionCard appliedPromotion={appliedPromotion} />
                     </div>
                   )}
-                  <div className="lg:hidden">{promoBox}</div>
+                  <div className="lg:hidden space-y-4">{creditBox}{promoBox}</div>
 
                   {/* Steps stay mounted (hidden when inactive) so addresses and inputs keep their state */}
                   <div hidden={step !== 0} className={step === 0 ? stepAnimation : ''}>
@@ -705,6 +733,7 @@ const Checkout = () => {
                 {/* Side column on large screens: promotion and order summary on every step */}
                 <aside className="hidden lg:block space-y-4 lg:sticky lg:top-24">
                   {availablePromotions.length > 0 && !typedCode && <PromotionCard appliedPromotion={appliedPromotion} />}
+                  {creditBox}
                   {promoBox}
                   <OrderSummaryCard
                     cart={cart}

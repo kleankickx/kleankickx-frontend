@@ -199,6 +199,14 @@ export const CHECKOUT_CSS = `
 
   /* Promo code */
   .kkco-promo-box{background:#fff;border:1px solid var(--line)}
+  .kkco-credit{background:#fff;border:1px solid var(--line);transition:border-color .2s,background .2s}
+  .kkco-credit.on{background:var(--tint);border-color:var(--green)}
+  .kkco-credit-main{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;cursor:pointer}
+  .kkco-credit-txt{display:grid;gap:2px;min-width:0}
+  .kkco-credit-k{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  .kkco-credit-txt strong{font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
+  .kkco-credit-txt small{font-size:13px;color:var(--muted);line-height:1.4}
+  .kkco-credit-txt small b{color:var(--amber);font-weight:600}
   .kkco-promo-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
   .kkco-promo-toggle span{font-size:20px;line-height:1;transition:transform .3s var(--spring)}
   .kkco-promo-toggle:hover span{transform:rotate(90deg);color:var(--green)}

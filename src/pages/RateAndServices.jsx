@@ -32,7 +32,7 @@ const RateAndServices = () => {
     setError(null);
     try {
       const { data } = await api.get('/api/services/public/');
-      const list = (Array.isArray(data) ? data : []).slice().sort((a, b) => {
+      const list = (Array.isArray(data) ? data : []).filter((s) => !s.is_free_signup_service).sort((a, b) => {
         if (a.is_free_signup_service !== b.is_free_signup_service) return a.is_free_signup_service ? -1 : 1;
         if (isBundle(a) !== isBundle(b)) return isBundle(a) ? 1 : -1;
         return Number(a.price) - Number(b.price);

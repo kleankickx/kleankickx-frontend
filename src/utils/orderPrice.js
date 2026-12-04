@@ -17,12 +17,17 @@ export const orderPrice = (order) => {
     .filter((item) => item.is_voucher_redeem || item.is_free_service)
     .reduce((sum, item) => sum + toNumber(item.full_value), 0);
 
-  const label = total <= 0 ? (voucher ? 'Paid with voucher' : 'Free') : null;
+  const credit = toNumber(order?.credit_applied);
+
+  const label = total <= 0
+    ? (voucher ? 'Paid with voucher' : credit > 0 && !free ? 'Paid with credit' : 'Free')
+    : null;
 
   let was = 0;
-  if (voucher || free) was = total + coveredValue;
+  if (voucher || free) was = total + coveredValue + credit;
   else if (order?.is_discounted) was = toNumber(order.total_before_discount);
+  else if (credit > 0) was = total + credit;
   if (was <= total) was = 0;
 
-  return { total, label, voucher, free, was };
+  return { total, label, voucher, free, credit, was };
 };

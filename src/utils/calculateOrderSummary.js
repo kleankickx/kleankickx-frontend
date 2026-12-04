@@ -10,6 +10,8 @@ export const calculateOrderSummary = ({
   referralDiscountUsed,
   redeemedPointsDiscount,
   isSelfHandled = false, // Add default value
+  creditBalance = 0, // store credit the customer has (e.g. the GHS 50 sign-up credit)
+  useCredit = false, // whether they chose to use it
 }) => {
   // Helper to ensure values are treated as numbers
   const toFloat = (value) => parseFloat(value || 0);
@@ -94,7 +96,13 @@ export const calculateOrderSummary = ({
     redeemedPointsDiscountAmount +
     promoAmount;
 
-  const finalTotal = Math.max(0, totalBeforeDiscounts - totalDiscounts); // Total can't be negative
+  // Store credit pays for Kleans only, after discounts; never pickup or delivery.
+  // The backend applies the same rule and is the source of truth.
+  const kleansLeft = Math.max(0, subtotal - totalDiscounts);
+  const creditAvailable = Math.max(0, toFloat(creditBalance));
+  const creditAmount = useCredit ? Math.min(creditAvailable, kleansLeft) : 0;
+
+  const finalTotal = Math.max(0, totalBeforeDiscounts - totalDiscounts - creditAmount); // Total can't be negative
 
   // --- 5. Return Results ---
   return {
@@ -125,6 +133,11 @@ export const calculateOrderSummary = ({
     promoDiscountAmount: toFloat(promoAmount), // after the typed-in code rule
     codeNote, // why a typed-in code was or wasn't used alongside other discounts
     
+    // Store credit
+    creditAvailable: toFloat(creditAvailable),
+    creditAmount: toFloat(creditAmount),
+    useCredit: Boolean(useCredit && creditAmount > 0),
+
     // Final Output Totals (formatted for UI)
     totalWithoutDiscounts: toFloat(totalBeforeDiscounts).toFixed(2),
     total: toFloat(finalTotal).toFixed(2),

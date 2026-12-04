@@ -4,6 +4,8 @@ import api from '../api';
 import Footer from '../components/Footer';
 import { AuthContext } from '../context/AuthContext';
 import useQuickAdd from '../hooks/useQuickAdd';
+import useCreditBalance, { daysUntil } from '../hooks/useCreditBalance';
+import { SIGNUP_CREDIT_LABEL, SIGNUP_CREDIT_DAYS } from '../config/offers';
 
 // Photo at the top of a homepage service card. `images` is null while loading.
 const ServicePhoto = ({ images, kind, alt }) => {
@@ -126,7 +128,7 @@ const WHATSAPP_TRADE_IN = 'https://wa.me/233536278834?text=' + encodeURIComponen
 const Home = () => {
   const [bundleSelection, setBundleSelection] = useState(5);
   const [activeTab, setActiveTab] = useState('leather');
-  const { isAuthenticated, user } = useContext(AuthContext);
+  const { isAuthenticated } = useContext(AuthContext);
   const { quickAdd, addingId } = useQuickAdd();
 
   const revealObserverRef = useRef(null);
@@ -227,8 +229,10 @@ const Home = () => {
     );
   };
 
-  const freeUsed = isAuthenticated && !!user?.free_signup_service_used;
-  const freeLabel = !isAuthenticated ? 'Sign up free' : freeUsed ? 'Already claimed' : 'Add to cart';
+  // Sign-up credit: the offer for visitors, the live balance for customers.
+  const credit = useCreditBalance();
+  const creditLeft = credit?.balance || 0;
+  const creditDays = daysUntil(credit?.expiresAt);
 
   // --- Scroll Reveal & Count-Up ---
   useEffect(() => {
@@ -362,6 +366,11 @@ const Home = () => {
         @keyframes kkprog{to{transform:scaleX(1)}}
         .hero-go{padding:16px 26px;font-size:16px}
         .hero-ghost{padding:16px 24px;font-size:16px}
+        .hero-offer{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:10px 16px 10px 10px;border:1px solid rgba(255,255,255,.28);border-radius:2px;background:rgba(0,0,0,.35);color:#fff;text-decoration:none;font-size:15px;max-width:100%;transition:border-color .2s,background .2s}
+        .hero-offer b{background:#6FD46F;color:#0A0B0A;font-family:var(--display,inherit);font-weight:400;font-size:22px;line-height:1;padding:6px 10px;border-radius:2px;flex:none}
+        .hero-offer:hover,.hero-offer:focus-visible{border-color:#6FD46F;background:rgba(0,0,0,.55)}
+        .hero-offer .ar{transition:transform .2s}
+        .hero-offer:hover .ar{transform:translateX(4px)}
         /* image wipe-in on scroll: photos open from a thin strip */
         .kk-js .svcs:not(.in) .pic img{clip-path:inset(0 46% 0 46%)}
         .svcs .pic img{transition:clip-path 1.2s cubic-bezier(.7,0,.2,1),transform .6s var(--spring)}
@@ -584,6 +593,20 @@ const Home = () => {
             <a className="btn go hero-go" href="#services">Book a Klean <span className="ar" aria-hidden="true">→</span></a>
             <a className="btn light hero-ghost" href="#bundles">See bundles</a>
           </div>
+          {!isAuthenticated && (
+            <Link className="hero-offer" to="/auth/register">
+              <b>{SIGNUP_CREDIT_LABEL}</b>
+              <span>Sign up and get {SIGNUP_CREDIT_LABEL} credit for your first Klean</span>
+              <span className="ar" aria-hidden="true">→</span>
+            </Link>
+          )}
+          {isAuthenticated && creditLeft > 0 && (
+            <a className="hero-offer" href="#services">
+              <b>₵{creditLeft.toFixed(0)}</b>
+              <span>credit ready to use{creditDays != null ? ` · ${creditDays <= 1 ? 'expires today' : `expires in ${creditDays} days`}` : ''}</span>
+              <span className="ar" aria-hidden="true">→</span>
+            </a>
+          )}
         </HeroShow>
 
         {/* SERVICES & PACKAGES: second on the page so prices are one scroll away */}
@@ -591,21 +614,33 @@ const Home = () => {
           <div className="wrap">
             <div className="head">
               <h2 id="sT">Pick your Klean.</h2>
-              <p>Priced per pair, in GHS, taxes included. Drop off at the studio or add pickup and delivery at checkout (fees apply). Your first Standard Klean is free when you sign up.</p>
+              <p>Priced per pair, in GHS, taxes included. Drop off at the studio or add pickup and delivery at checkout (fees apply). New here? Sign up and get {SIGNUP_CREDIT_LABEL} credit to spend on Kleans.</p>
             </div>
             <div className="svcs rv">
-              <article className="svc free">
-                <span className="flag">New users</span>
+              <article className="svc free credit">
+                <span className="flag">{isAuthenticated && creditLeft > 0 ? 'Your credit' : 'New users'}</span>
                 <ServicePhoto images={serviceImages} kind="free" alt="Sneakers after a Standard Klean" />
-                <span className="time mono">Back in 72h</span>
-                <h3>First Klean free</h3>
-                <p>A free Standard Klean when you sign up. One per account.</p>
-                <div className="price">₵0</div>
+                <span className="time mono">
+                  {isAuthenticated && creditLeft > 0 && creditDays != null
+                    ? (creditDays <= 1 ? 'Expires today' : `Expires in ${creditDays} days`)
+                    : `Valid ${SIGNUP_CREDIT_DAYS} days`}
+                </span>
+                <h3>{isAuthenticated && creditLeft > 0 ? 'Your credit is ready' : `Get ${SIGNUP_CREDIT_LABEL} credit`}</h3>
+                <p>
+                  {isAuthenticated && creditLeft > 0
+                    ? 'Switch it on at checkout. It covers your Kleans; pickup and delivery are paid as usual.'
+                    : isAuthenticated && credit?.pending
+                      ? `Verify your email and ${SIGNUP_CREDIT_LABEL} lands in your account, ready for any Klean.`
+                      : `Sign up and get ${SIGNUP_CREDIT_LABEL} to spend on any Klean. A Standard Klean is on us.`}
+                </p>
+                <div className="price">{isAuthenticated ? `₵${creditLeft.toFixed(0)}` : SIGNUP_CREDIT_LABEL}<small>{isAuthenticated ? ' left' : ' credit'}</small></div>
                 {!isAuthenticated
-                  ? <Link className="btn go sm" to="/auth/register">{freeLabel}</Link>
-                  : freeUsed
-                    ? <button type="button" className="btn sm" disabled>{freeLabel}</button>
-                    : <AddButton service={catalog?.free} className="btn go sm">{freeLabel}</AddButton>}
+                  ? <Link className="btn go sm" to="/auth/register">Sign up for {SIGNUP_CREDIT_LABEL}</Link>
+                  : creditLeft > 0
+                    ? <AddButton service={catalog?.standard} className="btn go sm">Add a Standard Klean</AddButton>
+                    : credit?.pending
+                      ? <Link className="btn sm" to="/auth/verify-email">Verify email to unlock</Link>
+                      : <button type="button" className="btn sm" disabled>{credit?.signup ? 'Credit used' : 'For new customers'}</button>}
               </article>
               <article className="svc">
                 <ServicePhoto images={serviceImages} kind="standard" alt="Standard Klean" />
@@ -855,7 +890,7 @@ const Home = () => {
               <article className="aud">
                 <h3>Sneakerheads &amp; everyday wearers</h3>
                 <p>From your grails to your daily pair.</p>
-                <ul><li>First Standard Klean free</li><li>Next-day Priority Klean when you can't wait</li><li>Pickup and delivery across Accra</li></ul>
+                <ul><li>{SIGNUP_CREDIT_LABEL} credit when you sign up</li><li>Next-day Priority Klean when you can't wait</li><li>Pickup and delivery across Accra</li></ul>
                 <a className="btn go" href="#services">Book a Klean <span className="ar" aria-hidden="true">→</span></a>
               </article>
               <article className="aud biz">

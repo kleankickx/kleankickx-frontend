@@ -192,6 +192,7 @@ const MyOrders = () => {
                 : <span className="kko-amt">₵{price.total.toFixed(2)}</span>}
               {!price.label && price.voucher && <span className="kko-note g">Voucher applied</span>}
               {!price.label && !price.voucher && price.free && <span className="kko-note a">Free signup service</span>}
+              {!price.voucher && !price.free && price.credit > 0 && <span className="kko-note g">Sign-up credit −₵{price.credit.toFixed(2)}</span>}
             </span>
             <span className="kko-view">View <span className="kko-ar" aria-hidden="true">→</span></span>
           </span>
