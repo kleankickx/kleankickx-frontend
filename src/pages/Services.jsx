@@ -436,7 +436,7 @@ const handleAddToCart = async (service) => {
     if (!isAuthenticated) {
       return (
         <div className="kksv-offer">
-          <div><p className="kksv-eyebrow">New here?</p><b>Get {SIGNUP_CREDIT_LABEL} credit</b><span>Create an account and {SIGNUP_CREDIT_LABEL} lands in your account for any Klean. Use it within 30 days.</span></div>
+          <div><p className="kksv-eyebrow">New here?</p><b>Get {SIGNUP_CREDIT_LABEL} credit</b><span>Create an account and {SIGNUP_CREDIT_LABEL} lands in your account for any Klean. Use it within 7 days.</span></div>
           <Link to="/auth/register" className="kksv-btn go">Sign up <span className="ar" aria-hidden="true">→</span></Link>
         </div>
       );

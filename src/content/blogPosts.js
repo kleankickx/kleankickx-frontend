@@ -17,6 +17,18 @@ export const BLOG_POSTS = [
    {
     "heading": "What to expect from pickup to return",
     "body": "At KleanKickx, you select the service online, choose pickup or studio drop-off and pay at checkout. The studio is at 29 Golf Hills St in Accra. Before handing over your shoes, mention any previous repairs, delicate materials or stains that concern you. Photograph your pair if you want to compare its condition afterwards."
+   },
+   {
+    "heading": "Which Klean fits which pair",
+    "body": "Most pairs that are simply dirty from daily wear need a Standard Klean (GH₵50): a thorough clean of the whole shoe. Choose Deep Klean (GH₵80) when dirt has worked into mesh, stitching or textured soles, or when a mark has survived your own attempts at home. Priority Klean (GH₵70) is the Standard Klean returned the next day, which is useful before a wedding, an interview or a trip. If you are unsure, describe the pair and the problem when you book and the team will tell you which level makes sense."
+   },
+   {
+    "heading": "Why Accra is hard on sneakers",
+    "body": "Three things do most of the damage here. Fine dust, especially during Harmattan, settles into seams and mesh and dulls white leather. Red soil from unpaved roads stains light midsoles and canvas, and it sets if left for weeks. Rain and humidity mean pairs are often put away damp, which is where odour starts. A professional clean deals with all three at once, but a quick brush after a dusty day and drying pairs properly between wears will stretch the time between cleans."
+   },
+   {
+    "heading": "Booking more than one pair",
+    "body": "If the whole household has shoes waiting, bundles bring the cost down: three pairs for GH₵130, five for GH₵210, ten for GH₵410 and twenty for GH₵800, all Standard Klean. One pickup collects every pair together, so you only arrange the handover once. New customers also get GH₵50 credit when they create an account, valid for 7 days, which covers a first Standard Klean."
    }
   ],
   "faqs": [
@@ -27,6 +39,14 @@ export const BLOG_POSTS = [
    {
     "question": "Is cleaning worth it for a heavily worn pair?",
     "answer": "If the shoe still fits comfortably and the sole remains sound, cleaning may be worthwhile. Structural damage should be assessed first."
+   },
+   {
+    "question": "How do I pay?",
+    "answer": "Add your services to the cart and pay by Mobile Money or card through Paystack at checkout."
+   },
+   {
+    "question": "Do you clean shoes other than sneakers?",
+    "answer": "Tell the team what the shoe is made of when you book. Some materials need different treatment, and the team will say whether it can be cleaned safely."
    }
   ],
   "related": [
@@ -37,11 +57,18 @@ export const BLOG_POSTS = [
   ],
   "sources": [],
   "datePublished": "2026-12-07",
+  "image": {
+   "src": "/images/blog/af1-before-after.jpg",
+   "alt": "A pair of white Nike Air Force 1s before and after a KleanKickx clean",
+   "caption": "Before and after: white leather Air Force 1s cleaned at the KleanKickx studio."
+  },
+  "featured": true,
   "cta": {
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 510
  },
  {
   "slug": "choose-shoe-cleaning-service-accra",
@@ -59,6 +86,18 @@ export const BLOG_POSTS = [
    {
     "heading": "Compare the full cost",
     "body": "Compare like-for-like services rather than choosing the lowest headline price. A standard clean for surface dirt is different from more intensive stain treatment. Check whether a delivery fee changes the total, and consider combining several pairs if a bundle suits your needs."
+   },
+   {
+    "heading": "Five checks before you hand over a pair",
+    "body": "1. A real address and phone number you can reach. 2. Published prices for each level of clean, so the total is not a surprise. 3. A stated turnaround, and an honest answer about how drying time affects it. 4. Clear terms on what happens if a stain cannot be removed or a shoe is found to be damaged. 5. A way to pay that leaves a record, such as Mobile Money or card. A service that cannot answer these before collecting your shoes is unlikely to be clearer afterwards."
+   },
+   {
+    "heading": "Hand cleaning versus machine washing",
+    "body": "Washing machines are fast, but heat, long soaking and tumbling can weaken glues, distort the shape of the heel and leave detergent inside the shoe. Most brands advise against machine washing for leather, suede and many modern running shoes. Hand cleaning lets the cleaner treat each panel according to its material: a brush and controlled moisture on leather, a dry method on suede, gentler work on mesh. When you compare services, ask which method they use for your type of shoe."
+   },
+   {
+    "heading": "What a good service tells you upfront",
+    "body": "Expect to be told that some marks are permanent, that ageing yellow on old rubber is not dirt, and that cleaning does not repair a split sole. A service that promises every pair will look new is either guessing or about to use harsh chemicals. At KleanKickx, the levels (Standard GH₵50, Priority GH₵70 next day, Deep GH₵80) and bundle prices are published on the booking page, and delivery fees are shown at checkout."
    }
   ],
   "faqs": [
@@ -69,6 +108,14 @@ export const BLOG_POSTS = [
    {
     "question": "What if my shoes need a repair?",
     "answer": "Ask about the damage before booking. A cleaning service is not automatically a sole-repair or cobbler service."
+   },
+   {
+    "question": "What should I tell the cleaner about my shoes?",
+    "answer": "The material if you know it, what caused any stain (rain, oil, paint, food), anything you have already tried, and any repairs the pair has had."
+   },
+   {
+    "question": "Is the cheapest service the best value?",
+    "answer": "Only if it solves the problem. A low price that needs a second clean, or damages the finish, costs more in the end."
    }
   ],
   "related": [
@@ -79,11 +126,18 @@ export const BLOG_POSTS = [
   ],
   "sources": [],
   "datePublished": "2026-12-07",
+  "image": {
+   "src": "/images/blog/technician.jpg",
+   "alt": "A technician cleaning a sneaker by hand at a workbench",
+   "caption": "Hand cleaning, one pair at a time."
+  },
+  "featured": true,
   "cta": {
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 514
  },
  {
   "slug": "sneaker-cleaning-ghana-guide",
@@ -101,6 +155,18 @@ export const BLOG_POSTS = [
    {
     "heading": "Know when to seek help",
     "body": "Repeated attempts to scrub out an old mark can damage fabric or coatings. Suede, mixed-material trainers and expensive limited-edition sneakers need particular caution. In Accra, KleanKickx offers studio drop-off and pickup; if you are outside our service area, check your address at checkout before ordering."
+   },
+   {
+    "heading": "A season-by-season routine",
+    "body": "Harmattan (roughly December to February): brush dust off after every outing, before it is pressed into the material, and wipe white leather with a barely damp cloth. Rainy seasons: let wet pairs dry fully in shade with the laces loosened and insoles out, and clean mud once it is dry enough to brush off rather than rubbing it in while wet. The hot dry months in between: keep pairs out of direct sun and out of hot car boots, where heat can soften glues."
+   },
+   {
+    "heading": "A simple kit for home",
+    "body": "You do not need much: a soft brush for uppers, a stiffer one for soles only, two clean microfibre cloths, a mild cleaner suitable for your shoe's material, and plain paper to stuff the toes while drying. A suede brush is worth having if you own suede. Keep the sole brush separate so road dirt does not end up on a white upper. Test any new product on a hidden area first."
+   },
+   {
+    "heading": "Make secondhand pairs last",
+    "body": "A large share of the sneakers sold in Ghana are secondhand, and many still have years of wear left. Before wearing a newly bought pair, give it a full clean, check the insole and replace it if needed, and look closely at the sole bond. Odour and surface stains are common and often fixable; a cracked midsole or separating sole is a repair question. KleanKickx cleans and restores pairs like these at its Accra studio, and pairs that are past saving can be traded in for material recovery instead of going to landfill."
    }
   ],
   "faqs": [
@@ -111,6 +177,14 @@ export const BLOG_POSTS = [
    {
     "question": "How often should I clean a pair?",
     "answer": "It depends on wear. A quick check after use and a deeper clean when dirt builds up are better than a rigid washing schedule."
+   },
+   {
+    "question": "Can I use a toothbrush?",
+    "answer": "For small areas around stitching and logos, a soft toothbrush works well. Keep it for shoes only."
+   },
+   {
+    "question": "What causes the smell in sneakers?",
+    "answer": "Mostly sweat and moisture that never dry out. Rotate pairs, dry them open and in shade, and wash or replace insoles where possible."
    }
   ],
   "related": [
@@ -126,11 +200,18 @@ export const BLOG_POSTS = [
    }
   ],
   "datePublished": "2026-12-07",
+  "image": {
+   "src": "/images/blog/kantamanto-market.jpg",
+   "alt": "Secondhand shoes for sale at a busy outdoor market in Accra",
+   "caption": "Secondhand footwear at market in Accra. Many pairs can be worn for years more with the right care."
+  },
+  "featured": true,
   "cta": {
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 488
  },
  {
   "slug": "shoe-cleaning-near-me-accra",
@@ -143,11 +224,23 @@ export const BLOG_POSTS = [
   "sections": [
    {
     "heading": "Start with your exact address",
-    "body": "Check the provider's real studio address, delivery area and contact information. Our studio is at 29 Golf Hills St, Accra, and we collect across Accra, including East Legon, Osu, Cantonments, Airport Residential, Labone, Spintex and Tema. Delivery fees apply. Confirm coverage for your exact location at checkout or with the team."
+    "body": "Check the provider's real studio address, delivery area and contact information. Our studio is at 29 Golf Hills St, Accra, and we collect across Accra, including East Legon, Osu, Cantonments, Airport Residential, Labone, Madina, Achimota, Spintex and Tema. Delivery fees apply. Confirm coverage for your exact location at checkout or with the team."
    },
    {
     "heading": "Make the handover simple",
     "body": "Gather the shoes you want cleaned, check the pockets or removable accessories if present and note stains or damage. Choose the cleaning level and keep your order details. If you are dropping off rather than arranging collection, contact the studio about the most convenient handover."
+   },
+   {
+    "heading": "Areas we cover",
+    "body": "KleanKickx picks up and delivers across Accra, including East Legon, Osu, Cantonments, Airport Residential, Labone, Madina, Achimota, Spintex and Tema. Enter your address at checkout to see the delivery fee for your location. If you would rather come to us, you can drop off at the studio on 29 Golf Hills St."
+   },
+   {
+    "heading": "How a pickup works",
+    "body": "1. Choose your Klean (Standard, Priority or Deep) on the booking page and add it to your cart. 2. At checkout, choose pickup and enter your address, with a landmark if your street is hard to find. 3. Pay by Mobile Money or card. 4. Hand the pairs over at collection. 5. Standard and Deep Klean come back in about 72 hours; Priority Klean comes back the next day."
+   },
+   {
+    "heading": "When 'near me' matters less than you think",
+    "body": "A shop around the corner still means two trips: one to drop off and one to collect. With pickup and delivery, the distance to the studio stops mattering, and one collection can cover every pair in the house. What matters more is whether the service is clear about price, timing and how it treats your materials."
    }
   ],
   "faqs": [
@@ -158,6 +251,14 @@ export const BLOG_POSTS = [
    {
     "question": "Can I ask for a collection time?",
     "answer": "Check availability when booking rather than assuming any specific time slot is guaranteed."
+   },
+   {
+    "question": "Do you pick up from offices?",
+    "answer": "Yes, from any address in our delivery area. Make sure someone is there to hand the pairs over."
+   },
+   {
+    "question": "Is there a delivery fee?",
+    "answer": "Yes. The fee depends on your location and is shown at checkout before you pay."
    }
   ],
   "related": [
@@ -168,11 +269,18 @@ export const BLOG_POSTS = [
   ],
   "sources": [],
   "datePublished": "2026-12-07",
+  "image": {
+   "src": "/images/blog/nike-before-after.jpg",
+   "alt": "A grey and white Nike sneaker heel before and after cleaning",
+   "caption": "Before and after: a Nike sneaker cleaned at the KleanKickx studio."
+  },
+  "featured": true,
   "cta": {
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 406
  },
  {
   "slug": "sneaker-laundry-accra",
@@ -219,7 +327,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 192
  },
  {
   "slug": "sneaker-restoration-accra",
@@ -237,6 +346,18 @@ export const BLOG_POSTS = [
    {
     "heading": "Know when a clean is enough",
     "body": "If the shoe fits well, feels stable and is mainly suffering from accumulated dirt, professional cleaning may be a useful first step. For valuable or sentimental pairs, discuss the material and expected outcome before treatment. Do not expect Deep Klean to replace worn rubber, repaint a shoe or repair a torn upper automatically."
+   },
+   {
+    "heading": "Cosmetic or structural?",
+    "body": "Cosmetic problems sit on the surface: dirt, scuffs, faded laces, light stains, odour. These are what cleaning and restoration are for. Structural problems change how the shoe works: a sole coming away from the upper, a cracked midsole, a heel counter that has collapsed, holes worn through the lining. Those need a repair, and sometimes the honest answer is that the pair has reached the end of its wearable life."
+   },
+   {
+    "heading": "What a clean can and cannot fix",
+    "body": "Can usually help: embedded dirt, mud and soil stains, grey or dull midsoles, dirty laces, odour, many scuff marks. Sometimes helps: older stains, colour transfer from jeans, light yellowing caused by dirt. Cannot fix: rubber that has yellowed with age (oxidation), deep creases in leather, cracked paint or coatings, worn-down tread, torn mesh. Knowing which group your problem falls into tells you whether a Standard or Deep Klean is worth it."
+   },
+   {
+    "heading": "When a pair is past saving",
+    "body": "If the sole is gone or the upper is torn beyond repair, cleaning is money spent for little return. Instead of binning the pair, bring it to the KleanKickx Trade-In: every pair is checked by hand, wearable ones are cleaned and go back into use, and pairs past saving go to our partner KicksCTRL for material recovery instead of landfill."
    }
   ],
   "faqs": [
@@ -247,6 +368,14 @@ export const BLOG_POSTS = [
    {
     "question": "What should I do with unwearable pairs?",
     "answer": "Ask about the trade-in and collection route; material recovery may be an option."
+   },
+   {
+    "question": "Can you fix yellowed soles?",
+    "answer": "Yellowing from dirt often improves with a clean. Yellowing from ageing rubber is a chemical change and usually cannot be fully reversed."
+   },
+   {
+    "question": "Do you repair torn shoes?",
+    "answer": "Our services are cleaning and restoration. Contact the team about specific damage before booking."
    }
   ],
   "related": [
@@ -257,11 +386,18 @@ export const BLOG_POSTS = [
   ],
   "sources": [],
   "datePublished": "2026-12-07",
+  "image": {
+   "src": "/images/blog/white-af1-before-after.jpg",
+   "alt": "A white Nike Air Force 1 with red laces before and after cleaning",
+   "caption": "Before and after: creased, grubby white leather brought back with a clean."
+  },
+  "featured": true,
   "cta": {
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 444
  },
  {
   "slug": "professional-shoe-washing-accra",
@@ -308,7 +444,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 191
  },
  {
   "slug": "shoe-cleaning-prices-ghana",
@@ -326,6 +463,18 @@ export const BLOG_POSTS = [
    {
     "heading": "Save with multiple pairs",
     "body": "Standard bundles are GH₵130 for three, GH₵210 for five, GH₵410 for ten and GH₵800 for twenty. That works out at approximately GH₵43.33, GH₵42, GH₵41 and GH₵40 per pair respectively. Compare those totals with individual cleans, and only buy a bundle that matches your needs."
+   },
+   {
+    "heading": "KleanKickx prices at a glance",
+    "body": "Standard Klean: GH₵50 per pair, about 72 hours. Priority Klean: GH₵70 per pair, next day. Deep Klean: GH₵80 per pair, about 72 hours. Bundles (Standard Klean): Triple Threat, 3 pairs for GH₵130; Clean Krew, 5 pairs for GH₵210; Sneakers Squad, 10 pairs for GH₵410; VIP Klean, 20 pairs for GH₵800. Delivery fees depend on your location and are shown at checkout. Gift vouchers are available for Standard Klean, Deep Klean and bundles."
+   },
+   {
+    "heading": "Is a clean worth it?",
+    "body": "Compare the price of a clean with the price of replacing the pair. If a pair you like still fits and the sole is sound, GH₵50 is a small share of what a replacement costs, and the shoe you already own stays in use. Cleaning is poor value when the problem is structural, such as a split sole or worn-out tread, so check that first."
+   },
+   {
+    "heading": "Ways to pay less",
+    "body": "Group pairs into a bundle: five pairs cost GH₵210 instead of GH₵250. Book one pickup for the household rather than several. New customers get GH₵50 credit on sign-up, valid for 7 days, which covers a first Standard Klean. Between cleans, brush off dust after wear so dirt does not build up into a Deep Klean job."
    }
   ],
   "faqs": [
@@ -336,6 +485,14 @@ export const BLOG_POSTS = [
    {
     "question": "Does Priority mean deeper cleaning?",
     "answer": "No. Priority Klean is the Standard Klean with a faster, next-day return."
+   },
+   {
+    "question": "Can I mix different Kleans in one order?",
+    "answer": "Yes. Add each service to your cart and pay once at checkout."
+   },
+   {
+    "question": "Can I buy a clean as a gift?",
+    "answer": "Yes. Gift vouchers are delivered by email and are valid for 6 months."
    }
   ],
   "related": [
@@ -346,11 +503,18 @@ export const BLOG_POSTS = [
   ],
   "sources": [],
   "datePublished": "2026-12-07",
+  "image": {
+   "src": "/images/blog/af1-before-after.jpg",
+   "alt": "White Nike Air Force 1s before and after a KleanKickx clean",
+   "caption": "A Standard Klean starts at GH₵50 a pair."
+  },
+  "featured": true,
   "cta": {
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 413
  },
  {
   "slug": "sneaker-cleaning-pickup-delivery-accra",
@@ -368,6 +532,18 @@ export const BLOG_POSTS = [
    {
     "heading": "Plan the return date",
     "body": "Standard and Deep Klean generally take about 72 hours and Priority Klean comes back the next day. Collection and delivery logistics matter too, so check the arrangements if you need a pair for a particular event. Delivery fees apply; group orders can be more convenient than organising individual trips."
+   },
+   {
+    "heading": "Where we collect",
+    "body": "We pick up and deliver across Accra, including East Legon, Osu, Cantonments, Airport Residential, Labone, Madina, Achimota, Spintex and Tema. Enter your address at checkout to see the delivery fee for your location before you pay."
+   },
+   {
+    "heading": "Getting the handover right",
+    "body": "Bag the pairs together and count them. Take out anything you do not want cleaned, such as custom insoles. Tell the team about anything delicate: suede, special laces, previous repairs. Give a landmark and a phone number that will be answered, since that is what most often delays collections in Accra. Keep your order confirmation until the pairs are back."
+   },
+   {
+    "heading": "Timing it around your week",
+    "body": "Standard and Deep Klean come back in about 72 hours, so booking early in the week usually means clean pairs by the weekend. Priority Klean comes back the next day for the times you need a specific pair fast. For a family or a team, one pickup with a bundle saves both delivery fees and effort."
    }
   ],
   "faqs": [
@@ -378,6 +554,14 @@ export const BLOG_POSTS = [
    {
     "question": "What if I am not sure whether my address is covered?",
     "answer": "Confirm the exact location with the team or at checkout before completing the order."
+   },
+   {
+    "question": "Do you pick up in Madina and Achimota?",
+    "answer": "Yes. Both are in our pickup and delivery area; the fee is shown at checkout."
+   },
+   {
+    "question": "Can someone else hand over the shoes?",
+    "answer": "Yes, as long as they are at the address and reachable on the phone number given."
    }
   ],
   "related": [
@@ -388,11 +572,18 @@ export const BLOG_POSTS = [
   ],
   "sources": [],
   "datePublished": "2026-12-07",
+  "image": {
+   "src": "/images/blog/nike-before-after.jpg",
+   "alt": "A Nike sneaker before and after cleaning",
+   "caption": "Collected, cleaned by hand at the studio, delivered back."
+  },
+  "featured": true,
   "cta": {
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 370
  },
  {
   "slug": "shoe-repair-or-cleaning-accra",
@@ -434,7 +625,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 193
  },
  {
   "slug": "deep-sneaker-cleaning-accra",
@@ -452,6 +644,18 @@ export const BLOG_POSTS = [
    {
     "heading": "Choose the service carefully",
     "body": "KleanKickx's Deep Klean, for stubborn stains and embedded dirt, is GH₵80 per pair. Its Standard Klean costs GH₵50 for a thorough general clean. Both take about 72 hours. Mention the material and stain history when booking so the team can assess the pair. If you have a structural problem, ask for a separate assessment."
+   },
+   {
+    "heading": "Standard or Deep: how to decide",
+    "body": "Book a Standard Klean (GH₵50) if the dirt is mostly on the surface and the pair is cleaned regularly. Book a Deep Klean (GH₵80) if any of these apply: the pair has not been cleaned in months; dirt sits in the stitching, mesh or sole grooves and does not brush out; there are older stains from mud, soil or food; the midsole has turned grey or brown; or the pair is secondhand and has an unknown history."
+   },
+   {
+    "heading": "Why home scrubbing often makes it worse",
+    "body": "When a mark will not shift, the instinct is to scrub harder or reach for bleach. On mesh that frays the fibres; on leather it strips the finish; on white rubber, bleach can cause yellowing. Too much water drives dirt deeper into the shoe and weakens glue. If a gentle attempt has not worked, stop there and let a professional assess it."
+   },
+   {
+    "heading": "Looking after a pair after a Deep Klean",
+    "body": "Brush dust off after each wear, deal with fresh marks the same day, and let the pair dry open and in shade if it gets wet. Most pairs that have had a Deep Klean can go back to regular Standard Kleans afterwards if dirt is not allowed to build up again."
    }
   ],
   "faqs": [
@@ -462,6 +666,14 @@ export const BLOG_POSTS = [
    {
     "question": "Is Deep Klean the quickest option?",
     "answer": "No. Priority Klean is our next-day service, and it is a Standard Klean."
+   },
+   {
+    "question": "Is Deep Klean suitable for suede?",
+    "answer": "Tell the team the pair is suede when you book. Suede needs a different, drier method than leather or mesh."
+   },
+   {
+    "question": "Can I add Deep Klean to a bundle?",
+    "answer": "Bundles are priced for Standard Klean. Add Deep Klean pairs to your cart separately."
    }
   ],
   "related": [
@@ -472,11 +684,18 @@ export const BLOG_POSTS = [
   ],
   "sources": [],
   "datePublished": "2026-12-07",
+  "image": {
+   "src": "/images/blog/white-af1-before-after.jpg",
+   "alt": "A white Air Force 1 with embedded dirt before and after cleaning",
+   "caption": "Embedded dirt in the creases and sole wall, before and after."
+  },
+  "featured": true,
   "cta": {
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 413
  },
  {
   "slug": "urgent-shoe-cleaning-accra",
@@ -518,7 +737,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 183
  },
  {
   "slug": "professional-shoe-care-ghana",
@@ -560,7 +780,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 183
  },
  {
   "slug": "affordable-sneaker-cleaning-accra",
@@ -602,7 +823,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 194
  },
  {
   "slug": "bulk-shoe-cleaning-accra",
@@ -644,7 +866,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 181
  },
  {
   "slug": "sneaker-cleaning-east-legon",
@@ -686,7 +909,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 193
  },
  {
   "slug": "shoe-cleaning-spintex",
@@ -728,7 +952,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 188
  },
  {
   "slug": "sneaker-cleaning-osu",
@@ -770,7 +995,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 192
  },
  {
   "slug": "sneaker-cleaning-achimota",
@@ -787,13 +1013,13 @@ export const BLOG_POSTS = [
    },
    {
     "heading": "Plan a single order when needed",
-    "body": "For several pairs, compare the cost of a Standard Klean bundle against individual cleans. KleanKickx picks up across Accra. Enter your Achimota address at checkout to see pickup availability and the delivery fee. Studio drop-off is another option."
+    "body": "For several pairs, compare the cost of a Standard Klean bundle against individual cleans. Achimota is in the KleanKickx pickup and delivery area. Enter your address at checkout to see the delivery fee. Studio drop-off is another option."
    }
   ],
   "faqs": [
    {
     "question": "Do you pick up in Achimota?",
-    "answer": "Enter your address at checkout to check pickup, or contact the team."
+    "answer": "Yes. Achimota is in our pickup and delivery area; the delivery fee is shown at checkout."
    },
    {
     "question": "Can we include school shoes in the order?",
@@ -812,7 +1038,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 173
  },
  {
   "slug": "shoe-cleaning-tema",
@@ -854,7 +1081,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 183
  },
  {
   "slug": "sneaker-cleaning-cantonments",
@@ -901,7 +1129,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 180
  },
  {
   "slug": "sneaker-cleaning-madina",
@@ -918,7 +1147,7 @@ export const BLOG_POSTS = [
    },
    {
     "heading": "Budget for occasional professional care",
-    "body": "Compare the cost of a cleaning service with replacing a shoe that still fits and functions well. KleanKickx picks up across Accra. Enter your Madina address at checkout to see pickup availability and the delivery fee. If a collection is not convenient, ask about dropping off at the Golf Hills St studio."
+    "body": "Compare the cost of a cleaning service with replacing a shoe that still fits and functions well. Madina is in the KleanKickx pickup and delivery area. Enter your address at checkout to see the delivery fee. If a collection is not convenient, ask about dropping off at the Golf Hills St studio."
    }
   ],
   "faqs": [
@@ -928,7 +1157,7 @@ export const BLOG_POSTS = [
    },
    {
     "question": "Do you pick up in Madina?",
-    "answer": "Enter your address at checkout to check pickup, or contact the team."
+    "answer": "Yes. Madina is in our pickup and delivery area; the delivery fee is shown at checkout."
    }
   ],
   "related": [
@@ -943,7 +1172,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 193
  },
  {
   "slug": "how-to-clean-white-sneakers",
@@ -961,6 +1191,18 @@ export const BLOG_POSTS = [
    {
     "heading": "Prevent the next stain",
     "body": "Let the shoes air-dry in a shaded, ventilated area. Store them clean and dry, and brush off Harmattan dust before wiping with water. Avoid chlorine bleach, harsh abrasives and untested whitening mixtures; some yellowing is due to ageing rather than removable dirt. If a white pair still has embedded marks after gentle cleaning, request a professional assessment."
+   },
+   {
+    "heading": "Step by step for white leather",
+    "body": "1. Remove the laces and brush off loose dust with a soft brush. 2. Mix a small amount of mild cleaner suitable for leather with water. 3. Dip a soft brush or cloth, shake off the excess and work in small circles, one panel at a time. 4. Wipe each panel with a clean damp cloth, then a dry one. 5. Clean the midsole and outsole last with a separate, stiffer brush. 6. Wash the laces in warm soapy water by hand. 7. Stuff the toes with paper and let the pair dry at room temperature, out of direct sun."
+   },
+   {
+    "heading": "White canvas and mesh",
+    "body": "Fabric soaks up water, so use less of it. Brush off dry dirt first, then work the cleaner in gently with a soft brush and blot rather than rub. Do not soak the whole shoe: water carries dirt from inside the shoe to the surface, which can leave brown tide marks as it dries. Dry with plenty of air around the shoe."
+   },
+   {
+    "heading": "Keeping them white",
+    "body": "Brush them off after every outing, especially in Harmattan. Wipe fresh marks the same day. Store them in a cool, dry place away from sunlight, which can speed up yellowing. Rotate pairs so each one dries fully between wears. If a white pair has embedded dirt that gentle cleaning will not lift, a Deep Klean at KleanKickx (GH₵80) is designed for exactly that."
    }
   ],
   "faqs": [
@@ -971,6 +1213,14 @@ export const BLOG_POSTS = [
    {
     "question": "Can I use the same method for white suede?",
     "answer": "No. Suede needs its own material-specific treatment."
+   },
+   {
+    "question": "Can I use toothpaste on white sneakers?",
+    "answer": "Some people do on rubber soles, but it is abrasive and can leave residue. A proper mild cleaner is safer, especially on leather uppers."
+   },
+   {
+    "question": "Should I use bleach?",
+    "answer": "No. Bleach can damage materials and cause yellowing on rubber and synthetics."
    }
   ],
   "related": [
@@ -986,11 +1236,18 @@ export const BLOG_POSTS = [
    }
   ],
   "datePublished": "2026-12-07",
+  "image": {
+   "src": "/images/blog/white-af1-before-after.jpg",
+   "alt": "A white leather Nike Air Force 1 before and after cleaning",
+   "caption": "White leather, before and after: brush first, then clean with minimal moisture."
+  },
+  "featured": true,
   "cta": {
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 487
  },
  {
   "slug": "how-to-clean-suede-shoes",
@@ -1041,7 +1298,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 182
  },
  {
   "slug": "how-to-clean-leather-shoes",
@@ -1092,7 +1350,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 193
  },
  {
   "slug": "how-to-clean-canvas-shoes",
@@ -1143,7 +1402,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 201
  },
  {
   "slug": "remove-yellow-stains-from-shoes",
@@ -1190,7 +1450,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 191
  },
  {
   "slug": "remove-shoe-smell",
@@ -1241,7 +1502,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 194
  },
  {
   "slug": "how-to-clean-shoe-soles",
@@ -1288,7 +1550,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 198
  },
  {
   "slug": "how-to-wash-sneakers",
@@ -1306,6 +1569,18 @@ export const BLOG_POSTS = [
    {
     "heading": "Finish with a proper dry",
     "body": "Open the shoe and place it in a well-ventilated area at room temperature. Avoid direct intense heat. Use clean absorbent paper if necessary to support the shape and change it when damp. Once the interior and all components are dry, replace the laces and insoles. If dirt remains, assess whether further treatment risks damage."
+   },
+   {
+    "heading": "What you need",
+    "body": "A soft brush for uppers, a stiffer brush for soles, two clean cloths, a bowl of lukewarm water, a mild cleaner suitable for your shoe's material, and plain paper for drying. Avoid hot water, bleach and strong household detergents, which can damage glues, coatings and colours."
+   },
+   {
+    "heading": "Material by material",
+    "body": "Smooth leather: minimal moisture, small circles, wipe dry straight away. Canvas: a little more water is fine, but brush and blot rather than soak. Mesh and knit: soft brush only, light pressure, so fibres do not pull. Suede and nubuck: no water; use a suede brush and eraser, and leave wet stains to a professional. Rubber soles: these can take a firmer brush and more water than any upper."
+   },
+   {
+    "heading": "Why not the washing machine?",
+    "body": "Machine washing can work for some canvas shoes if the brand allows it, but heat, soaking and tumbling stress glues and can change the shape of the shoe. Many brands advise hand cleaning for leather and most performance sneakers. If you do use a machine, follow the brand's instructions, use a cold cycle and a laundry bag, and never put sneakers in a dryer."
    }
   ],
   "faqs": [
@@ -1316,6 +1591,14 @@ export const BLOG_POSTS = [
    {
     "question": "Should I wash my sneakers after every wear?",
     "answer": "Not usually. Spot cleaning and drying may be enough for ordinary use."
+   },
+   {
+    "question": "How long do sneakers take to dry?",
+    "answer": "Usually a day or more, depending on the material and the weather. Make sure the inside is fully dry before wearing them."
+   },
+   {
+    "question": "What if I don't have time to wash them?",
+    "answer": "KleanKickx picks up across Accra and cleans by hand: Standard Klean is GH₵50 a pair, back in about 72 hours."
    }
   ],
   "related": [
@@ -1335,11 +1618,18 @@ export const BLOG_POSTS = [
    }
   ],
   "datePublished": "2026-12-07",
+  "image": {
+   "src": "/images/blog/white-sneaker-before.jpg",
+   "alt": "A dirty white sneaker with red laces ready to be washed",
+   "caption": "Before a wash: check the material and care label first."
+  },
+  "featured": true,
   "cta": {
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 441
  },
  {
   "slug": "can-you-wash-sneakers-in-washing-machine",
@@ -1386,7 +1676,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 190
  },
  {
   "slug": "remove-creases-from-sneakers",
@@ -1428,7 +1719,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 192
  },
  {
   "slug": "how-to-clean-shoelaces",
@@ -1475,7 +1767,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 185
  },
  {
   "slug": "dry-wet-shoes-rainy-season-ghana",
@@ -1522,7 +1815,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 192
  },
  {
   "slug": "remove-mud-stains-from-shoes",
@@ -1569,7 +1863,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 201
  },
  {
   "slug": "sneaker-cleaning-kit-ghana",
@@ -1616,7 +1911,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 201
  },
  {
   "slug": "best-shoe-cleaner-ghana",
@@ -1663,7 +1959,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 188
  },
  {
   "slug": "protect-shoes-during-harmattan-ghana",
@@ -1710,7 +2007,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 200
  },
  {
   "slug": "how-to-clean-nike-air-force-1",
@@ -1761,7 +2059,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 196
  },
  {
   "slug": "how-to-clean-jordan-sneakers",
@@ -1808,7 +2107,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 194
  },
  {
   "slug": "how-to-clean-adidas-samba",
@@ -1859,7 +2159,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 196
  },
  {
   "slug": "how-to-clean-new-balance-sneakers",
@@ -1906,7 +2207,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 193
  },
  {
   "slug": "how-to-clean-gym-shoes",
@@ -1957,7 +2259,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 201
  },
  {
   "slug": "how-to-clean-football-boots",
@@ -2004,7 +2307,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 199
  },
  {
   "slug": "how-to-clean-school-shoes-ghana",
@@ -2051,7 +2355,8 @@ export const BLOG_POSTS = [
    "text": "Book a Klean: pickup and delivery across Accra, or drop off at the studio.",
    "to": "/services",
    "label": "Book a Klean"
-  }
+  },
+  "wordCount": 193
  },
  {
   "slug": "shoe-recycling-ghana",
@@ -2102,7 +2407,8 @@ export const BLOG_POSTS = [
    "text": "Got pairs you no longer wear? Trade them in. Wearable pairs go back into use; the rest go to KicksCTRL for recovery.",
    "to": "/#trade-in",
    "label": "Trade in a pair"
-  }
+  },
+  "wordCount": 202
  },
  {
   "slug": "shoe-donation-accra",
@@ -2153,7 +2459,8 @@ export const BLOG_POSTS = [
    "text": "Got pairs you no longer wear? Trade them in. Wearable pairs go back into use; the rest go to KicksCTRL for recovery.",
    "to": "/#trade-in",
    "label": "Trade in a pair"
-  }
+  },
+  "wordCount": 192
  },
  {
   "slug": "sneaker-trade-in-ghana",
@@ -2204,7 +2511,8 @@ export const BLOG_POSTS = [
    "text": "Got pairs you no longer wear? Trade them in. Wearable pairs go back into use; the rest go to KicksCTRL for recovery.",
    "to": "/#trade-in",
    "label": "Trade in a pair"
-  }
+  },
+  "wordCount": 192
  },
  {
   "slug": "footwear-waste-ghana",
@@ -2259,7 +2567,8 @@ export const BLOG_POSTS = [
    "text": "Got pairs you no longer wear? Trade them in. Wearable pairs go back into use; the rest go to KicksCTRL for recovery.",
    "to": "/#trade-in",
    "label": "Trade in a pair"
-  }
+  },
+  "wordCount": 205
  },
  {
   "slug": "sustainable-footwear-ghana",
@@ -2310,9 +2619,16 @@ export const BLOG_POSTS = [
    "text": "Got pairs you no longer wear? Trade them in. Wearable pairs go back into use; the rest go to KicksCTRL for recovery.",
    "to": "/#trade-in",
    "label": "Trade in a pair"
-  }
+  },
+  "wordCount": 213
  }
 ];
 
 export const BLOG_CATEGORIES = [...new Set(BLOG_POSTS.map((p) => p.category))];
+// Bodies written as '1. ... 2. ...' become numbered steps on the page.
+export const splitSteps = (body) => {
+  const parts = body.split(/\s(?=\d+\.\s)/);
+  if (parts.length < 3 || !/^1\.\s/.test(parts[0])) return null;
+  return parts.map((s) => s.replace(/^\d+\.\s/, ''));
+};
 export const postBySlug = (slug) => BLOG_POSTS.find((p) => p.slug === slug);

@@ -3,7 +3,7 @@
 //   1. vite.config.js (build time) writes a real HTML file for each public route
 //   2. src/components/Seo.jsx (runtime) keeps <head> correct as people navigate
 // Prices here must match the services in the admin. Change them in both places.
-import { BLOG_POSTS, postBySlug } from '../content/blogPosts.js';
+import { BLOG_POSTS, postBySlug, splitSteps } from '../content/blogPosts.js';
 
 export const SITE_URL = 'https://kleankickx.com';
 export const SITE_NAME = 'KleanKickx';
@@ -23,7 +23,7 @@ export const BUSINESS = {
   x: 'https://x.com/KleanKickxgh',
 };
 
-export const AREAS = ['East Legon', 'Osu', 'Cantonments', 'Airport Residential', 'Labone', 'Spintex', 'Tema'];
+export const AREAS = ['East Legon', 'Osu', 'Cantonments', 'Airport Residential', 'Labone', 'Madina', 'Achimota', 'Spintex', 'Tema'];
 
 export const SERVICES = [
   { name: 'Standard Klean', price: 50, unit: 'pair', desc: 'Thorough clean of the whole shoe. Back in about 72 hours.' },
@@ -38,7 +38,7 @@ export const BUNDLES = [
 ];
 
 export const FAQ = [
-  ['How much does sneaker cleaning cost in Accra?', 'A Standard Klean is ₵50 a pair, Priority Klean (next day) is ₵70 and Deep Klean is ₵80. Bundles: 3 pairs for ₵130, 5 pairs for ₵210, 10 pairs for ₵410. New customers get ₵50 credit when they sign up, enough for a Standard Klean, valid for 30 days.'],
+  ['How much does sneaker cleaning cost in Accra?', 'A Standard Klean is ₵50 a pair, Priority Klean (next day) is ₵70 and Deep Klean is ₵80. Bundles: 3 pairs for ₵130, 5 pairs for ₵210, 10 pairs for ₵410. New customers get ₵50 credit when they sign up, enough for a Standard Klean, valid for 7 days.'],
   ['Do you pick up and deliver?', `Yes. We pick up and deliver across Accra, including ${AREAS.join(', ')}. Delivery fees apply. You can also drop off at the studio on 29 Golf Hills St.`],
   ['How long does a Klean take?', 'Standard and Deep Klean take about 72 hours. Priority Klean comes back the next day.'],
   ['How do I pay?', 'Add your services to the cart and pay by Mobile Money or card through Paystack.'],
@@ -73,7 +73,7 @@ export const businessSchema = {
     itemListElement: [
       ...SERVICES.map((s) => offer(s.name, s.price, s.desc)),
       ...BUNDLES.map((b) => offer(b.name, b.price, `Standard Klean for ${b.pairs} pairs.`)),
-      offer('₵50 sign-up credit', 0, 'New customers get ₵50 credit for any Klean when they sign up. Valid 30 days.'),
+      offer('₵50 sign-up credit', 0, 'New customers get ₵50 credit for any Klean when they sign up. Valid 7 days.'),
     ],
   },
 };
@@ -88,7 +88,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const priceList = () => `
 <h2>Services</h2>
 <ul>${SERVICES.map((s) => `<li><h3>${s.name}</h3><p>₵${s.price} per ${s.unit}. ${esc(s.desc)}</p></li>`).join('')}
-<li><h3>₵50 sign-up credit</h3><p>New customers get ₵50 to spend on any Klean. Valid 30 days, one per account.</p></li></ul>
+<li><h3>₵50 sign-up credit</h3><p>New customers get ₵50 to spend on any Klean. Valid 7 days, one per account.</p></li></ul>
 <h2>Bundles</h2>
 <ul>${BUNDLES.map((b) => `<li><h3>${b.name}</h3><p>₵${b.price} for ${b.pairs} pairs (Standard Klean).</p></li>`).join('')}</ul>`;
 const areas = () => `<h2>Pickup and delivery across Accra</h2><ul>${AREAS.map((a) => `<li>${a}</li>`).join('')}</ul>`;
@@ -159,7 +159,7 @@ const postSchema = (p) => [
     headline: p.title, description: p.description, url: blogUrl(p.slug),
     mainEntityOfPage: { '@type': 'WebPage', '@id': blogUrl(p.slug) },
     datePublished: p.datePublished, dateModified: p.dateModified || p.datePublished,
-    inLanguage: 'en-GH', image: OG_IMAGE, articleSection: p.category, keywords: p.keyword,
+    inLanguage: 'en-GH', image: p.image ? `${SITE_URL}${p.image.src}` : OG_IMAGE, wordCount: p.wordCount, articleSection: p.category, keywords: p.keyword,
     author: { '@type': 'Organization', name: 'KleanKickx Sneaker Care', url: `${SITE_URL}/` },
     publisher: { '@id': `${SITE_URL}/#business` },
   },
@@ -170,7 +170,8 @@ const postSchema = (p) => [
   }] : []),
 ];
 const postBody = (p) => `${nav()}<article><p><a href="/blog/">Blog</a> · ${esc(p.category)}</p><h1>${esc(p.title)}</h1>
-<p>${esc(p.intro)}</p>${p.sections.map((s) => `<h2>${esc(s.heading)}</h2><p>${esc(s.body)}</p>`).join('')}
+${p.image ? `<figure><img src="${p.image.src}" alt="${esc(p.image.alt)}" width="800"><figcaption>${esc(p.image.caption)}</figcaption></figure>` : ''}
+<p>${esc(p.intro)}</p>${p.sections.map((s) => { const st = splitSteps(s.body); return `<h2>${esc(s.heading)}</h2>${st ? `<ol>${st.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : `<p>${esc(s.body)}</p>`}`; }).join('')}
 ${p.faqs.length ? `<h2>Frequently asked questions</h2>${p.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('')}` : ''}
 <p><a href="${p.cta.to}">${esc(p.cta.label)}</a>: ${esc(p.cta.text)}</p>
 <h2>Related guides</h2><ul>${p.related.map(postBySlug).filter(Boolean).map((r) => `<li><a href="/blog/${r.slug}/">${esc(r.title)}</a></li>`).join('')}</ul>
@@ -194,6 +195,7 @@ export const BLOG_PAGES = {
     title: p.seoTitle.includes('KleanKickx') ? p.seoTitle : `${p.seoTitle} | KleanKickx`,
     description: p.description,
     ogType: 'article',
+    ogImage: p.image ? `${SITE_URL}${p.image.src}` : undefined,
     sitemap: 'blog',
     lastmod: p.dateModified || p.datePublished,
     schema: postSchema(p),

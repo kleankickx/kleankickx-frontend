@@ -7,7 +7,7 @@ import path from 'node:path';
 import { PAGES, SITE_URL, SITE_NAME, OG_IMAGE, canonicalFor, schemaFor } from '../src/seo/site.js';
 
 const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const STATIC_CSS = '<style id="kk-static">#root>.kk-static{max-width:960px;margin:0 auto;padding:32px 20px;font:16px/1.6 system-ui,sans-serif;color:#0A0B0A}#root>.kk-static h1{font-size:40px;line-height:1.05;margin:24px 0 12px}#root>.kk-static ul{padding-left:18px}</style>';
+const STATIC_CSS = '<style id="kk-static">#root>.kk-static{max-width:960px;margin:0 auto;padding:32px 20px;font:16px/1.6 system-ui,sans-serif;color:#0A0B0A}#root>.kk-static h1{font-size:40px;line-height:1.05;margin:24px 0 12px}#root>.kk-static ul{padding-left:18px}#root>.kk-static img{max-width:100%;height:auto}</style>';
 
 export default function prerender() {
   let outDir = 'dist';
@@ -29,7 +29,7 @@ export default function prerender() {
           `<meta property="og:title" content="${attr(page.title)}" />`,
           `<meta property="og:description" content="${attr(page.description)}" />`,
           `<meta property="og:url" content="${url}" />`,
-          `<meta property="og:image" content="${OG_IMAGE}" />`,
+          `<meta property="og:image" content="${page.ogImage || OG_IMAGE}" />`,
           '<meta property="og:locale" content="en_GH" />',
           '<meta name="twitter:card" content="summary_large_image" />',
           ...schemaFor(route).map((s) => `<script type="application/ld+json">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`),

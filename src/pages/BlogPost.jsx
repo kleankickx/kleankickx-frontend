@@ -2,7 +2,7 @@
 import { Link, useParams } from 'react-router-dom';
 import Footer from '../components/Footer';
 import NotFound from './NotFound';
-import { postBySlug } from '../content/blogPosts';
+import { postBySlug, splitSteps } from '../content/blogPosts';
 import { trackEvent } from '../utils/analytics';
 
 const LABEL = { Commercial: 'Our services', Local: 'Around Accra' };
@@ -26,12 +26,29 @@ const BlogPost = () => {
         <h1 className="header text-4xl md:text-6xl mt-4 leading-[1.05]">{post.title}</h1>
         <p className="text-sm text-gray-500 mt-4">By KleanKickx Sneaker Care · <time dateTime={post.datePublished}>{date}</time></p>
 
+        {post.image && (
+          <figure className="mt-8">
+            <img src={post.image.src} alt={post.image.alt} className="w-full rounded-2xl bg-gray-100" loading="eager" fetchPriority="high" />
+            <figcaption className="text-sm text-gray-500 mt-2">{post.image.caption}</figcaption>
+          </figure>
+        )}
+
         <p className="text-lg md:text-xl text-gray-700 mt-8 leading-relaxed">{post.intro}</p>
 
         {post.sections.map((s) => (
           <section key={s.heading} className="mt-10">
             <h2 className="text-2xl md:text-3xl font-bold">{s.heading}</h2>
-            <p className="text-gray-700 mt-3 text-lg leading-relaxed">{s.body}</p>
+            {splitSteps(s.body) ? (
+              <ol className="mt-4 space-y-3">
+                {splitSteps(s.body).map((step, i) => (
+                  <li key={i} className="flex gap-4 text-gray-700 text-lg leading-relaxed">
+                    <span className="font-bold text-primary tabular-nums shrink-0">{String(i + 1).padStart(2, '0')}</span><span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="text-gray-700 mt-3 text-lg leading-relaxed">{s.body}</p>
+            )}
           </section>
         ))}
 

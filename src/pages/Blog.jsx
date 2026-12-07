@@ -12,7 +12,8 @@ const label = (c) => LABEL[c] || c;
 const Blog = () => {
   const [cat, setCat] = useState('All');
   const cats = useMemo(() => [...BLOG_CATEGORIES].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)), []);
-  const posts = cat === 'All' ? BLOG_POSTS : BLOG_POSTS.filter((p) => p.category === cat);
+  const sorted = useMemo(() => [...BLOG_POSTS].sort((a, b) => Number(!!b.featured) - Number(!!a.featured)), []);
+  const posts = cat === 'All' ? sorted : sorted.filter((p) => p.category === cat);
 
   return (
     <div className="bg-white">
@@ -37,6 +38,7 @@ const Blog = () => {
       <section className="px-4 md:px-8 lg:px-24 py-12 grid gap-x-10 gap-y-2 md:grid-cols-2">
         {posts.map((p) => (
           <Link key={p.slug} to={`/blog/${p.slug}`} className="group block border-b border-gray-200 py-6">
+            {p.image && <img src={p.image.src} alt="" loading="lazy" className="w-full aspect-[16/9] object-cover rounded-xl mb-4 bg-gray-100" />}
             <p className="text-xs font-semibold uppercase tracking-wider text-primary">{label(p.category)}</p>
             <h2 className="text-xl md:text-2xl font-semibold mt-2 leading-snug group-hover:text-primary transition-colors">{p.title}</h2>
             <p className="text-gray-600 mt-2">{p.description}</p>
