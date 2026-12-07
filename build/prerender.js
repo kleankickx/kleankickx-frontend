@@ -24,7 +24,7 @@ export default function prerender() {
           `<meta name="description" content="${attr(page.description)}" />`,
           `<link rel="canonical" href="${url}" />`,
           '<meta name="robots" content="index,follow,max-image-preview:large" />',
-          `<meta property="og:type" content="website" />`,
+          `<meta property="og:type" content="${page.ogType || 'website'}" />`,
           `<meta property="og:site_name" content="${SITE_NAME}" />`,
           `<meta property="og:title" content="${attr(page.title)}" />`,
           `<meta property="og:description" content="${attr(page.description)}" />`,
@@ -57,10 +57,17 @@ export default function prerender() {
           + `<body><p>This page has moved to <a href="${home}">${home}</a>.</p></body></html>\n`);
       }
 
+      // Sitemaps: one index at /sitemap.xml (the address in robots.txt and Search Console)
+      // pointing at a sitemap for the main pages and one for the blog.
       const today = new Date().toISOString().slice(0, 10);
-      const urls = Object.keys(PAGES).map((r) => `  <url><loc>${canonicalFor(r)}</loc><lastmod>${today}</lastmod></url>`).join('\n');
-      fs.writeFileSync(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
-      console.log(`[prerender] wrote ${Object.keys(PAGES).length} pages + sitemap.xml for ${SITE_URL}`);
+      const groups = { pages: [], blog: [] };
+      for (const [r, page] of Object.entries(PAGES)) (groups[page.sitemap] || groups.pages).push([r, page.lastmod || today]);
+      const urlset = (rows) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows
+        .map(([r, mod]) => `  <url><loc>${canonicalFor(r)}</loc><lastmod>${mod}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+      for (const [name, rows] of Object.entries(groups)) fs.writeFileSync(path.join(outDir, `sitemap-${name}.xml`), urlset(rows));
+      fs.writeFileSync(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.entries(groups)
+        .map(([name, rows]) => `  <sitemap><loc>${SITE_URL}/sitemap-${name}.xml</loc><lastmod>${rows.map(([, m]) => m).sort().pop()}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`);
+      console.log(`[prerender] wrote ${Object.keys(PAGES).length} pages + sitemap index (pages, blog) for ${SITE_URL}`);
     },
   };
 }

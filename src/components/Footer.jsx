@@ -27,6 +27,7 @@ const COLUMNS = [
       { label: 'Promotions', to: '/promotions' },
       { label: 'Impact', to: '/impact' },
       { label: 'Careers', to: '/careers' },
+      { label: 'Blog', to: '/blog' },
     ],
   },
   {

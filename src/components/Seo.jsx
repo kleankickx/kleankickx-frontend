@@ -26,6 +26,7 @@ const Seo = () => {
     setMeta('name', 'description', meta.description);
     setMeta('property', 'og:title', meta.title);
     setMeta('property', 'og:description', meta.description);
+    setMeta('property', 'og:type', (page && page.ogType) || 'website');
     setMeta('name', 'robots', page ? 'index,follow' : 'noindex,follow');
 
     let link = document.head.querySelector('link[rel="canonical"]');

@@ -3,6 +3,7 @@
 //   1. vite.config.js (build time) writes a real HTML file for each public route
 //   2. src/components/Seo.jsx (runtime) keeps <head> correct as people navigate
 // Prices here must match the services in the admin. Change them in both places.
+import { BLOG_POSTS, postBySlug } from '../content/blogPosts.js';
 
 export const SITE_URL = 'https://kleankickx.com';
 export const SITE_NAME = 'KleanKickx';
@@ -93,7 +94,7 @@ const priceList = () => `
 const areas = () => `<h2>Pickup and delivery across Accra</h2><ul>${AREAS.map((a) => `<li>${a}</li>`).join('')}</ul>`;
 const contact = () => `<h2>Studio</h2><address>${BUSINESS.street}, ${BUSINESS.city}, Ghana<br>
 <a href="tel:${BUSINESS.phone}">${BUSINESS.phoneDisplay}</a> · <a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a></address>`;
-const nav = () => `<nav><a href="/#services">Services</a> · <a href="/#trade-in">Trade-In</a> · <a href="/impact/">Impact</a> · <a href="/services/">Book a Klean</a></nav>`;
+const nav = () => `<nav><a href="/#services">Services</a> · <a href="/#trade-in">Trade-In</a> · <a href="/impact/">Impact</a> · <a href="/blog/">Blog</a> · <a href="/services/">Book a Klean</a></nav>`;
 const tradeIn = () => `<h2>Trade-In</h2><p>Bring the pairs you no longer wear. We check every one by hand: wearable pairs are cleaned and go back into use, and pairs past saving go to our partner <a href="https://kicksctrl.com">KicksCTRL</a> for material recovery, not landfill.</p>`;
 const faq = () => `<h2>Questions</h2>${FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`;
 
@@ -145,6 +146,61 @@ ${faq()}${contact()}`,
     body: () => `${nav()}<h1>Terms and privacy</h1><p>Terms of service, refunds and privacy for KleanKickx Sneaker Care Limited.</p>${contact()}`,
   },
 };
+
+// ---------- Blog: index plus one pre-rendered page per post ----------
+const blogUrl = (slug) => `${SITE_URL}/blog/${slug}/`;
+const breadcrumbs = (items) => ({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+});
+const postSchema = (p) => [
+  {
+    '@context': 'https://schema.org', '@type': 'BlogPosting',
+    headline: p.title, description: p.description, url: blogUrl(p.slug),
+    mainEntityOfPage: { '@type': 'WebPage', '@id': blogUrl(p.slug) },
+    datePublished: p.datePublished, dateModified: p.dateModified || p.datePublished,
+    inLanguage: 'en-GH', image: OG_IMAGE, articleSection: p.category, keywords: p.keyword,
+    author: { '@type': 'Organization', name: 'KleanKickx Sneaker Care', url: `${SITE_URL}/` },
+    publisher: { '@id': `${SITE_URL}/#business` },
+  },
+  breadcrumbs([['Home', `${SITE_URL}/`], ['Blog', `${SITE_URL}/blog/`], [p.title, blogUrl(p.slug)]]),
+  ...(p.faqs.length ? [{
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  }] : []),
+];
+const postBody = (p) => `${nav()}<article><p><a href="/blog/">Blog</a> · ${esc(p.category)}</p><h1>${esc(p.title)}</h1>
+<p>${esc(p.intro)}</p>${p.sections.map((s) => `<h2>${esc(s.heading)}</h2><p>${esc(s.body)}</p>`).join('')}
+${p.faqs.length ? `<h2>Frequently asked questions</h2>${p.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('')}` : ''}
+<p><a href="${p.cta.to}">${esc(p.cta.label)}</a>: ${esc(p.cta.text)}</p>
+<h2>Related guides</h2><ul>${p.related.map(postBySlug).filter(Boolean).map((r) => `<li><a href="/blog/${r.slug}/">${esc(r.title)}</a></li>`).join('')}</ul>
+${p.sources.length ? `<h2>References</h2><ul>${p.sources.map((s) => `<li><a href="${s.url}" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>` : ''}
+</article>${contact()}`;
+
+export const BLOG_PAGES = {
+  '/blog': {
+    title: 'Sneaker Care Blog: Cleaning Guides for Accra & Ghana | KleanKickx',
+    description: 'Sneaker and shoe care guides from the KleanKickx studio in Accra: how to clean white sneakers, suede and leather, prices, pickup areas, and what to do with old shoes.',
+    sitemap: 'blog',
+    schema: [
+      { '@context': 'https://schema.org', '@type': 'Blog', name: 'KleanKickx Blog', url: `${SITE_URL}/blog/`, publisher: { '@id': `${SITE_URL}/#business` },
+        blogPost: BLOG_POSTS.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: blogUrl(p.slug), datePublished: p.datePublished })) },
+      breadcrumbs([['Home', `${SITE_URL}/`], ['Blog', `${SITE_URL}/blog/`]]),
+    ],
+    body: () => `${nav()}<h1>Sneaker care blog</h1><p>Guides from the KleanKickx studio in Accra.</p>
+<ul>${BLOG_POSTS.map((p) => `<li><a href="/blog/${p.slug}/">${esc(p.title)}</a>: ${esc(p.description)}</li>`).join('')}</ul>${contact()}`,
+  },
+  ...Object.fromEntries(BLOG_POSTS.map((p) => [`/blog/${p.slug}`, {
+    title: p.seoTitle.includes('KleanKickx') ? p.seoTitle : `${p.seoTitle} | KleanKickx`,
+    description: p.description,
+    ogType: 'article',
+    sitemap: 'blog',
+    lastmod: p.dateModified || p.datePublished,
+    schema: postSchema(p),
+    body: () => postBody(p),
+  }])),
+};
+Object.assign(PAGES, BLOG_PAGES);
 
 export const DEFAULT_META = {
   title: 'KleanKickx | Sneaker Cleaning in Accra',

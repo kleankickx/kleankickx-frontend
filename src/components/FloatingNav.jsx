@@ -15,7 +15,8 @@ const FloatingNav = () => {
   const { pathname } = useLocation();
   const [on, setOn] = useState(false);
   // Pre-rendered pages are served at '/studio/' as well as '/studio'
-  const allowed = SHOW_ON.includes(pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname);
+  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  const allowed = SHOW_ON.includes(clean) || clean.startsWith('/blog');
 
   useEffect(() => {
     if (!allowed) return undefined;
