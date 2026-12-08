@@ -129,6 +129,11 @@ ${faq()}${contact()}`,
 <h2>What we do</h2><ul><li>Extend: every Klean adds wear to a pair that already exists.</li><li>Train: young people in Accra learn technical cleaning, restoration and triage.</li><li>Recover: pairs past saving go to our partner <a href="https://kicksctrl.com">KicksCTRL</a>.</li></ul>
 <h2>Accra pilot with KicksCTRL</h2><p>Over two days at one collection point: 682 records taken in, 446 pairs back into use, and 100% of records sent to reuse or held as recovery feedstock.</p>${tradeIn()}${contact()}`,
   },
+  '/careers': {
+    title: 'Careers at KleanKickx | Jobs in Accra',
+    description: 'Build your future with KleanKickx, Accra\'s sneaker care brand. See open roles and apply online in minutes. No account needed.',
+    body: () => `${nav()}<h1>Build your future with KleanKickx</h1><p>We're building a team of people who care about quality, creativity, customer experience and doing great work. See our open roles and apply online.</p>${contact()}`,
+  },
   '/vouchers': {
     title: 'Sneaker Cleaning Gift Vouchers | KleanKickx Accra',
     description: 'Give a KleanKickx gift voucher: Standard Klean ₵50, Deep Klean ₵80, bundles from ₵130. Delivered by email, valid for 6 months.',
