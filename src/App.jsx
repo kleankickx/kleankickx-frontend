@@ -14,6 +14,8 @@ import Checkout from './pages/Checkout';
 import RateAndServices from './pages/RateAndServices';
 import Home from './pages/Home';
 import Impact from './pages/Impact';
+import Careers from './pages/Careers';
+import CareerJob from './pages/CareerJob';
 import ChangePassword from './pages/ChangePassword';
 import AccountProfile from './pages/AccountProfile';
 import OrderReport from './pages/OrderReport';
@@ -137,6 +139,8 @@ const AppContent = () => {
           <Route path="/rate-and-services" element={<RateAndServices />} />
           <Route path="/studio" element={<Navigate to="/" replace />} />
           <Route path="/impact" element={<Impact />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/careers/:slug" element={<CareerJob />} />
           <Route path="/about-us" element={<Navigate to="/" replace />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/auth/reset-password/:uid/:token" element={<ResetPassword />} />
