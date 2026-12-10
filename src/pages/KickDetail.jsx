@@ -5,6 +5,7 @@ import { toast } from 'react-toastify';
 import Footer from '../components/Footer';
 import { ACCOUNT_CSS } from '../components/AccountShell';
 import { KICK_CSS, ShoeIcon } from '../components/KickCard';
+import MaterialMap, { MATERIAL_MAP_CSS } from '../components/MaterialMap';
 import { dueLabel, fmtDay, mergeKicks, updateKick, useKick, useKicks } from '../hooks/useKicks';
 
 const CSS = `
@@ -59,7 +60,7 @@ export default function KickDetail() {
 
   return (
     <div className="kkac">
-      <style>{ACCOUNT_CSS + KICK_CSS + CSS}</style>
+      <style>{ACCOUNT_CSS + KICK_CSS + MATERIAL_MAP_CSS + CSS}</style>
       <div className="kkac-wrap">
         <Link className="kkac-back" to="/account/kicks"><span aria-hidden="true">←</span> My Kicks</Link>
         <header className="kkac-hero">
@@ -96,6 +97,12 @@ export default function KickDetail() {
                     {Number(v.co2e_kg)} kg CO2e kept out of the air
                   </div>
                   {[].concat(v.damage || []).length > 0 && <p className="kkd2-note">We noticed: {[].concat(v.damage).join('; ')}.</p>}
+                  {v.material_map?.length > 0 && (
+                    <div>
+                      <h3 style={{ marginBottom: 12 }}>What they're made of and how to care for them</h3>
+                      <MaterialMap map={v.material_map} passportUrl={v.passport_url} />
+                    </div>
+                  )}
                 </article>
               ))}
             </div>

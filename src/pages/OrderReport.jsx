@@ -4,6 +4,7 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Footer from '../components/Footer';
 import HeroCard, { HERO_CSS } from '../components/HeroCard';
+import MaterialMap, { MATERIAL_MAP_CSS } from '../components/MaterialMap';
 import { useHero, useOrderWorkshop } from '../hooks/useWorkshop';
 
 const PARTS = [['upper', 'Upper'], ['midsole', 'Midsole'], ['outsole', 'Outsole'], ['structure', 'Structure']];
@@ -46,6 +47,7 @@ const CSS = `
   .kkr-empty{margin-top:26px;background:#fff;border:1px solid var(--line);padding:40px 22px;text-align:center;color:var(--muted)}
   @media (max-width:860px){.kkr-grid{grid-template-columns:1fr}}
   ${HERO_CSS}
+  ${MATERIAL_MAP_CSS}
 `;
 
 function Pair({ pair, index }) {
@@ -93,6 +95,12 @@ function Pair({ pair, index }) {
         <div>
           <p className="kkr-eyebrow">Keep them fresh</p>
           <ul className="kkr-tips">{pair.care_tips.map((t) => <li key={t}>{t}</li>)}</ul>
+        </div>
+      )}
+      {pair.material_map?.length > 0 && (
+        <div>
+          <p className="kkr-eyebrow">What they're made of</p>
+          <MaterialMap map={pair.material_map} passportUrl={pair.passport_url} />
         </div>
       )}
     </article>
