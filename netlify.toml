@@ -28,43 +28,44 @@
   status = 301
   force = true
 
-# Short links for posts, bios and posters. Each one goes to a tagged link so GA4 can tell the
-# channels apart (otherwise WhatsApp, TikTok and Instagram traffic shows up as "Direct").
-# 302 (temporary) so we can change where they point without browsers caching the old target.
-# Keep the targets in step with the "KleanKickx Tracked Links" sheet.
+# Short links for posts, chats and posters. Each one goes to the tagged link for that channel in
+# the "KleanKickx Tracked Links" sheet, so GA4 can tell the channels apart (otherwise WhatsApp,
+# TikTok and most Instagram traffic shows up as "Direct"). 302 (temporary) so we can change
+# where they point, e.g. a new campaign name, without browsers caching the old target.
+# No /ig: the sheet keeps the Instagram bio link plain because Instagram tags it itself.
+
+# WhatsApp chats and broadcasts
 [[redirects]]
   from = "/wa"
-  to = "/?utm_source=whatsapp&utm_medium=social&utm_campaign=always_on&utm_content=chat"
+  to = "/?utm_source=whatsapp&utm_medium=chat&utm_campaign=trade_in"
   status = 302
   force = true
 
+# WhatsApp Status
 [[redirects]]
   from = "/ws"
-  to = "/?utm_source=whatsapp&utm_medium=social&utm_campaign=always_on&utm_content=status"
+  to = "/?utm_source=whatsapp&utm_medium=social&utm_campaign=status"
   status = 302
   force = true
 
-[[redirects]]
-  from = "/ig"
-  to = "/?utm_source=instagram&utm_medium=social&utm_campaign=always_on&utm_content=bio"
-  status = 302
-  force = true
-
+# TikTok comment replies and bio
 [[redirects]]
   from = "/tt"
-  to = "/?utm_source=tiktok&utm_medium=social&utm_campaign=always_on&utm_content=bio"
+  to = "/?utm_source=tiktok&utm_medium=social&utm_campaign=bio"
   status = 302
   force = true
 
+# LinkedIn posts and carousels
 [[redirects]]
   from = "/li"
-  to = "/?utm_source=linkedin&utm_medium=social&utm_campaign=always_on"
+  to = "/?utm_source=linkedin&utm_medium=social&utm_campaign=trade_in"
   status = 302
   force = true
 
+# Posters, flyers, stickers (QR codes)
 [[redirects]]
   from = "/qr"
-  to = "/?utm_source=poster&utm_medium=qr&utm_campaign=always_on"
+  to = "/?utm_source=poster&utm_medium=offline&utm_campaign=golf_hills"
   status = 302
   force = true
 
