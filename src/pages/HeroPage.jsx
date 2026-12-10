@@ -6,7 +6,7 @@ import HeroCard, { HERO_CSS, fmtKg, useMounted } from '../components/HeroCard';
 import { ACCOUNT_CSS } from '../components/AccountShell';
 import { useHeroStatus } from '../hooks/useWorkshop';
 
-const DEFAULT_KG_PER_PAIR = 6.2;
+const DEFAULT_KG_PER_PAIR = 4.2; // The Invisible Stream report: 14.0 kg per new pair x 30% displacement
 const plural = (n, one = 'pair', many = 'pairs') => `${n.toLocaleString()} ${n === 1 ? one : many}`;
 
 // Where `pairs` sits on the track: 0 at the first shield, levels.length - 1 at the last.
