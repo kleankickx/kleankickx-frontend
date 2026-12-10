@@ -10,6 +10,7 @@ import { AuthContext } from '../context/AuthContext';
 import Footer from '../components/Footer';
 import { ACCOUNT_CSS, firstError } from '../components/AccountShell';
 import AccountOverview, { OVERVIEW_CSS } from '../components/AccountOverview';
+import PreferencesCard, { PREFS_CSS } from '../components/PreferencesCard';
 
 const GH_PHONE = /^(233|0)?(20|24|25|26|27|28|29|30|50|54|55|56|57|59)[0-9]{7}$/;
 const validPhone = (v) => !v || GH_PHONE.test(String(v).replace(/\D/g, ''));
@@ -130,7 +131,7 @@ export default function AccountProfile() {
 
   return (
     <div className="kkac">
-      <style>{ACCOUNT_CSS + OVERVIEW_CSS + EXTRA_CSS}</style>
+      <style>{ACCOUNT_CSS + OVERVIEW_CSS + PREFS_CSS + EXTRA_CSS}</style>
       <div className="kkac-wrap">
         <header className="kkac-hero" style={{ paddingTop: 44 }}>
           <div>
@@ -253,6 +254,12 @@ export default function AccountProfile() {
               )}
             </aside>
           </div>
+        )}
+        {profile && (
+          <>
+            <h2 className="kkac-sec" id="preferences">Preferences</h2>
+            <PreferencesCard />
+          </>
         )}
       </div>
       <Footer />

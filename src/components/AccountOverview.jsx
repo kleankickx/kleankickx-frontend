@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import api from '../api';
 import { orderStatus, STATUS_TAG_CSS } from '../utils/orderStatus';
 import { daysUntil } from '../hooks/useCreditBalance';
+import KickCard, { KICK_CSS } from './KickCard';
 
 const RECENT = 5;
 
@@ -64,6 +65,9 @@ export const OVERVIEW_CSS = `
     .kkov-row .ar{display:none}
   }
   @media (prefers-reduced-motion:reduce){.kkov-tile::after,.kkov-go span,.kkov-row .ar{transition:none}}
+  .kkov-kicks{background:#fff;border:1px solid var(--line);padding:22px}
+  .kkov-kicks .kkk-grid{border-top:2px solid var(--ink);padding-top:16px}
+  ${KICK_CSS}
   ${STATUS_TAG_CSS}
 `;
 
@@ -93,13 +97,15 @@ export default function AccountOverview() {
       api.get('/api/credits/'),
       api.get('/api/workshop/hero/'),
       api.get('/api/vouchers/user-vouchers/', { params: { scope: 'current' } }),
-    ]).then(([orders, credit, hero, vouchers]) => {
+      api.get('/api/customers/kicks/'),
+    ]).then(([orders, credit, hero, vouchers, kicks]) => {
       if (!alive) return;
       const v = ok(vouchers);
       setData({
         orders: ok(orders),
         credit: ok(credit),
         hero: ok(hero),
+        kicks: ok(kicks),
         vouchers: v === undefined ? undefined : (Array.isArray(v) ? v : v.results || []),
       });
     });
@@ -115,7 +121,9 @@ export default function AccountOverview() {
     );
   }
 
-  const { orders, credit, hero, vouchers } = data;
+  const { orders, credit, hero, vouchers, kicks } = data;
+  const dueKicks = (kicks || []).filter((k) => k.due?.is_due);
+  const shownKicks = [...dueKicks, ...(kicks || []).filter((k) => !k.due?.is_due)].slice(0, 4);
   const recent = orders?.results || [];
   const open = recent.filter(isOpen);
   const shown = (open.length ? open : recent).slice(0, 3);
@@ -156,6 +164,16 @@ export default function AccountOverview() {
         <nav className="kkov-tiles" aria-label="Account overview" style={{ gridTemplateColumns: tiles.length < 4 ? `repeat(${tiles.length},minmax(0,1fr))` : undefined }}>
           {tiles}
         </nav>
+      )}
+
+      {kicks && kicks.length > 0 && (
+        <section className="kkov-kicks" aria-labelledby="kkov-kicks-h">
+          <div className="kkov-head">
+            <h2 id="kkov-kicks-h">{dueKicks.length ? `My Kicks · ${dueKicks.length} due` : 'My Kicks'}</h2>
+            <Link to="/account/kicks">All {kicks.length} {kicks.length === 1 ? 'pair' : 'pairs'} <span aria-hidden="true">→</span></Link>
+          </div>
+          <ul className="kkk-grid">{shownKicks.map((k) => <li key={k.id}><KickCard kick={k} /></li>)}</ul>
+        </section>
       )}
 
       {orders && (

@@ -191,6 +191,7 @@ const Navbar = () => {
   // set apart). Shared by the desktop menu and the mobile drawer.
   const accountLinks = [
     { to: '/orders', label: 'Orders', hint: 'Track Kleans in progress and past orders' },
+    { to: '/account/kicks', label: 'My Kicks', hint: 'Every pair you sent us, and when one is due' },
     { to: '/account/hero', label: 'Climate hero', hint: 'Your level, shields and CO2e' },
     { to: '/account/vouchers', label: 'Vouchers', hint: 'Vouchers you bought or were given' },
     { to: '/referral-dashboard', label: 'Referrals', hint: 'Invite friends, earn rewards' },

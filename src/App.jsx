@@ -40,6 +40,8 @@ const ChangePassword = lazy(() => import('./pages/ChangePassword'));
 const AccountProfile = lazy(() => import('./pages/AccountProfile'));
 const OrderReport = lazy(() => import('./pages/OrderReport'));
 const HeroPage = lazy(() => import('./pages/HeroPage'));
+const MyKicks = lazy(() => import('./pages/MyKicks'));
+const KickDetail = lazy(() => import('./pages/KickDetail'));
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const Promotions = lazy(() => import('./pages/Promotions'));
@@ -299,6 +301,22 @@ const AppContent = () => {
             element={
               <ProtectedRoute>
                 <OrderReport />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/account/kicks"
+            element={
+              <ProtectedRoute>
+                <MyKicks />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/account/kicks/:id"
+            element={
+              <ProtectedRoute>
+                <KickDetail />
               </ProtectedRoute>
             }
           />
