@@ -7,7 +7,7 @@ import { useCartDrawer } from './CartDrawer';
 import { CartContext } from '../context/CartContext';
 import { AuthContext } from '../context/AuthContext';
 import { toast } from 'react-toastify';
-import Logo from '../assets/logo2.png';
+import Logo from '../assets/logo2.webp';
 
 // Top bar buttons in the editorial style: square, ink and the brand green.
 const NAV_CSS = `

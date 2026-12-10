@@ -1,67 +1,69 @@
 import { BrowserRouter as Router, Route, Routes, useLocation, Navigate } from 'react-router-dom';
-import { GoogleOAuthProvider } from '@react-oauth/google';
 import { CartProvider } from './context/CartContext';
 import AppToasts from './components/AppToasts';
 import 'react-toastify/dist/ReactToastify.css';
 import Navbar from './components/Navbar';
 import PartnerNavbar from './components/PartnerNavbar';
-import Register from './pages/Register';
-import VerifyEmail from './pages/VerifyEmail';
-import Services from './pages/Services';
-import Cart from './pages/Cart';
-import Login from './pages/Login';
-import Checkout from './pages/Checkout';
-import RateAndServices from './pages/RateAndServices';
 import Home from './pages/Home';
-import Impact from './pages/Impact';
-import Careers from './pages/Careers';
-import CareerJob from './pages/CareerJob';
-import Blog from './pages/Blog';
-import BlogPost from './pages/BlogPost';
-import ChangePassword from './pages/ChangePassword';
-import AccountProfile from './pages/AccountProfile';
-import OrderReport from './pages/OrderReport';
-import HeroPage from './pages/HeroPage';
-import ForgotPassword from './pages/ForgotPassword';
-import ResetPassword from './pages/ResetPassword';
-import Promotions from './pages/Promotions';
-import ReferralDashboard from './pages/ReferralDashboard';
 import AuthProvider, { AuthContext } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
-import GetOrder from './pages/GetOrder';
-import MyOrders from './pages/MyOrders';
-import VoucherStore from './pages/VoucherStore';
-import PaymentStatus from './pages/PaymentStatus';
-import PaymentRetry from './pages/PaymentRetry';
-import FailedOrders from './pages/FailedOrders';
-import AccountVouchers from './pages/AccountVouchers';
-import RedeemVoucher from './pages/RedeemVoucher';
-import VoucherPurchaseSuccess from './pages/VoucherPurchaseSuccess';
-import { useContext, useEffect } from 'react';
+import { lazy, Suspense, useContext, useEffect } from 'react';
 import Seo from './components/Seo';
 import CartNoticeProvider from './components/CartNotice';
 import CartDrawerProvider from './components/CartDrawer';
 import ScrollToTop from './components/ScrollToTop';
-import UserVerifyEmail from './pages/UserVerifyEmail';
 import NotFound from './pages/NotFound';
-import PartnerRegister from './pages/PartnerRegister';
-import PartnerDashboard from './pages/PartnerDashboard';
-import PartnerServices from './pages/PartnerServices';
-import PartnerOrderSuccess from './pages/PartnerOrderSuccess';
-import PartnerOrderDetail from './pages/PartnerOrderDetail';
-import PartnerCheckout from './pages/PartnerCheckout';
-import PartnerOrders from './pages/PartnerOrders';
 import PartnerRoute from './components/PartnerRoute';
 import FloatingNav from './components/FloatingNav';
-import PartnerInvoices from './pages/PartnerInvoices';
-import PartnerInvoiceDetail from './pages/PartnerInvoiceDetails';
-import KleanKickxLegal from './pages/KleanKickxLegal';
 import MaintenanceGate from './components/MaintenanceGate';
 
 
 import AppLoader from './components/AppLoader';
 import { toast } from 'react-toastify';
 import { capturePromoCodeFromUrl } from './utils/promoCode';
+
+// Every page except the homepage loads on first visit, so the homepage doesn't download
+// the whole site's code. Home stays in the main bundle because it's the landing page.
+const Register = lazy(() => import('./pages/Register'));
+const VerifyEmail = lazy(() => import('./pages/VerifyEmail'));
+const Services = lazy(() => import('./pages/Services'));
+const Cart = lazy(() => import('./pages/Cart'));
+const Login = lazy(() => import('./pages/Login'));
+const Checkout = lazy(() => import('./pages/Checkout'));
+const RateAndServices = lazy(() => import('./pages/RateAndServices'));
+const Impact = lazy(() => import('./pages/Impact'));
+const Careers = lazy(() => import('./pages/Careers'));
+const CareerJob = lazy(() => import('./pages/CareerJob'));
+const Blog = lazy(() => import('./pages/Blog'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
+const ChangePassword = lazy(() => import('./pages/ChangePassword'));
+const AccountProfile = lazy(() => import('./pages/AccountProfile'));
+const OrderReport = lazy(() => import('./pages/OrderReport'));
+const HeroPage = lazy(() => import('./pages/HeroPage'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword'));
+const Promotions = lazy(() => import('./pages/Promotions'));
+const ReferralDashboard = lazy(() => import('./pages/ReferralDashboard'));
+const GetOrder = lazy(() => import('./pages/GetOrder'));
+const MyOrders = lazy(() => import('./pages/MyOrders'));
+const VoucherStore = lazy(() => import('./pages/VoucherStore'));
+const PaymentStatus = lazy(() => import('./pages/PaymentStatus'));
+const PaymentRetry = lazy(() => import('./pages/PaymentRetry'));
+const FailedOrders = lazy(() => import('./pages/FailedOrders'));
+const AccountVouchers = lazy(() => import('./pages/AccountVouchers'));
+const RedeemVoucher = lazy(() => import('./pages/RedeemVoucher'));
+const VoucherPurchaseSuccess = lazy(() => import('./pages/VoucherPurchaseSuccess'));
+const UserVerifyEmail = lazy(() => import('./pages/UserVerifyEmail'));
+const PartnerRegister = lazy(() => import('./pages/PartnerRegister'));
+const PartnerDashboard = lazy(() => import('./pages/PartnerDashboard'));
+const PartnerServices = lazy(() => import('./pages/PartnerServices'));
+const PartnerOrderSuccess = lazy(() => import('./pages/PartnerOrderSuccess'));
+const PartnerOrderDetail = lazy(() => import('./pages/PartnerOrderDetail'));
+const PartnerCheckout = lazy(() => import('./pages/PartnerCheckout'));
+const PartnerOrders = lazy(() => import('./pages/PartnerOrders'));
+const PartnerInvoices = lazy(() => import('./pages/PartnerInvoices'));
+const PartnerInvoiceDetail = lazy(() => import('./pages/PartnerInvoiceDetails'));
+const KleanKickxLegal = lazy(() => import('./pages/KleanKickxLegal'));
 
 // Component to conditionally render the appropriate navbar
 const ConditionalNavbar = () => {
@@ -129,6 +131,7 @@ const AppContent = () => {
       <ConditionalNavbar />
       <FloatingNav />
       <main className="flex-grow">
+        <Suspense fallback={<div style={{ minHeight: '100vh' }} aria-busy="true" />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/auth/login" element={<Login />} />
@@ -350,6 +353,7 @@ const AppContent = () => {
 
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </main>
       <AppToasts />
     </div>
@@ -357,10 +361,9 @@ const AppContent = () => {
 };
 
 function App() {
-  const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
-
+  // Google's sign-in script is loaded by GoogleButton (components/AuthLayout.jsx) on the
+  // login and register pages only, not on every page.
   return (
-    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <Router basename="/">
         <MaintenanceGate>
           <AuthProvider>
@@ -376,7 +379,6 @@ function App() {
           </AuthProvider>
         </MaintenanceGate>
       </Router>
-    </GoogleOAuthProvider>
   );
 }
 

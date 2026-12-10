@@ -21,7 +21,7 @@ export default function AppLoader({ label = 'Loading KleanKickx' }) {
   return (
     <div className="kkl" role="status" aria-live="polite" aria-label={label}>
       <AppLoaderStyles />
-      <img className="kkl-logo" src="/images/kleankickx-logo.png" alt="" width="168" height="56" />
+      <img className="kkl-logo" src="/images/kleankickx-logo.webp" alt="" width="168" height="56" />
       <span className="kkl-line" aria-hidden="true" />
     </div>
   );

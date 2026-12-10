@@ -1,6 +1,6 @@
 // src/pages/Maintenance.jsx
 import { useState } from 'react';
-import Logo from '../assets/logo2.png';
+import Logo from '../assets/logo2.webp';
 
 const formatBackAt = (iso) => {
   if (!iso) return null;

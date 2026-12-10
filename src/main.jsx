@@ -9,9 +9,10 @@ Sentry.init({
   // Setting this option to true will send default PII data to Sentry.
   // For example, automatic IP address collection on events
   sendDefaultPii: false,
+  // Session Replay is added after the page has loaded (below), so its ~150 KB doesn't
+  // slow the first view. The replay sample rates below still apply once it's added.
   integrations: [
     Sentry.browserTracingIntegration(),
-    Sentry.replayIntegration()
   ],
   // Tracing
   tracesSampleRate: 0.2, // 20% of page loads and API calls
@@ -24,6 +25,15 @@ Sentry.init({
   // Enable logs to be sent to Sentry
   enableLogs: true
 });
+
+// Added on the visitor's first scroll/tap/key press (or after 15 s): see the script in index.html.
+const addReplay = () => {
+  Sentry.lazyLoadIntegration('replayIntegration')
+    .then((replayIntegration) => Sentry.addIntegration(replayIntegration()))
+    .catch(() => {}); // blocked by an ad blocker or offline: the site works without it
+};
+if (window.kkEngaged?.()) addReplay();
+else window.addEventListener('kk:engaged', addReplay, { once: true });
 
 
 // --- GOOGLE ANALYTICS DYNAMIC INITIALIZATION ---

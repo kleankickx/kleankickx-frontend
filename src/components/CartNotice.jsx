@@ -8,6 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CartContext } from '../context/CartContext';
 import { useCartDrawer } from './CartDrawer';
+import { cdnImage } from '../utils/cdnImage';
 
 const CartNoticeContext = createContext({ showAdded: () => {} });
 export const useCartNotice = () => useContext(CartNoticeContext);
@@ -61,7 +62,7 @@ const Notice = ({ notice, onClose, onPause, onResume }) => {
     >
       <motion.div className="kk-island-body" variants={content} initial="hidden" animate="shown" exit="gone">
         <div className="kk-island-thumb">
-          {notice.image ? <img src={notice.image} alt="" /> : <span className="kk-island-thumb-fallback" />}
+          {notice.image ? <img src={cdnImage(notice.image, 160)} alt="" /> : <span className="kk-island-thumb-fallback" />}
           <svg className="kk-island-ring" viewBox="0 0 56 56" aria-hidden="true">
             <circle cx="28" cy="28" r="25" className="track" />
             <motion.circle

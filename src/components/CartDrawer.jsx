@@ -16,6 +16,7 @@ import { SIGNUP_CREDIT_LABEL } from '../config/offers';
 import api from '../api';
 import useQuickAdd from '../hooks/useQuickAdd';
 import { prepareCartPhoto, photoSrc } from '../utils/cartPhoto';
+import { cdnImage } from '../utils/cdnImage';
 
 const FALLBACK_IMG = '/images/service-fallback.svg';
 const SWIFT = [0.77, 0, 0.18, 1];          // the site's --swift easing
@@ -127,7 +128,7 @@ const Line = ({ item, index }) => {
   const { updateQuantity, removeFromCart } = useContext(CartContext);
   const [busy, setBusy] = useState(false);
   const name = item.service_details?.name || item.service_name || 'Service';
-  const image = item.service_details?.image_url || FALLBACK_IMG;
+  const image = cdnImage(item.service_details?.image_url, 240) || FALLBACK_IMG;
   const free = item.is_free_signup_service;
   const voucher = item.is_voucher_redeem;
   const pairs = pairsOf(item);
@@ -242,7 +243,7 @@ const QuickPicks = () => {
         {(picks || [0, 1, 2]).map((svc, i) => (svc?.id ? (
           <motion.li key={svc.id} initial={{ y: 10 }} animate={{ y: 0 }}
             transition={{ delay: 0.35 + i * 0.07, duration: 0.45, ease: SWIFT }}>
-            <img src={svc.image || FALLBACK_IMG} alt="" loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = FALLBACK_IMG; }} />
+            <img src={cdnImage(svc.image, 240) || FALLBACK_IMG} alt="" loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = FALLBACK_IMG; }} />
             <div className="kkc-pick-main">
               <p className="kkc-pick-name">{svc.name}</p>
               <p className="kkc-pick-price">{money(svc.price)}{Number(svc.included_quantity) > 1 ? ` / ${svc.included_quantity} pairs` : ' / pair'}</p>

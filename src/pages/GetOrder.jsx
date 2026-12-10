@@ -11,6 +11,7 @@ import OrderStatusStepper from '../components/OrderStatusStepper';
 import PairPhotos from '../components/PairPhotos';
 import WorkshopPanel from '../components/WorkshopPanel';
 import { orderStatus, STATUS_TAG_CSS } from '../utils/orderStatus';
+import { cdnImage } from '../utils/cdnImage';
 
 const ease = [0.77, 0, 0.18, 1];
 const cedi = (v) => `₵${(parseFloat(v) || 0).toFixed(2)}`;
@@ -106,7 +107,7 @@ const OrderItemRow = ({ item, onImageClick }) => {
     return (
         <li className="kkd-item">
             <span className="kkd-item-pic" aria-hidden="true">
-                {item.service?.image ? <img src={item.service.image} alt="" loading="lazy" /> : null}
+                {item.service?.image ? <img src={cdnImage(item.service.image, 240)} alt="" loading="lazy" /> : null}
             </span>
             <div className="kkd-item-main">
                 <p className="kkd-item-name">{item.service?.name}</p>

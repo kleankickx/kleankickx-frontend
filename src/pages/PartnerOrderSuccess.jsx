@@ -4,7 +4,7 @@ import { useNavigate, useLocation, useParams } from 'react-router-dom';
 import { CheckCircle, Package, Calendar, FileText, ArrowRight, Home, Receipt, Clock } from 'lucide-react';
 import { toast } from 'react-toastify';
 import api from '../api';
-import logo from "../assets/logo2.png";
+import logo from "../assets/logo2.webp";
 
 const PartnerOrderSuccess = () => {
   const navigate = useNavigate();

@@ -12,7 +12,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { AuthContext } from '../context/AuthContext';
 import api from '../api';
-import logo from "../assets/logo2.png";
+import logo from "../assets/logo2.webp";
 import { motion } from 'framer-motion';
 
 const ResetPassword = () => {

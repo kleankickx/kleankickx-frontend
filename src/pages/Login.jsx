@@ -7,7 +7,7 @@ import { AuthContext } from '../context/AuthContext';
 import { EyeIcon, EyeSlashIcon } from '@heroicons/react/24/outline';
 import 'react-toastify/dist/ReactToastify.css';
 import { motion, AnimatePresence } from 'framer-motion';
-import logo from "../assets/logo2.png";
+import logo from "../assets/logo2.webp";
 import api from '../api';
 import AuthLayout, { Field, SubmitButton, GoogleButton } from '../components/AuthLayout';
 import { getReturnTo, continueSearch } from '../utils/returnTo';

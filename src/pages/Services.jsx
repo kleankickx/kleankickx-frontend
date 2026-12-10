@@ -13,6 +13,7 @@ import { useCartNotice } from '../components/CartNotice';
 import { useCartDrawer } from '../components/CartDrawer';
 import useCreditBalance, { daysUntil } from '../hooks/useCreditBalance';
 import { SIGNUP_CREDIT_LABEL } from '../config/offers';
+import { cdnImage } from '../utils/cdnImage';
 
 
 const fadeInUp = {
@@ -485,7 +486,7 @@ const handleAddToCart = async (service) => {
         variants={fadeInUp}
       >
         <div className="kksv-pic">
-          <img src={service.image} alt="" loading="lazy" onError={(e) => { e.target.onerror = null; e.target.src = '/images/service-fallback.svg'; }} />
+          <img src={cdnImage(service.image, 640)} alt="" loading="lazy" onError={(e) => { e.target.onerror = null; e.target.src = '/images/service-fallback.svg'; }} />
           {isFreeService
             ? <span className="kksv-flag">{canClaimFreeService ? 'Free for you' : showAlreadyClaimed ? 'Claimed' : 'Sign-up gift'}</span>
             : isBundle && service.savingsAmount ? <span className="kksv-flag">Save ₵{service.savingsAmount}</span> : null}

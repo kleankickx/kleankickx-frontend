@@ -6,6 +6,7 @@ import { AuthContext } from '../context/AuthContext';
 import useQuickAdd from '../hooks/useQuickAdd';
 import useCreditBalance, { daysUntil } from '../hooks/useCreditBalance';
 import { SIGNUP_CREDIT_LABEL, SIGNUP_CREDIT_DAYS } from '../config/offers';
+import { cdnImage } from '../utils/cdnImage';
 
 // Photo at the top of a homepage service card. `images` is null while loading.
 const ServicePhoto = ({ images, kind, alt }) => {
@@ -13,7 +14,7 @@ const ServicePhoto = ({ images, kind, alt }) => {
   return (
     <div className={`pic ${images === null ? 'loading' : ''}`}>
       {src ? (
-        <img src={src} alt={alt} loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+        <img src={cdnImage(src, 640)} alt={alt} loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
       ) : (
         images !== null && (
           <svg viewBox="0 0 64 40" aria-hidden="true">
@@ -29,8 +30,8 @@ const ServicePhoto = ({ images, kind, alt }) => {
 // Hero slideshow: no labels, arrows or dots. It crossfades on its own, follows a drag or swipe,
 // leans with the pointer and drifts on scroll. Pauses on hover, while dragging and when the tab is hidden.
 const HERO_SLIDES = [
-  { src: 'images/before-after.jpg', alt: 'White sneakers caked in dirt beside the same pair after a KleanKickx clean', pos: '50% 20%' },
-  { src: 'images/market.jpg', alt: 'A trader opening a sack of secondhand sneakers beside piles of shoes at an Accra market' },
+  { src: 'images/before-after.webp', small: 'images/before-after-800.webp', alt: 'White sneakers caked in dirt beside the same pair after a KleanKickx clean', pos: '50% 20%' },
+  { src: 'images/market.webp', small: 'images/market-800.webp', alt: 'A trader opening a sack of secondhand sneakers beside piles of shoes at an Accra market' },
 ];
 const HERO_MS = 6500;
 
@@ -111,7 +112,7 @@ const HeroShow = ({ children }) => {
       <div className="show" ref={showRef}>
         {HERO_SLIDES.map((sl, k) => (
           <div key={sl.src} className={`sl ${k === i ? 'on' : ''}`} aria-hidden={k !== i}>
-            <img src={sl.src} alt={sl.alt} draggable="false" style={sl.pos ? { objectPosition: sl.pos } : undefined}
+            <img src={sl.src} srcSet={`${sl.small} 800w, ${sl.src} 1600w`} sizes="100vw" alt={sl.alt} draggable="false" style={sl.pos ? { objectPosition: sl.pos } : undefined}
               fetchPriority={k === 0 ? 'high' : 'auto'} loading={k === 0 ? 'eager' : 'lazy'} />
           </div>
         ))}
@@ -703,7 +704,7 @@ const Home = () => {
               <div className="pk-r" aria-live="polite">
                 {selectedService?.image && (
                   <div className="pk-pic">
-                    <img key={selectedService.image} src={selectedService.image} alt={`${selectedBundle.name}: ${bundleSelection} ${bundleSelection === 1 ? 'pair' : 'pairs'} of sneakers`}
+                    <img key={selectedService.image} src={cdnImage(selectedService.image, 800)} alt={`${selectedBundle.name}: ${bundleSelection} ${bundleSelection === 1 ? 'pair' : 'pairs'} of sneakers`}
                       loading="lazy" onError={(e) => { e.currentTarget.parentElement.style.display = 'none'; }} />
                   </div>
                 )}
@@ -815,8 +816,8 @@ const Home = () => {
               <p>A real Deep Klean from the studio. Midsoles brightened, grime lifted from the mesh, laces refreshed.</p>
             </div>
             <div className="ba">
-              <figure className="before"><img src="images/before-after.jpg" style={{ objectPosition: '0% 50%' }} alt="White sneakers before cleaning, caked in dirt" loading="lazy" /><figcaption>BEFORE</figcaption></figure>
-              <figure className="after rv"><img src="images/before-after.jpg" style={{ objectPosition: '100% 50%' }} alt="The same sneakers after a KleanKickx clean, bright white" loading="lazy" /><figcaption>AFTER</figcaption></figure>
+              <figure className="before"><img src="images/before-after.webp" style={{ objectPosition: '0% 50%' }} alt="White sneakers before cleaning, caked in dirt" loading="lazy" /><figcaption>BEFORE</figcaption></figure>
+              <figure className="after rv"><img src="images/before-after.webp" style={{ objectPosition: '100% 50%' }} alt="The same sneakers after a KleanKickx clean, bright white" loading="lazy" /><figcaption>AFTER</figcaption></figure>
             </div>
           </div>
         </section>

@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { toast } from 'react-toastify';
 import { Eye, EyeOff, Building, Mail, Phone, User, Lock, Briefcase, Calendar, Info, HelpCircle } from 'lucide-react';
-import logo from "../assets/logo2.png";
+import logo from "../assets/logo2.webp";
 import api from '../api';
 
 const PartnerRegister = () => {

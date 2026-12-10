@@ -4,7 +4,7 @@
 // On phones the brand panel becomes a short strip above the form.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useGoogleLogin } from '@react-oauth/google';
+import { GoogleOAuthProvider, useGoogleLogin } from '@react-oauth/google';
 import { motion, useReducedMotion } from 'framer-motion';
 import { EyeIcon, EyeSlashIcon } from '@heroicons/react/24/outline';
 
@@ -168,7 +168,15 @@ export const useGoogleWidth = () => {
 /** Our own "Continue with Google" button (Google's popup flow). Calls onToken with
  *  { access_token }, which AuthContext.googleLogin sends to the API. Keeps Google's
  *  coloured G, as their branding rules require for custom buttons. */
-export const GoogleButton = ({ label = 'Continue with Google', onToken, onError, disabled }) => {
+// The provider lives here, not around the whole app, so Google's ~100 KB sign-in script
+// only loads on pages that show this button (login, register).
+export const GoogleButton = (props) => (
+  <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
+    <GoogleButtonInner {...props} />
+  </GoogleOAuthProvider>
+);
+
+const GoogleButtonInner = ({ label = 'Continue with Google', onToken, onError, disabled }) => {
   const [opening, setOpening] = useState(false);
   const start = useGoogleLogin({
     flow: 'implicit',
