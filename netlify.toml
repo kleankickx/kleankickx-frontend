@@ -1,14 +1,5 @@
 # Rules run top to bottom; the first match wins. Keep the /* catch-all last.
 
-# The old Netlify address shows up in GA4 as a referral. Send it to the real site, keeping
-# the path. Only this exact host: deploy previews (deploy-preview-N--kleankickx.netlify.app)
-# are different hosts and keep working.
-[[redirects]]
-  from = "https://kleankickx.netlify.app/*"
-  to = "https://kleankickx.com/:splat"
-  status = 301
-  force = true
-
 # Retired pages go to the homepage (permanent, so search engines carry their ranking over)
 [[redirects]]
   from = "/about-us"

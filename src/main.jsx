@@ -28,8 +28,12 @@ Sentry.init({
 
 // --- GOOGLE ANALYTICS DYNAMIC INITIALIZATION ---
 const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID;
+// Only the live site reports to GA4. Staging (kleankickx.netlify.app), deploy previews and
+// localhost would otherwise add the team's own visits to the numbers, and clicks from staging
+// to the live site show up as a "kleankickx.netlify.app" referral.
+const LIVE_HOSTS = ['kleankickx.com', 'www.kleankickx.com'];
 
-if (GA_ID) {
+if (GA_ID && LIVE_HOSTS.includes(window.location.hostname)) {
   // 1. Inject the script tag into the head
   const script = document.createElement('script');
   script.async = true;
