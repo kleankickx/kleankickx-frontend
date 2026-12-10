@@ -8,14 +8,15 @@ import { DOC_CSS } from './KrewTerms';
 const STEPS = [
   ['Get your link', 'Once you’re approved, your dashboard shows your personal link and code. Copy the link and put it in your bio on every platform you use.'],
   ['Create with your free Kleans', 'Every month you get free Kleans. Bring your pairs, film the before and after, the unboxing, the fit: whatever feels like you. No scripts, no campaigns.'],
-  ['Post it your way', 'Share it when and how you like. Say clearly that you’re a KleanKrew partner (#ad). Point people to the link in your bio or your code.'],
+  ['Post it your way', 'Share it when and how you like. Say clearly that you’re a KleanKrew partner (#ad). Point people to the link in your bio or your code, and tell them it gets them 20% off their first order.'],
   ['Earn on every Klean', 'When someone new books through your link or code, you earn on their first order and on every order for the next 90 days.'],
 ];
 
 const FAQ = [
   ['Is this the same as Refer a Friend?', 'No. Refer a Friend is for customers: they share a code and collect points. KleanKrew is for creators: you earn cash commission. They are separate programmes and a customer can only count for one of them.'],
   ['What if someone taps my link but books a week later?', 'It still counts. Your link counts for 30 days after they tap it, as long as they book on the same phone or sign in to the same account. If they type another creator’s code at checkout, the code wins.'],
-  ['What if a customer already used KleanKickx before?', 'They don’t count. KleanKrew pays for bringing new customers.'],
+  ['What do my followers get?', '20% off the Kleans on their first order, when they use your link or type your code at checkout. It doesn’t add to other first-order offers: they get whichever saves more.'],
+  ['What if a customer already used KleanKickx before?', 'They don’t count, and they don’t get the 20% off. KleanKrew is for bringing new customers.'],
   ['Why is my commission pending?', 'Commission is approved 7 days after the customer’s pairs are delivered, in case of a refund. Then it’s in your wallet.'],
   ['Can I use my own code?', 'No. Your own orders, accounts linked to you and fake accounts never earn commission, and they can end the partnership.'],
   ['Do I need lots of followers?', 'No. What matters is people who trust you and actually book. A small, real audience often does better than a big one.'],
@@ -39,9 +40,9 @@ export default function KrewGuide() {
         </div>
 
         <h2>What you earn per person</h2>
-        <p>For every new customer you bring:</p>
+        <p>Every new customer you bring gets <b>20% off their first order</b>. Then you earn:</p>
         <ul>
-          <li><b>15% of their first order.</b> A ₵100 Klean earns you ₵15.</li>
+          <li><b>15% of their first order.</b> A ₵100 Klean costs them ₵80 with your discount, and earns you ₵12.</li>
           <li><b>10% of every order for 90 days</b> after that first order. If they come back twice more for ₵100 each, that&apos;s another ₵20.</li>
           <li>We pay on what they paid for the Kleans after discounts and credit. Pickup and delivery don&apos;t count.</li>
         </ul>

@@ -157,7 +157,7 @@ export default function KrewDashboard() {
             <p className="kkac-eyebrow">KleanKrew · {c.tier_name}</p>
             <h1>Hi, {c.display_name.split(' ')[0]}</h1>
             <p className="sub">{suspended ? 'Your account is paused, so new referrals don\'t count right now. Email us if you think this is a mistake.'
-              : `You earn ${c.first_rate_bps / 100}% of a new customer's first order and ${c.repeat_rate_bps / 100}% of their orders for 90 days.`}</p>
+              : `New customers get 20% off their first order with your link or code. You earn ${c.first_rate_bps / 100}% of that first order and ${c.repeat_rate_bps / 100}% of their orders for 90 days.`}</p>
           </div>
         </header>
         {data.terms && !data.terms.up_to_date && <TermsBanner terms={data.terms} onSaved={setData} />}

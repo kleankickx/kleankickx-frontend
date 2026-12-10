@@ -35,7 +35,7 @@ export default function KrewTerms() {
         <div className="kkkt-tldr">
           <b>The short version</b>
           <ul>
-            <li>Put your link in your bio. Earn 15% of a new customer&apos;s first order and 10% of their orders for 90 days.</li>
+            <li>Put your link in your bio. Your followers get 20% off their first order. You earn 15% of a new customer&apos;s first order and 10% of their orders for 90 days.</li>
             <li>Withdraw from ₵50 to Mobile Money every month, or spend your earnings on Kleans.</li>
             <li>Free Kleans every month to create content with. No scripts, no campaigns: create your way, and say #ad.</li>
             <li>Content made with your free Kleans is co-owned. Both of us can use it freely.</li>

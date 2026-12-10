@@ -158,7 +158,7 @@ export default function Krew() {
         <div className="kkac-wrap">
           <p className="kkac-eyebrow">KleanKrew creator programme</p>
           <h1>Create the change. <span>Share in it.</span></h1>
-          <p>Put your link in your bio and create your way. Earn {p.first_order_rate || 15}% of a new customer&apos;s first order and {p.repeat_rate || 10}% of every order for {p.window_days || 90} days. Withdraw to Mobile Money or spend it on Kleans. Plus free Kleans every month to create with.</p>
+          <p>Put your link in your bio and create your way. Earn {p.first_order_rate || 15}% of a new customer&apos;s first order and {p.repeat_rate || 10}% of every order for {p.window_days || 90} days. Your followers get {p.customer_discount || 20}% off their first order. Withdraw to Mobile Money or spend it on Kleans. Plus free Kleans every month to create with.</p>
           <div className="kkk-cta">
             <a className="kkac-btn go" href="#apply">Apply now <span className="ar" aria-hidden="true">→</span></a>
             <Link className="kkac-btn" to="/krew/guide">Creator guide</Link>
@@ -179,7 +179,7 @@ export default function Krew() {
 
         <h2 className="kkk-h2">How it works</h2>
         <div className="kkk-four">
-          <div className="kkk-box"><b>1</b><h3>Link in bio</h3><p>Get your personal link and code. Put the link in your bio.</p></div>
+          <div className="kkk-box"><b>1</b><h3>Link in bio</h3><p>Get your personal link and code. Put the link in your bio. Anyone new who uses it gets {p.customer_discount || 20}% off their first order.</p></div>
           <div className="kkk-box"><b>2</b><h3>Create with free Kleans</h3><p>Use your free Kleans every month to make content. No scripts, no campaigns: your style.</p></div>
           <div className="kkk-box"><b>3</b><h3>Post your way</h3><p>Share when and how you like. Just label it #ad or &ldquo;KleanKrew partner&rdquo;.</p></div>
           <div className="kkk-box"><b>4</b><h3>Earn and climb</h3><p>Earn on every Klean you bring in and climb the creator leaderboard.</p></div>
@@ -208,6 +208,7 @@ export default function Krew() {
         <ul className="kkk-rules">
           <li>Your link counts for {p.link_days || 30} days after someone taps it. If they type a creator&apos;s code at checkout, the code wins.</li>
           <li>Only new customers count: people who haven&apos;t had a paid, completed Klean before.</li>
+          <li>New customers who use your link or code get {p.customer_discount || 20}% off the Kleans on their first order. It doesn&apos;t add to other first-order offers: they get whichever saves more.</li>
           <li>We pay on what they pay for Kleans after discounts and credit. Pickup and delivery aren&apos;t included.</li>
           <li>Commission shows as pending when they pay, and is approved {p.approval_days || 7} days after their pairs are delivered. Refunds reduce it.</li>
           <li>No commission on free orders, your own orders, duplicate accounts or partner orders.</li>

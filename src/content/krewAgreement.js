@@ -21,6 +21,7 @@ export const AGREEMENT = [
       'A tap on your link counts for 30 days. If someone types a creator\'s code at checkout, the code wins over any link.',
       'Only new customers count: people who haven\'t had a paid, completed Klean before.',
       'Each customer belongs to one creator, the one whose link or code brought their first paid order. We never move a customer to another creator.',
+      'New customers who use your link or code get 20% off the Kleans on their first paid order (or whatever creator discount we show at checkout at the time). It doesn\'t add to other first-order offers: they get whichever saves more. Don\'t promise any other discount.',
     ],
   ]],
   ['4. What you earn', [

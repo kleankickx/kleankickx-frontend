@@ -44,6 +44,14 @@ const buildDiscountsPayload = (summary) => {
             promotion_code: summary.appliedPromotion.code
         });
     }
+    if (summary.canUseKrew && summary.creatorOffer) {
+        // The server checks the code or link again and works out the amount.
+        appliedDiscounts.push({
+            type: "krew",
+            code: summary.creatorOffer.code,
+            click_id: summary.creatorOffer.click_id || null,
+        });
+    }
     return appliedDiscounts.length > 0 ? appliedDiscounts : null;
 };
 

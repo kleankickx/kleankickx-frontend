@@ -94,6 +94,7 @@ const Checkout = () => {
   // "How did you hear about us?" is asked once per customer: hidden once they've answered.
   const [askHeardAbout, setAskHeardAbout] = useState(false);
   const [creatorCode, setCreatorCode] = useState('');
+  const [creatorOffer, setCreatorOffer] = useState(null);
 
   // Base URL for backend API
   const baseURL = import.meta.env.VITE_BACKEND_URL || 'http://127.0.0.1:10000';
@@ -241,6 +242,7 @@ const Checkout = () => {
       isSelfHandled,
       creditBalance: credit.balance,
       useCredit,
+      creatorOffer,
     });
   }, [
     cart, 
@@ -255,7 +257,8 @@ const Checkout = () => {
     redeemedPointsDiscount,
     isSelfHandled,
     credit,
-    useCredit
+    useCredit,
+    creatorOffer
   ]);
 
   // The day's public promotion, if any (applied automatically when no code is in use).
@@ -689,7 +692,7 @@ const Checkout = () => {
                         </select>
                         <p id="heard-about-help" className="kkco-help">Optional. It helps us know where to share KleanKickx.</p>
                       </div>}
-                      <CreatorCodeField value={creatorCode} onChange={setCreatorCode} />
+                      <CreatorCodeField value={creatorCode} onChange={setCreatorCode} onOffer={setCreatorOffer} note={summary?.krewNote} />
                     </section>
 
                     <PaymentCard />

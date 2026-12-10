@@ -12,6 +12,7 @@ export const calculateOrderSummary = ({
   isSelfHandled = false, // Add default value
   creditBalance = 0, // store credit the customer has (e.g. the GHS 50 sign-up credit)
   useCredit = false, // whether they chose to use it
+  creatorOffer = null, // KleanKrew creator discount from /api/krew/offer/ ({ eligible, percentage, display_name, code })
 }) => {
   // Helper to ensure values are treated as numbers
   const toFloat = (value) => parseFloat(value || 0);
@@ -86,6 +87,22 @@ export const calculateOrderSummary = ({
     }
   }
 
+  // KleanKrew creator discount (first order through a creator's code or link). Like the
+  // backend, it doesn't stack with sign-up, referral or promo-code discounts: keep whichever saves more.
+  let krewAmount = creatorOffer?.eligible ? (toFloat(subtotal) * toFloat(creatorOffer.percentage)) / 100 : 0;
+  let krewNote = '';
+  if (krewAmount > 0) {
+    const others = signupAmount + referralAmount + promoAmount;
+    if (krewAmount >= others) {
+      if (others > 0) krewNote = 'Your creator discount saves more, so we used it instead of your other discount.';
+      signupAmount = 0; referralAmount = 0; promoAmount = 0;
+      useSignup = false; useReferral = false;
+    } else {
+      krewAmount = 0;
+      krewNote = "Your other discount saves more on this order, so we're using that instead.";
+    }
+  }
+
   // --- 4. Final Totals ---
 
   const totalBeforeDiscounts = subtotal + deliveryFee + pickupFee;
@@ -94,7 +111,8 @@ export const calculateOrderSummary = ({
     signupAmount +
     referralAmount +
     redeemedPointsDiscountAmount +
-    promoAmount;
+    promoAmount +
+    krewAmount;
 
   // Store credit pays for Kleans only, after discounts; never pickup or delivery.
   // The backend applies the same rule and is the source of truth.
@@ -132,6 +150,12 @@ export const calculateOrderSummary = ({
     appliedPromotion, // Full promotion object for UI display
     promoDiscountAmount: toFloat(promoAmount), // after the typed-in code rule
     codeNote, // why a typed-in code was or wasn't used alongside other discounts
+
+    // KleanKrew creator discount
+    creatorOffer,
+    canUseKrew: krewAmount > 0,
+    krewDiscountAmount: toFloat(krewAmount),
+    krewNote,
     
     // Store credit
     creditAvailable: toFloat(creditAvailable),
