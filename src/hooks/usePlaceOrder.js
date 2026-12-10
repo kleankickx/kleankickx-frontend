@@ -158,7 +158,7 @@ export const usePlaceOrder = (
         }
     }, [baseURL, logout, navigate, setAccessToken, setRefreshToken]);
 
-    const handlePayment = useCallback(async (summary, cart, phoneNumber, delivery, pickup, useSame, pickupTime, isSelfHandled = false) => {
+    const handlePayment = useCallback(async (summary, cart, phoneNumber, delivery, pickup, useSame, pickupTime, isSelfHandled = false, heardAbout = '') => {
         if (placingRef.current) return;
 
         setPlacing(true);
@@ -205,6 +205,8 @@ export const usePlaceOrder = (
                 // The server works out how much credit to take; this only says the customer wants it.
                 use_credit: Boolean(summary.useCredit),
             };
+            // Optional "How did you hear about us?" answer, for channel reporting.
+            if (heardAbout) orderData.heard_about = heardAbout;
             
             if (!isSelfHandled) {
                 orderData.delivery_location = delivery;

@@ -1,3 +1,14 @@
+# Rules run top to bottom; the first match wins. Keep the /* catch-all last.
+
+# The old Netlify address shows up in GA4 as a referral. Send it to the real site, keeping
+# the path. Only this exact host: deploy previews (deploy-preview-N--kleankickx.netlify.app)
+# are different hosts and keep working.
+[[redirects]]
+  from = "https://kleankickx.netlify.app/*"
+  to = "https://kleankickx.com/:splat"
+  status = 301
+  force = true
+
 # Retired pages go to the homepage (permanent, so search engines carry their ranking over)
 [[redirects]]
   from = "/about-us"
@@ -15,6 +26,46 @@
   from = "/studio/"
   to = "/"
   status = 301
+  force = true
+
+# Short links for posts, bios and posters. Each one goes to a tagged link so GA4 can tell the
+# channels apart (otherwise WhatsApp, TikTok and Instagram traffic shows up as "Direct").
+# 302 (temporary) so we can change where they point without browsers caching the old target.
+# Keep the targets in step with the "KleanKickx Tracked Links" sheet.
+[[redirects]]
+  from = "/wa"
+  to = "/?utm_source=whatsapp&utm_medium=social&utm_campaign=always_on&utm_content=chat"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/ws"
+  to = "/?utm_source=whatsapp&utm_medium=social&utm_campaign=always_on&utm_content=status"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/ig"
+  to = "/?utm_source=instagram&utm_medium=social&utm_campaign=always_on&utm_content=bio"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/tt"
+  to = "/?utm_source=tiktok&utm_medium=social&utm_campaign=always_on&utm_content=bio"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/li"
+  to = "/?utm_source=linkedin&utm_medium=social&utm_campaign=always_on"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/qr"
+  to = "/?utm_source=poster&utm_medium=qr&utm_campaign=always_on"
+  status = 302
   force = true
 
 [[redirects]]

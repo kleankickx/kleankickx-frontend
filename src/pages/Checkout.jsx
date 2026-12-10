@@ -30,6 +30,7 @@ import api from '../api';
 import CheckoutStepper, { CHECKOUT_STEPS } from '../components/CheckoutStepper';
 import { AnimatePresence } from 'framer-motion';
 import { btnPrimary, btnSecondary, btnIcon, card, money, CHECKOUT_CSS } from '../components/checkoutUi';
+import { HEARD_ABOUT_OPTIONS } from '../config/heardAbout';
 
 // One block on the review step, with an Edit link back to its step
 const ReviewRow = ({ title, onEdit, children }) => (
@@ -88,6 +89,7 @@ const Checkout = () => {
   // Store credit (the GHS 50 sign-up credit). On by default when there is some.
   const [credit, setCredit] = useState({ balance: 0, expiresAt: null });
   const [useCredit, setUseCredit] = useState(true);
+  const [heardAbout, setHeardAbout] = useState('');
 
   // Base URL for backend API
   const baseURL = import.meta.env.VITE_BACKEND_URL || 'http://127.0.0.1:10000';
@@ -494,7 +496,7 @@ const Checkout = () => {
       }
     }
 
-    await handlePayment(summary, cart, phoneNumber, delivery, pickup, useSame, pickupTime, isSelfHandled);
+    await handlePayment(summary, cart, phoneNumber, delivery, pickup, useSame, pickupTime, isSelfHandled, heardAbout);
   };
 
   // Load Paystack script
@@ -667,6 +669,15 @@ const Checkout = () => {
                             </dl>
                           )}
                         </ReviewRow>
+                      </div>
+                      <div className="kkco-body" style={{ borderTop: '1px solid var(--line)' }}>
+                        <label htmlFor="heard-about" className="kkco-label">How did you hear about us?</label>
+                        <select id="heard-about" className="kkco-select" value={heardAbout}
+                          onChange={(e) => setHeardAbout(e.target.value)} aria-describedby="heard-about-help">
+                          <option value="">Choose one (optional)</option>
+                          {HEARD_ABOUT_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                        </select>
+                        <p id="heard-about-help" className="kkco-help">Optional. It helps us know where to share KleanKickx.</p>
                       </div>
                     </section>
 

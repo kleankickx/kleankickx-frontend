@@ -59,6 +59,8 @@ export const CHECKOUT_CSS = `
   .kkco-phone .ok{display:flex;align-items:center;padding-right:14px}
   .kkco-help{margin:8px 0 0;font-size:14px;color:var(--muted)}
   .kkco-help.err{color:var(--red)}
+  .kkco-select{width:100%;height:54px;padding:0 14px;border:1.5px solid var(--line);border-radius:2px;background:#fff;font:inherit;font-size:16px;color:var(--ink);outline:0;transition:border-color .2s,box-shadow .2s}
+  .kkco-select:focus{border-color:var(--ink);box-shadow:0 3px 0 0 var(--green)}
 
   /* Account row */
   .kkco-who{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);background:var(--paper)}
