@@ -46,6 +46,9 @@ const KickDetail = lazy(() => import('./pages/KickDetail'));
 const Kits = lazy(() => import('./pages/Kits'));
 const Krew = lazy(() => import('./pages/Krew'));
 const KrewDashboard = lazy(() => import('./pages/KrewDashboard'));
+const KrewTerms = lazy(() => import('./pages/KrewTerms'));
+const KrewGuide = lazy(() => import('./pages/KrewGuide'));
+const KrewLeaderboard = lazy(() => import('./pages/KrewLeaderboard'));
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const Promotions = lazy(() => import('./pages/Promotions'));
@@ -164,6 +167,16 @@ const AppContent = () => {
           <Route path="/legal" element={<KleanKickxLegal />} />
           <Route path="/kits" element={<Kits />} />
           <Route path="/krew" element={<Krew />} />
+          <Route path="/krew/terms" element={<KrewTerms />} />
+          <Route path="/krew/guide" element={<KrewGuide />} />
+          <Route
+            path="/krew/leaderboard"
+            element={
+              <ProtectedRoute>
+                <KrewLeaderboard />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/krew/dashboard"
             element={

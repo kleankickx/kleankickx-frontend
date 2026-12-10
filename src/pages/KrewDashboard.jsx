@@ -1,4 +1,4 @@
-// KleanKrew creator dashboard: link and code, earnings, referrals, free pairs and payouts.
+// KleanKrew creator dashboard: link and code, earnings, last 30 days, leaderboard, free pairs, wallet and payouts.
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api';
@@ -29,6 +29,43 @@ const CSS = `
   @media (max-width:860px){.kkkd-stats{grid-template-columns:1fr 1fr}}
   @media (max-width:760px){.kkac-two{grid-template-columns:1fr}}
 `;
+
+function UsernameForm({ current, onSaved }) {
+  const [name, setName] = useState(current || '');
+  const [msg, setMsg] = useState({ ok: true, text: '' });
+  const save = async (e) => {
+    e.preventDefault();
+    try { const { data } = await api.patch('/api/krew/me/username/', { username: name }); onSaved(data); setMsg({ ok: true, text: 'Saved.' }); }
+    catch (err) { setMsg({ ok: false, text: err.response?.data?.error || 'Could not save that.' }); }
+  };
+  return (
+    <form onSubmit={save} className="kkac-actions" style={{ marginTop: 10 }}>
+      <div className="kkac-input" style={{ flex: 1, minWidth: 140 }}><span className="pre">@</span>
+        <input aria-label="Leaderboard username" value={name} onChange={(e) => setName(e.target.value)} maxLength={21} autoCapitalize="none" spellCheck={false} /></div>
+      <button type="submit" className="kkac-btn" disabled={!name.trim() || name.trim() === current}>{current ? 'Change' : 'Save'}</button>
+      {msg.text && <p className={`kkac-help${msg.ok ? '' : ' err'}`} role="status" style={{ width: '100%', margin: 0 }}>{msg.text}</p>}
+    </form>
+  );
+}
+
+function TermsBanner({ terms, onSaved }) {
+  const [agree, setAgree] = useState(false);
+  const [err, setErr] = useState('');
+  const accept = async () => {
+    try { const { data } = await api.post('/api/krew/me/terms/', { agree }); onSaved(data); }
+    catch (e) { setErr(e.response?.data?.error || 'Could not save. Please try again.'); }
+  };
+  return (
+    <section className="kkac-card" style={{ border: '2px solid var(--amber)', marginTop: 18 }} aria-labelledby="kd-terms">
+      <div className="kkac-card-head"><h2 id="kd-terms">We&apos;ve updated the Creator Agreement</h2><span>Version {terms.current}</span></div>
+      <p className="kkac-help" style={{ marginTop: 0 }}>Please read the <Link to="/krew/terms" target="_blank" rel="noopener">new version</Link> and tick to accept it. Nothing you&apos;ve earned changes.</p>
+      <label className="kkac-help" style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginTop: 10, color: 'inherit' }}>
+        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ marginTop: 3, width: 18, height: 18 }} />
+        <span>I have read and agree to the KleanKrew Creator Agreement (version {terms.current}). Ticking this box is my signature.</span></label>
+      <div className="kkac-actions" style={{ marginTop: 10 }}><button type="button" className="kkac-btn go" disabled={!agree} onClick={accept}>Accept</button>{err && <span className="kkac-help err" role="alert">{err}</span>}</div>
+    </section>
+  );
+}
 
 const cedi = (s) => `₵${Number(s || 0).toLocaleString('en-GH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const day = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '—');
@@ -109,6 +146,8 @@ export default function KrewDashboard() {
   const b = data.balances;
   const tp = data.tier_progress;
   const suspended = c.status !== 'active';
+  const st = data.standing || {};
+  const perf = data.performance || {};
   return (
     <div className="kkac">
       <style>{ACCOUNT_CSS + CSS}</style>
@@ -121,6 +160,7 @@ export default function KrewDashboard() {
               : `You earn ${c.first_rate_bps / 100}% of a new customer's first order and ${c.repeat_rate_bps / 100}% of their orders for 90 days.`}</p>
           </div>
         </header>
+        {data.terms && !data.terms.up_to_date && <TermsBanner terms={data.terms} onSaved={setData} />}
 
         <div className="kkac-grid">
           <div className="kkac-col">
@@ -143,6 +183,19 @@ export default function KrewDashboard() {
               <div className="kkkd-stat"><b>{cedi(b.paid)}</b><span>Paid to you</span></div>
               <div className="kkkd-stat"><b>{data.referral_count}</b><span>{data.referral_count === 1 ? 'Person' : 'People'} you brought</span></div>
             </div>
+            <section className="kkac-card" aria-labelledby="kd-30">
+              <div className="kkac-card-head"><h2 id="kd-30">Your last {perf.days || 30} days</h2><span>Next review {day(perf.next_review)}</span></div>
+              <div className="kkkd-stats">
+                <div className="kkkd-stat"><b>{perf.clicks ?? 0}</b><span>Link taps</span></div>
+                <div className="kkkd-stat"><b className="g">{perf.new_customers ?? 0}</b><span>New paying customers</span></div>
+                <div className="kkkd-stat"><b>{perf.orders ?? 0}</b><span>Orders you earned on</span></div>
+                <div className="kkkd-stat"><b>{perf.pairs ?? 0}</b><span>Pairs Kleaned</span></div>
+              </div>
+              <p className="kkac-help" style={{ marginTop: 10 }}>{perf.meets_bar
+                ? 'You’re on track for your 30-day review. Keep creating.'
+                : 'Every 30 days we review how it’s going. One new paying customer in 30 days is the usual bar, so share your link and use your free Kleans to create.'} <Link to="/krew/guide">How the review works</Link></p>
+            </section>
+
             {Number(b.held) !== 0 && <p className="kkac-help">{cedi(b.held)} is being checked by our team (for example a possible duplicate account).</p>}
 
             <section className="kkac-card" aria-labelledby="kd-refs">
@@ -172,10 +225,22 @@ export default function KrewDashboard() {
           </div>
 
           <aside className="kkac-col">
+            <section className="kkac-card" aria-labelledby="kd-lb">
+              <div className="kkac-card-head"><h2 id="kd-lb">Leaderboard</h2><span>{st.points_per_pair || 10} points a pair</span></div>
+              {c.username ? (
+                <>
+                  <p style={{ margin: 0, fontSize: 16 }}><b style={{ fontSize: 28 }}>{st.rank_month ? `#${st.rank_month}` : '—'}</b> this month{st.rank_month ? ` of ${st.creators_month}` : ''}</p>
+                  <p className="kkac-help" style={{ marginTop: 6 }}>{st.points_month || 0} points this month · {st.points_all || 0} all time{st.rank_all ? ` (#${st.rank_all})` : ''}</p>
+                </>
+              ) : <p className="kkac-help" style={{ marginTop: 0 }}>Pick a username to appear on the leaderboard. Other creators see it, never your real name.</p>}
+              <UsernameForm current={c.username} onSaved={setData} />
+              <div className="kkac-actions" style={{ marginTop: 12 }}><Link className="kkac-btn" to="/krew/leaderboard">See the leaderboard</Link></div>
+            </section>
+
             <section className="kkac-card" aria-labelledby="kd-perks">
               <div className="kkac-card-head"><h2 id="kd-perks">Free pairs</h2><span>{c.tier_name}</span></div>
               <p style={{ margin: 0, fontSize: 16 }}><b style={{ fontSize: 28 }}>{data.perks.pairs_left}</b> of {data.perks.pairs_per_month} left this month</p>
-              <p className="kkac-help" style={{ marginTop: 8 }}>Use them as credit at checkout: a Standard Klean per pair. They reset on the 1st and don&apos;t roll over.</p>
+              <p className="kkac-help" style={{ marginTop: 8 }}>Use them to create content: each is a Standard Klean, ready as credit at checkout. They reset on the 1st and don&apos;t roll over.</p>
               {tp.next && (
                 <>
                   <div className="kkkd-bar" role="progressbar" aria-valuemin={0} aria-valuemax={tp.next.at} aria-valuenow={tp.paying_referrals_90d} aria-label={`Progress to ${tp.next.name}`}>
@@ -188,8 +253,8 @@ export default function KrewDashboard() {
             </section>
 
             <section className="kkac-card" aria-labelledby="kd-credit">
-              <div className="kkac-card-head"><h2 id="kd-credit">Use as credit</h2></div>
-              <p className="kkac-help" style={{ marginTop: 0 }}>Turn any approved earnings into Klean credit, cedi for cedi.</p>
+              <div className="kkac-card-head"><h2 id="kd-credit">Spend on Kleans</h2></div>
+              <p className="kkac-help" style={{ marginTop: 0 }}>Your earnings are yours: withdraw them below, or turn any amount into Klean credit, cedi for cedi.</p>
               <form onSubmit={convert} className="kkac-actions" style={{ marginTop: 10 }}>
                 <div className="kkac-input" style={{ flex: 1, minWidth: 120 }}><span className="pre">₵</span>
                   <input aria-label="Amount to convert" value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" placeholder={Number(b.available).toFixed(2)} /></div>
@@ -199,7 +264,7 @@ export default function KrewDashboard() {
             </section>
 
             <section className="kkac-card" aria-labelledby="kd-momo">
-              <div className="kkac-card-head"><h2 id="kd-momo">Payouts</h2><span>Monthly, min {cedi(data.min_payout)}</span></div>
+              <div className="kkac-card-head"><h2 id="kd-momo">Withdraw to Mobile Money</h2><span>Monthly, from {cedi(data.min_payout)}</span></div>
               <MomoForm momo={c.momo} onSaved={setData} />
               {data.payouts.length > 0 && (
                 <table className="kkkd-table" style={{ marginTop: 14 }}><tbody>
