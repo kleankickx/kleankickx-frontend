@@ -1,0 +1,32 @@
+# Production (Hostinger, kleankickx.com) reads this file; staging on Netlify uses netlify.toml.
+# Keep the two in step. Vite copies it into dist/, which is published to the build branch.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Short links for posts, chats and posters -> the tagged links in the
+  # "KleanKickx Tracked Links" sheet, so GA4 can tell the channels apart.
+  # 302 (temporary) so we can change where they point later.
+  RewriteRule ^wa/?$ /?utm_source=whatsapp&utm_medium=chat&utm_campaign=trade_in [R=302,L,NE]
+  RewriteRule ^ws/?$ /?utm_source=whatsapp&utm_medium=social&utm_campaign=status [R=302,L,NE]
+  RewriteRule ^tt/?$ /?utm_source=tiktok&utm_medium=social&utm_campaign=bio [R=302,L,NE]
+  RewriteRule ^li/?$ /?utm_source=linkedin&utm_medium=social&utm_campaign=trade_in [R=302,L,NE]
+  RewriteRule ^qr/?$ /?utm_source=poster&utm_medium=offline&utm_campaign=golf_hills [R=302,L,NE]
+
+  # Single-page app: anything that isn't a real file or folder loads index.html
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Security headers (added 2026-11-20 on the server; kept here so deploys keep them)
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), usb=()"
+Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+</IfModule>
