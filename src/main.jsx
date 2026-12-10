@@ -36,6 +36,21 @@ if (window.kkEngaged?.()) addReplay();
 else window.addEventListener('kk:engaged', addReplay, { once: true });
 
 
+// Pages load on demand, and a release replaces their files. A tab opened before the release
+// then can't load its next page, so reload to pick up the new build. At most once every 30 s,
+// so a page that really is broken can't reload forever.
+window.addEventListener('vite:preloadError', (event) => {
+  try {
+    const last = Number(sessionStorage.getItem('kk-chunk-reload')) || 0;
+    if (Date.now() - last < 30000) return;
+    sessionStorage.setItem('kk-chunk-reload', String(Date.now()));
+  } catch {
+    return; // no storage: can't guard against a reload loop
+  }
+  event.preventDefault();
+  window.location.reload();
+});
+
 // --- GOOGLE ANALYTICS DYNAMIC INITIALIZATION ---
 const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID;
 // Only the live site reports to GA4. Staging (kleankickx.netlify.app), deploy previews and
