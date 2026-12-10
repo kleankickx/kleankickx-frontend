@@ -14,16 +14,36 @@
     <meta name="google-site-verification" content="-NmMf8aQRlZaPSiHxeWQ1fPc6SwHoiNy2tKCO2HxyB4" />
     <meta name="theme-color" content="#0A0B0A" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preload" as="image" href="/images/kleankickx-logo.png" />
+    <link rel="preload" as="image" href="/images/kleankickx-logo.webp" type="image/webp" />
 
-    <script id="messenger-widget-b" src="https://cdn.botpenguin.com/website-bot.js" defer>699ca7d8ebe8859455274524,699446f5ab58062378610112,agent</script>
+    <!-- Chat widget and other non-essential scripts wait for the visitor's first scroll, tap or
+         key press (or 15 s), so they don't slow the first view. main.jsx uses the same signal. -->
+    <script>
+      (function () {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'], done = false;
+        function go() {
+          if (done) return; done = true;
+          events.forEach(function (e) { window.removeEventListener(e, go, true); });
+          window.dispatchEvent(new Event('kk:engaged'));
+          var s = document.createElement('script');
+          s.id = 'messenger-widget-b';
+          s.src = 'https://cdn.botpenguin.com/website-bot.js';
+          s.defer = true;
+          s.text = '699ca7d8ebe8859455274524,699446f5ab58062378610112,agent';
+          document.body.appendChild(s);
+        }
+        events.forEach(function (e) { window.addEventListener(e, go, { capture: true, passive: true }); });
+        window.addEventListener('load', function () { setTimeout(go, 15000); });
+        window.kkEngaged = function () { return done; };
+      })();
+    </script>
     
     <style>
       .header {
         font-family: 'Anton', sans-serif;
       }
     </style>
-    <script type="module" crossorigin src="/assets/index-D-pAr2SZ.js"></script>
+    <script type="module" crossorigin src="/assets/index-Cadq5Ug_.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-D9F0x7wN.css">
       <title>What belongs in a sneaker cleaning kit in Ghana? | KleanKickx</title>
     <meta name="description" content="Build a simple shoe cleaning kit with the right brushes, cloths and material-compatible products." />
@@ -55,7 +75,7 @@
     @keyframes kklBreathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.97)}}
     @media (prefers-reduced-motion:reduce){.kkl-logo,.kkl-line::after{animation:none}.kkl-line::after{width:100%}}</style>
     <div id="kk-splash" class="kkl" role="status" aria-label="Loading KleanKickx">
-      <img class="kkl-logo" src="/images/kleankickx-logo.png" alt="" width="168" height="56" />
+      <img class="kkl-logo" src="/images/kleankickx-logo.webp" alt="" width="168" height="56" />
       <span class="kkl-line" aria-hidden="true"></span>
     </div>
     <div id="root"><div class="kk-static"><nav><a href="/#services">Services</a> · <a href="/#trade-in">Trade-In</a> · <a href="/impact/">Impact</a> · <a href="/blog/">Blog</a> · <a href="/services/">Book a Klean</a></nav><article><p><a href="/blog/">Blog</a> · Care guides</p><h1>What belongs in a sneaker cleaning kit in Ghana?</h1>
