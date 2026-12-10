@@ -12,10 +12,11 @@ import { CartContext } from '../context/CartContext';
 import { trackBeginCheckout, trackEvent } from '../utils/analytics';
 import useCreditBalance from '../hooks/useCreditBalance';
 import { AuthContext } from '../context/AuthContext';
-import { SIGNUP_CREDIT_LABEL } from '../config/offers';
+import { SIGNUP_CREDIT_ENABLED, SIGNUP_CREDIT_LABEL } from '../config/offers';
 import api from '../api';
 import useQuickAdd from '../hooks/useQuickAdd';
 import { prepareCartPhoto, photoSrc } from '../utils/cartPhoto';
+import CartNudges, { NUDGE_CSS } from './CartNudges';
 import { cdnImage } from '../utils/cdnImage';
 
 const FALLBACK_IMG = '/images/service-fallback.svg';
@@ -302,6 +303,7 @@ export const CartPanel = ({ onNavigate, inDrawer = false }) => {
           {items.map((item, i) => <Line key={item.id} item={item} index={i} />)}
         </AnimatePresence>
       </ul>
+      <CartNudges items={items} onNavigate={onNavigate} />
       <motion.div className="kkc-foot" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: SWIFT, delay: 0.18 }}>
         <div className="kkc-total">
@@ -314,7 +316,7 @@ export const CartPanel = ({ onNavigate, inDrawer = false }) => {
         {credit?.balance > 0 && (
           <p className="kkc-credit"><b>₵{credit.balance.toFixed(0)} credit</b> ready to use at checkout</p>
         )}
-        {!isAuthenticated && (
+        {!isAuthenticated && SIGNUP_CREDIT_ENABLED && (
           <p className="kkc-credit"><b>{SIGNUP_CREDIT_LABEL} credit</b> when you sign up, for any Klean</p>
         )}
         <p className="kkc-note">Discounts, pickup and delivery are added at checkout. Pay by Mobile Money or card.</p>
@@ -390,6 +392,7 @@ const CartStyles = () => (
     .kkc-amt{margin:0;font-family:var(--display);font-size:28px;line-height:1;text-align:right;white-space:nowrap}
     .kkc-amt-free{color:var(--green)}
 
+    ${NUDGE_CSS}
     .kkc-foot{padding:20px 24px 22px;border-top:2px solid var(--ink);background:var(--card);display:flex;flex-direction:column;gap:12px}
     .kkc-total{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
     .kkc-credit{margin:12px 0 0;padding:10px 12px;background:var(--tint);color:var(--ink);font-size:14px;border-radius:2px}

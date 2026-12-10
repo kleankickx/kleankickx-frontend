@@ -21,6 +21,7 @@ import MaintenanceGate from './components/MaintenanceGate';
 import AppLoader from './components/AppLoader';
 import { toast } from 'react-toastify';
 import { capturePromoCodeFromUrl } from './utils/promoCode';
+import { captureVisit, sendFirstTouch } from './utils/tracking';
 
 // Every page except the homepage loads on first visit, so the homepage doesn't download
 // the whole site's code. Home stays in the main bundle because it's the landing page.
@@ -42,6 +43,9 @@ const OrderReport = lazy(() => import('./pages/OrderReport'));
 const HeroPage = lazy(() => import('./pages/HeroPage'));
 const MyKicks = lazy(() => import('./pages/MyKicks'));
 const KickDetail = lazy(() => import('./pages/KickDetail'));
+const Kits = lazy(() => import('./pages/Kits'));
+const Krew = lazy(() => import('./pages/Krew'));
+const KrewDashboard = lazy(() => import('./pages/KrewDashboard'));
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const Promotions = lazy(() => import('./pages/Promotions'));
@@ -108,8 +112,12 @@ const ConditionalNavbar = () => {
 };
 
 const AppContent = () => {
-  const { authLoading } = useContext(AuthContext);
+  const { authLoading, isAuthenticated } = useContext(AuthContext);
   const location = useLocation();
+
+  // Creator links (?ref=CODE) and UTM tags, for KleanKrew and channel reporting.
+  useEffect(() => { captureVisit(location); }, [location.key]);  // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (isAuthenticated) sendFirstTouch(); }, [isAuthenticated]);
 
   // Promo links (e.g. an influencer's kleankickx.com/?code=KOFI15): remember the code
   // for checkout, where it's checked and applied.
@@ -154,6 +162,16 @@ const AppContent = () => {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/auth/reset-password/:uid/:token" element={<ResetPassword />} />
           <Route path="/legal" element={<KleanKickxLegal />} />
+          <Route path="/kits" element={<Kits />} />
+          <Route path="/krew" element={<Krew />} />
+          <Route
+            path="/krew/dashboard"
+            element={
+              <ProtectedRoute>
+                <KrewDashboard />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/checkout"
             element={

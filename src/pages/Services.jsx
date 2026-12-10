@@ -12,7 +12,7 @@ import { trackEvent } from '../utils/analytics';
 import { useCartNotice } from '../components/CartNotice';
 import { useCartDrawer } from '../components/CartDrawer';
 import useCreditBalance, { daysUntil } from '../hooks/useCreditBalance';
-import { SIGNUP_CREDIT_LABEL } from '../config/offers';
+import { SIGNUP_CREDIT_ENABLED, SIGNUP_CREDIT_LABEL } from '../config/offers';
 import { cdnImage } from '../utils/cdnImage';
 
 
@@ -435,6 +435,7 @@ const handleAddToCart = async (service) => {
   const credit = useCreditBalance();
   const renderFreeServiceBanner = () => {
     if (!isAuthenticated) {
+      if (!SIGNUP_CREDIT_ENABLED) return null;
       return (
         <div className="kksv-offer">
           <div><p className="kksv-eyebrow">New here?</p><b>Get {SIGNUP_CREDIT_LABEL} credit</b><span>Create an account and {SIGNUP_CREDIT_LABEL} lands in your account for any Klean. Use it within 7 days.</span></div>
@@ -450,7 +451,7 @@ const handleAddToCart = async (service) => {
         </div>
       );
     }
-    if (credit?.pending) {
+    if (credit?.pending && SIGNUP_CREDIT_ENABLED) {
       return <p className="kksv-note">Verify your email and your <b>{SIGNUP_CREDIT_LABEL} sign-up credit</b> lands in your account.</p>;
     }
     return null;

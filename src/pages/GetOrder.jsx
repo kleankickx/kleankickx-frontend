@@ -11,6 +11,7 @@ import OrderStatusStepper from '../components/OrderStatusStepper';
 import PairPhotos from '../components/PairPhotos';
 import WorkshopPanel from '../components/WorkshopPanel';
 import { orderStatus, STATUS_TAG_CSS } from '../utils/orderStatus';
+import TradeInOffer, { TRADEIN_CSS } from '../components/TradeInOffer';
 import { cdnImage } from '../utils/cdnImage';
 
 const ease = [0.77, 0, 0.18, 1];
@@ -566,6 +567,9 @@ const GetOrder = () => {
                                         </ul>
                                     </section>
                                 )}
+
+                                <style>{TRADEIN_CSS}</style>
+                                <TradeInOffer order={order} />
 
                                 {/* FooseTrak: where each pair is, damage to approve, the before/after report */}
                                 <WorkshopPanel reference={order.reference_code} />

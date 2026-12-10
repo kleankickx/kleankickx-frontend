@@ -5,7 +5,7 @@ import Footer from '../components/Footer';
 import { AuthContext } from '../context/AuthContext';
 import useQuickAdd from '../hooks/useQuickAdd';
 import useCreditBalance, { daysUntil } from '../hooks/useCreditBalance';
-import { SIGNUP_CREDIT_LABEL, SIGNUP_CREDIT_DAYS } from '../config/offers';
+import { SIGNUP_CREDIT_ENABLED, SIGNUP_CREDIT_LABEL, SIGNUP_CREDIT_DAYS } from '../config/offers';
 import { cdnImage } from '../utils/cdnImage';
 
 // Photo at the top of a homepage service card. `images` is null while loading.
@@ -594,7 +594,7 @@ const Home = () => {
             <a className="btn go hero-go" href="#services">Book a Klean <span className="ar" aria-hidden="true">→</span></a>
             <a className="btn light hero-ghost" href="#bundles">See bundles</a>
           </div>
-          {!isAuthenticated && (
+          {!isAuthenticated && SIGNUP_CREDIT_ENABLED && (
             <Link className="hero-offer" to="/auth/register">
               <b>{SIGNUP_CREDIT_LABEL}</b>
               <span>Sign up and get {SIGNUP_CREDIT_LABEL} credit for your first Klean</span>
@@ -615,10 +615,10 @@ const Home = () => {
           <div className="wrap">
             <div className="head">
               <h2 id="sT">Pick your Klean.</h2>
-              <p>Priced per pair, in GHS, taxes included. Drop off at the studio or add pickup and delivery at checkout (fees apply). New here? Sign up and get {SIGNUP_CREDIT_LABEL} credit to spend on Kleans.</p>
+              <p>Priced per pair, in GHS, taxes included. Drop off at the studio or add pickup and delivery at checkout (fees apply).{SIGNUP_CREDIT_ENABLED && <> New here? Sign up and get {SIGNUP_CREDIT_LABEL} credit to spend on Kleans.</>}</p>
             </div>
             <div className="svcs rv">
-              <article className="svc free credit">
+              {(SIGNUP_CREDIT_ENABLED || (isAuthenticated && creditLeft > 0)) && <article className="svc free credit">
                 <span className="flag">{isAuthenticated && creditLeft > 0 ? 'Your credit' : 'New users'}</span>
                 <ServicePhoto images={serviceImages} kind="free" alt="Sneakers after a Standard Klean" />
                 <span className="time mono">
@@ -642,7 +642,7 @@ const Home = () => {
                     : credit?.pending
                       ? <Link className="btn sm" to="/auth/verify-email">Verify email to unlock</Link>
                       : <button type="button" className="btn sm" disabled>{credit?.signup ? 'Credit used' : 'For new customers'}</button>}
-              </article>
+              </article>}
               <article className="svc">
                 <ServicePhoto images={serviceImages} kind="standard" alt="Standard Klean" />
                 <span className="time mono">Back in 72h</span>
@@ -891,7 +891,7 @@ const Home = () => {
               <article className="aud">
                 <h3>Sneakerheads &amp; everyday wearers</h3>
                 <p>From your grails to your daily pair.</p>
-                <ul><li>{SIGNUP_CREDIT_LABEL} credit when you sign up</li><li>Next-day Priority Klean when you can't wait</li><li>Pickup and delivery across Accra</li></ul>
+                <ul><li>{SIGNUP_CREDIT_ENABLED ? `${SIGNUP_CREDIT_LABEL} credit when you sign up` : 'Before and after photos of every pair'}</li><li>Next-day Priority Klean when you can't wait</li><li>Pickup and delivery across Accra</li></ul>
                 <a className="btn go" href="#services">Book a Klean <span className="ar" aria-hidden="true">→</span></a>
               </article>
               <article className="aud biz">

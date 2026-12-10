@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import HeroCard, { HERO_CSS, fmtKg, useMounted } from '../components/HeroCard';
 import { ACCOUNT_CSS } from '../components/AccountShell';
 import { useHeroStatus } from '../hooks/useWorkshop';
+import RewardsPanel, { REWARDS_CSS, useRewards } from '../components/RewardsPanel';
 
 const DEFAULT_KG_PER_PAIR = 4.2; // The Invisible Stream report: 14.0 kg per new pair x 30% displacement
 const plural = (n, one = 'pair', many = 'pairs') => `${n.toLocaleString()} ${n === 1 ? one : many}`;
@@ -240,6 +241,7 @@ function Planner({ levels, pairs, planned, setPlanned, kgPerPair }) {
 
 export default function HeroPage() {
   const { hero, error, reload } = useHeroStatus();
+  const rewards = useRewards();
   const levels = hero?.levels || [];
   const currentIdx = hero?.level ? hero.level.number - 1 : -1;
   const [selected, setSelected] = useState(null);
@@ -257,7 +259,7 @@ export default function HeroPage() {
 
   return (
     <div className="kkac">
-      <style>{ACCOUNT_CSS + CSS}</style>
+      <style>{ACCOUNT_CSS + CSS + REWARDS_CSS}</style>
       <div className="kkac-wrap">
         <Link className="kkac-back" to="/orders"><span aria-hidden="true">←</span> Orders</Link>
         <header className="kkac-hero">
@@ -290,6 +292,7 @@ export default function HeroPage() {
                     currentIdx={currentIdx} kgPerPair={kgPerPair} onSelect={select} />
                 )}
               </section>
+              <RewardsPanel rewards={rewards} />
             </div>
             <aside className="kkhp-aside">
               <HeroCard hero={hero} />

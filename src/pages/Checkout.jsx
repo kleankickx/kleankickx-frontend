@@ -31,6 +31,7 @@ import CheckoutStepper, { CHECKOUT_STEPS } from '../components/CheckoutStepper';
 import { AnimatePresence } from 'framer-motion';
 import { btnPrimary, btnSecondary, btnIcon, card, money, CHECKOUT_CSS } from '../components/checkoutUi';
 import { HEARD_ABOUT_OPTIONS } from '../config/heardAbout';
+import CreatorCodeField from '../components/CreatorCodeField';
 
 // One block on the review step, with an Edit link back to its step
 const ReviewRow = ({ title, onEdit, children }) => (
@@ -92,6 +93,7 @@ const Checkout = () => {
   const [heardAbout, setHeardAbout] = useState('');
   // "How did you hear about us?" is asked once per customer: hidden once they've answered.
   const [askHeardAbout, setAskHeardAbout] = useState(false);
+  const [creatorCode, setCreatorCode] = useState('');
 
   // Base URL for backend API
   const baseURL = import.meta.env.VITE_BACKEND_URL || 'http://127.0.0.1:10000';
@@ -504,7 +506,7 @@ const Checkout = () => {
       }
     }
 
-    await handlePayment(summary, cart, phoneNumber, delivery, pickup, useSame, pickupTime, isSelfHandled, heardAbout);
+    await handlePayment(summary, cart, phoneNumber, delivery, pickup, useSame, pickupTime, isSelfHandled, heardAbout, creatorCode);
   };
 
   // Load Paystack script
@@ -687,6 +689,7 @@ const Checkout = () => {
                         </select>
                         <p id="heard-about-help" className="kkco-help">Optional. It helps us know where to share KleanKickx.</p>
                       </div>}
+                      <CreatorCodeField value={creatorCode} onChange={setCreatorCode} />
                     </section>
 
                     <PaymentCard />

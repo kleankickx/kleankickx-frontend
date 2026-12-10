@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
+import { sendOrderAttribution } from '../utils/tracking';
 
 // --- Helper function to build the discounts payload ---
 const buildDiscountsPayload = (summary) => {
@@ -158,7 +159,7 @@ export const usePlaceOrder = (
         }
     }, [baseURL, logout, navigate, setAccessToken, setRefreshToken]);
 
-    const handlePayment = useCallback(async (summary, cart, phoneNumber, delivery, pickup, useSame, pickupTime, isSelfHandled = false, heardAbout = '') => {
+    const handlePayment = useCallback(async (summary, cart, phoneNumber, delivery, pickup, useSame, pickupTime, isSelfHandled = false, heardAbout = '', creatorCode = '') => {
         if (placingRef.current) return;
 
         setPlacing(true);
@@ -245,6 +246,8 @@ export const usePlaceOrder = (
                 try { localStorage.removeItem('kk_promo_code'); } catch { /* storage blocked */ }
                 
                 const orderRef = response.data.order_reference_code;
+                // Creator code or link, and where this order came from, before leaving for Paystack.
+                await sendOrderAttribution(orderRef, { creatorCode, heardAbout });
                 
                 if (response.data.is_free_order) {
                     toast.success(response.data.message || "Order placed successfully!");
