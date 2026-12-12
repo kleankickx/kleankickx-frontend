@@ -90,6 +90,8 @@ const Checkout = () => {
   const [credit, setCredit] = useState({ balance: 0, expiresAt: null });
   const [useCredit, setUseCredit] = useState(true);
   const [heardAbout, setHeardAbout] = useState('');
+  // "How did you hear about us?" is asked once per customer: hidden once they've answered.
+  const [askHeardAbout, setAskHeardAbout] = useState(false);
 
   // Base URL for backend API
   const baseURL = import.meta.env.VITE_BACKEND_URL || 'http://127.0.0.1:10000';
@@ -104,6 +106,12 @@ const Checkout = () => {
       setTimeout(() => toast.error("The payment didn't go through. Your order is saved under Orders, where you can pay for it.",
         { toastId: 'payment-return', autoClose: 8000 }), 300);
     }
+  }, []);
+
+  useEffect(() => {
+    api.get('/api/orders/heard-about/')
+      .then(({ data }) => setAskHeardAbout(Boolean(data?.ask)))
+      .catch(() => setAskHeardAbout(true)); // can't tell: ask (it's optional, and the first answer is kept)
   }, []);
 
   useEffect(() => {
@@ -670,7 +678,7 @@ const Checkout = () => {
                           )}
                         </ReviewRow>
                       </div>
-                      <div className="kkco-body" style={{ borderTop: '1px solid var(--line)' }}>
+                      {askHeardAbout && <div className="kkco-body" style={{ borderTop: '1px solid var(--line)' }}>
                         <label htmlFor="heard-about" className="kkco-label">How did you hear about us?</label>
                         <select id="heard-about" className="kkco-select" value={heardAbout}
                           onChange={(e) => setHeardAbout(e.target.value)} aria-describedby="heard-about-help">
@@ -678,7 +686,7 @@ const Checkout = () => {
                           {HEARD_ABOUT_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                         </select>
                         <p id="heard-about-help" className="kkco-help">Optional. It helps us know where to share KleanKickx.</p>
-                      </div>
+                      </div>}
                     </section>
 
                     <PaymentCard />
