@@ -217,14 +217,17 @@ const Navbar = () => {
     <div className="sticky inset-x-0 top-0 z-40">
       <nav className="kkn bg-white text-gray-900 py-3 shadow-sm border-b border-gray-200">
         <style>{NAV_CSS}</style>
-        <div className="flex justify-between items-center px-4 lg:px-8 xl:px-12 gap-6">
+        {/* Desktop: three columns with equal outer tracks, so the links sit in
+            the true centre of the page and not just between the logo and the
+            (much wider) right-hand actions. Mobile stays a simple flex row. */}
+        <div className="flex justify-between items-center px-4 lg:px-8 xl:px-12 gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
           {/* Logo */}
-          <NavLink to="/" className="flex items-center gap-2 flex-shrink-0">
+          <NavLink to="/" className="flex items-center gap-2 flex-shrink-0 lg:justify-self-start">
             <img src={Logo} alt="KleanKickx" className="h-12 w-auto object-contain" />
           </NavLink>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center justify-center flex-1 gap-0 xl:gap-1">
+          <div className="hidden lg:flex items-center justify-center gap-0 xl:gap-1">
             {navGroups.map((group) => {
               if (group.authOnly && !isAuthenticated) return null;
 
@@ -295,7 +298,7 @@ const Navbar = () => {
           </div>
 
           {/* Right Side Actions */}
-          <div className="hidden lg:flex items-center gap-2 xl:gap-3">
+          <div className="hidden lg:flex items-center gap-2 xl:gap-3 lg:justify-self-end">
             <button type="button" className="kkn-cta" onClick={() => { navigate('/#services'); goToServices(); }}>
               Book a Klean
             </button>
