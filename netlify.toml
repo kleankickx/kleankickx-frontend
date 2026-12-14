@@ -1,3 +1,15 @@
+# Members-only pages Google already knows about: robots.txt lets Google crawl them
+# so it can read this noindex header and drop them from search.
+[[headers]]
+for = "/promotions"
+[headers.values]
+X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+for = "/promotions/*"
+[headers.values]
+X-Robots-Tag = "noindex, nofollow"
+
 # Rules run top to bottom; the first match wins. Keep the /* catch-all last.
 
 # Retired pages go to the homepage (permanent, so search engines carry their ranking over)
