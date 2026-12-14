@@ -1,3 +1,14 @@
+# Members-only pages Google already knows about (e.g. /promotions): robots.txt lets Google
+# crawl them so it can read this noindex header and drop them from search.
+# REDIRECT_ covers the request after the SPA rewrite to index.html.
+<IfModule mod_setenvif.c>
+SetEnvIf Request_URI "^/promotions(/|$)" KK_NOINDEX=1
+</IfModule>
+<IfModule mod_headers.c>
+Header always set X-Robots-Tag "noindex, nofollow" env=KK_NOINDEX
+Header always set X-Robots-Tag "noindex, nofollow" env=REDIRECT_KK_NOINDEX
+</IfModule>
+
 # Production (Hostinger, kleankickx.com) reads this file; staging on Netlify uses netlify.toml.
 # Keep the two in step. Vite copies it into dist/, which is published to the build branch.
 
