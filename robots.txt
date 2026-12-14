@@ -11,7 +11,6 @@ Disallow: /redeem
 Disallow: /referral-dashboard
 Disallow: /change-password
 Disallow: /forgot-password
-Disallow: /promotions
 
 Sitemap: https://kleankickx.com/sitemap.xml
 Sitemap: https://kleankickx.com/sitemap-pages.xml
