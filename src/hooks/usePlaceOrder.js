@@ -5,6 +5,13 @@ import axios from 'axios';
 import { toast } from 'react-toastify';
 import { sendOrderAttribution } from '../utils/tracking';
 
+// The order checkout has just placed. The order page reads it to say "Order placed" once the
+// order has loaded (also after the round trip through Paystack), then clears it.
+export const JUST_ORDERED_KEY = 'kk_just_ordered';
+const markJustOrdered = (ref) => {
+    try { sessionStorage.setItem(JUST_ORDERED_KEY, ref); } catch { /* storage blocked */ }
+};
+
 // --- Helper function to build the discounts payload ---
 const buildDiscountsPayload = (summary) => {
     console.log("SUMMARY:", summary)
@@ -258,8 +265,8 @@ export const usePlaceOrder = (
                 await sendOrderAttribution(orderRef, { creatorCode, heardAbout });
                 
                 if (response.data.is_free_order) {
-                    toast.success(response.data.message || "Order placed successfully!");
-                    
+                    markJustOrdered(orderRef);
+
                     if (canUseRedeemedPoints && redeemedPointsDiscount?.id) {
                         try {
                             await api.patch(`/api/referrals/redeem/${redeemedPointsDiscount.id}/apply/`);
@@ -268,9 +275,8 @@ export const usePlaceOrder = (
                         }
                     }
                     
-                    setTimeout(() => {
-                        navigate(`/orders/${orderRef}/`);
-                    }, 1500);
+                    // The order page shows the "Order placed" toast once the order has loaded.
+                    navigate(`/orders/${orderRef}`, { replace: true });
                     
                     setPlacing(false);
                     placingRef.current = false;
@@ -288,6 +294,7 @@ export const usePlaceOrder = (
                         }
                     }
                     
+                    markJustOrdered(orderRef);
                     toast.info("Redirecting to Paystack for secure payment...");
                     window.location.href = authUrl;
                     

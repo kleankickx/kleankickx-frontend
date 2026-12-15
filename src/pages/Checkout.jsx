@@ -23,7 +23,7 @@ import { trackEvent } from "../utils/analytics";
 import { getSavedPromoCode, clearSavedPromoCode } from "../utils/promoCode";
 import OrderSummaryCard from "../components/OrderSummaryCard";
 import { calculateOrderSummary } from '../utils/calculateOrderSummary'
-import { usePlaceOrder } from '../hooks/usePlaceOrder';
+import { usePlaceOrder, JUST_ORDERED_KEY } from '../hooks/usePlaceOrder';
 import { Link } from "react-router-dom";
 import { motion } from 'framer-motion';
 import api from '../api';
@@ -104,6 +104,7 @@ const Checkout = () => {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('payment_status') === 'failed') {
+      try { sessionStorage.removeItem(JUST_ORDERED_KEY); } catch { /* storage blocked */ }
       navigate('/orders', { replace: true });
       // After the redirect, so the alert isn't lost while the app is still starting up.
       setTimeout(() => toast.error("The payment didn't go through. Your order is saved under Orders, where you can pay for it.",

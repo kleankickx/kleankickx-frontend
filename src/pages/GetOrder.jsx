@@ -1,11 +1,12 @@
 // src/pages/GetOrder.jsx
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate, useParams, useSearchParams, Link } from 'react-router-dom';
 import Footer from '../components/Footer';
 import api from '../api';
+import { JUST_ORDERED_KEY } from '../hooks/usePlaceOrder';
 import { trackOrderPurchase } from '../utils/analytics';
 import OrderStatusStepper from '../components/OrderStatusStepper';
 import PairPhotos from '../components/PairPhotos';
@@ -221,25 +222,43 @@ const GetOrder = () => {
         trackOrderPurchase(order, 'order_page');
     }, [order]);
 
+    // How the customer got here: Paystack sends them back with ?payment_status=success|pending|failed
+    // (older links used ?payment=), and checkout marks an order it has just placed (JUST_ORDERED_KEY).
+    // Read once on arrival, so tidying the address bar below doesn't lose it.
+    const [arrival] = useState(() => ({
+        status: searchParams.get('payment_status') || searchParams.get('payment'),
+        justOrdered: sessionStorage.getItem(JUST_ORDERED_KEY) === orderReferenceCode,
+    }));
+    const announcedRef = useRef(false);
+
     useEffect(() => {
-        // Paystack sends customers back with ?payment_status=success|pending|failed
-        // (older links used ?payment=). toastId stops a double alert in dev StrictMode.
-        const paymentStatus = searchParams.get('payment_status') || searchParams.get('payment');
-
-        if (paymentStatus === 'success') {
-            toast.success("Order placed and paid. We'll be in touch about pickup.", { toastId: 'payment-return', autoClose: 6000 });
-            sessionStorage.removeItem('pending_order_ref');
-            sessionStorage.removeItem('paystack_ref');
-        } else if (paymentStatus === 'pending') {
-            toast.info("Your order is placed. We're still confirming the payment, which can take a minute for Mobile Money.", { toastId: 'payment-return', autoClose: 8000 });
-        } else if (paymentStatus === 'failed') {
-            toast.error("The payment didn't go through. Your order is saved, so you can try again from here.", { toastId: 'payment-return', autoClose: 8000 });
-        }
-
-        if (paymentStatus) {
+        if (arrival.status) {
             window.history.replaceState({}, '', window.location.pathname);
         }
-    }, [searchParams]);
+    }, [arrival]);
+
+    // Confirm the order once it has loaded, from its real payment status: a Mobile Money payment
+    // can come back "pending" from Paystack and be confirmed a moment later.
+    // toastId stops a double alert in dev StrictMode.
+    useEffect(() => {
+        if (!order || announcedRef.current || (!arrival.status && !arrival.justOrdered)) return;
+        announcedRef.current = true;
+        sessionStorage.removeItem(JUST_ORDERED_KEY);
+
+        const paid = order.payment_status?.toUpperCase();
+        const opts = { toastId: 'order-placed', autoClose: 8000 };
+        if (paid === 'COVERED') {
+            toast.success(`Order #${order.reference_code} placed. Nothing to pay. We'll be in touch about pickup.`, opts);
+        } else if (paid === 'SUCCESS' || arrival.status === 'success') {
+            toast.success(`Order #${order.reference_code} placed and paid. We'll be in touch about pickup.`, opts);
+            sessionStorage.removeItem('pending_order_ref');
+            sessionStorage.removeItem('paystack_ref');
+        } else if (paid === 'FAILED' || arrival.status === 'failed') {
+            toast.error("The payment didn't go through. Your order is saved, so you can try again from here.", opts);
+        } else {
+            toast.info(`Order #${order.reference_code} placed. We're still confirming the payment, which can take a minute for Mobile Money.`, opts);
+        }
+    }, [order, arrival]);
 
     useEffect(() => {
         const fetchOrder = async () => {
