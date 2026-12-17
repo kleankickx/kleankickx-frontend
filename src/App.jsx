@@ -13,6 +13,7 @@ import CartNoticeProvider from './components/CartNotice';
 import CartDrawerProvider from './components/CartDrawer';
 import ScrollToTop from './components/ScrollToTop';
 import NotFound from './pages/NotFound';
+import RedirectKeepQuery from './components/RedirectKeepQuery';
 import PartnerRoute from './components/PartnerRoute';
 import FloatingNav from './components/FloatingNav';
 import MaintenanceGate from './components/MaintenanceGate';
@@ -136,6 +137,11 @@ const AppContent = () => {
           <Route path="/" element={<Home />} />
           <Route path="/auth/login" element={<Login />} />
           <Route path="/auth/register" element={<Register />} />
+          {/* Referral links are shared as /register?ref=CODE: keep the code on the way to sign-up. */}
+          <Route path="/register" element={<RedirectKeepQuery to="/auth/register" />} />
+          <Route path="/signup" element={<RedirectKeepQuery to="/auth/register" />} />
+          <Route path="/sign-up" element={<RedirectKeepQuery to="/auth/register" />} />
+          <Route path="/login" element={<RedirectKeepQuery to="/auth/login" />} />
           <Route path="/partner/register" element={<PartnerRegister />} />
           <Route path="/services" element={<Services />} />
           <Route path="/cart" element={<Cart />} />
