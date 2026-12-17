@@ -1,71 +1,93 @@
-// Optional KleanKrew creator code at checkout. Prefilled from a creator's link (?ref=CODE).
-// Only shown while the programme is on. A typed code beats an older link.
-// New customers get the creator discount (20% off the Kleans) on their first order;
-// the server checks it again when the order is placed.
-import { useEffect, useState } from 'react';
-import api from '../api';
-import { storedCreatorRef } from '../utils/tracking';
+// src/components/CreatorCodeField.jsx
+// The KleanKrew creator code at checkout, next to the promo code and credit, on every step.
+// Three looks:
+//   - no code: "Have a creator code?" that opens a code box with an Apply button
+//   - discount in use: the green ticket (20% OFF, who it's from, what it saves)
+//   - code known but no discount: a short note saying why, with Remove
+// State lives in useCreatorOffer, so the phone and desktop copies always match.
+import { useState } from 'react';
+import PromoTicket from './PromoTicket';
+import { money } from './checkoutUi';
 
-export default function CreatorCodeField({ value, onChange, onOffer = () => {}, note = '' }) {
-  const [enabled, setEnabled] = useState(false);
-  const [pct, setPct] = useState(20);
-  const [state, setState] = useState({ checking: false, name: '', error: '', offer: null, reason: '' });
+export default function CreatorCodeField({ creator, offer, applied = false, saving = 0, note = '' }) {
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState('');
+  const [localError, setLocalError] = useState('');
 
-  const checkOffer = async (code) => {
-    const ref = storedCreatorRef();
-    setState({ checking: true, name: '', error: '', offer: null, reason: '' });
-    try {
-      const { data } = await api.get('/api/krew/offer/', { params: { code, click_id: ref?.click_id || undefined } });
-      if (!data.code) {
-        onOffer(null);
-        setState({ checking: false, name: '', error: data.reason || "We couldn't find that code. Check the spelling, or leave it blank.", offer: null, reason: '' });
-        return;
-      }
-      onChange(data.code);
-      const offer = data.eligible ? { ...data, click_id: ref?.click_id || null } : null;
-      onOffer(offer);
-      setState({ checking: false, name: data.display_name, error: '', offer, reason: data.eligible ? '' : data.reason });
-    } catch {
-      onOffer(null);
-      setState({ checking: false, name: '', error: "We couldn't check that code. Try again, or leave it blank.", offer: null, reason: '' });
-    }
+  if (!creator?.enabled) return null;
+  const { pct, code, name, reason, error, checking, fromLink, check, remove } = creator;
+  const shownError = localError || error;
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!draft.trim()) { setLocalError('Enter a creator code.'); return; }
+    setLocalError('');
+    const ok = await check(draft);
+    if (ok) { setDraft(''); setOpen(false); }
   };
+  const clear = () => { remove(); setDraft(''); setLocalError(''); setOpen(false); };
+  const source = fromLink ? `From ${name}'s link` : 'Creator code';
 
-  useEffect(() => {
-    let alive = true;
-    api.get('/api/krew/program/').then(({ data }) => {
-      if (!alive || !data.enabled) return;
-      setEnabled(true);
-      if (data.customer_discount) setPct(Number(data.customer_discount));
-      const ref = storedCreatorRef();
-      if (ref && !value) { onChange(ref.code); checkOffer(ref.code); }
-    }).catch(() => {});
-    return () => { alive = false; };
-  }, []);  // eslint-disable-line react-hooks/exhaustive-deps
+  // The creator discount is in this order's total.
+  if (offer && applied) {
+    const n = Number(offer.percentage);
+    return (
+      <PromoTicket
+        role="status"
+        aria-label={`Creator discount from ${offer.display_name}, ${n}% off your first order`}
+        label={`${source} · ${code}`}
+        pct={n}
+        title={`Thanks to ${offer.display_name}`}
+        description={`${n}% off the Kleans on your first order. Pickup and delivery aren't included.`}
+        note={note}
+        meta={saving > 0 ? `You save ${money(saving)}` : `${n}% off your Kleans`}
+        onRemove={clear}
+      />
+    );
+  }
 
-  const check = () => {
-    const code = value.trim();
-    if (!code) { onOffer(null); setState({ checking: false, name: '', error: '', offer: null, reason: '' }); return; }
-    if (state.name && !state.error) return; // already checked
-    checkOffer(code);
-  };
+  // A known code that isn't giving a discount on this order.
+  if (name && !checking) {
+    const why = offer
+      ? (note || "Your other discount saves more on this order, so we're using that instead.")
+      : (reason || 'This order doesn\'t get the creator discount.');
+    return (
+      <section className="kkco-promo-box kkco-cc" role="status" aria-live="polite">
+        <div className="kkco-cc-head">
+          <small>{source} · <b className="kkco-cc-code">{code}</b></small>
+          <button type="button" className="kkco-cc-x" onClick={clear}>Remove</button>
+        </div>
+        <p className="kkco-cc-name">Thanks for supporting {name}</p>
+        <p className="kkco-cc-why">{why}</p>
+      </section>
+    );
+  }
 
-  if (!enabled) return null;
-  const { offer } = state;
   return (
-    <div className="kkco-body" style={{ borderTop: '1px solid var(--line)' }}>
-      <label htmlFor="creator-code" className="kkco-label">Creator code</label>
-      <input id="creator-code" className="kkco-select" value={value} maxLength={20} autoComplete="off"
-        placeholder="e.g. KKAMA24 (optional)" aria-describedby="creator-code-help"
-        onChange={(e) => { onChange(e.target.value.toUpperCase()); onOffer(null); setState({ checking: false, name: '', error: '', offer: null, reason: '' }); }}
-        onBlur={check} />
-      <p id="creator-code-help" className={`kkco-help${state.error ? ' err' : ''}`} aria-live="polite">
-        {state.checking ? 'Checking…'
-          : state.error ? state.error
-            : offer ? `${Number(offer.percentage)}% off your first order, thanks to ${offer.display_name}.${note ? ` ${note}` : ''}`
-              : state.name ? `Thanks for supporting ${state.name}.${state.reason ? ` ${state.reason}` : ''}`
-                : `Optional. Got a code from a KleanKrew creator? Add it for ${pct}% off your first order.`}
-      </p>
+    <div className="kkco-promo-box">
+      {!open && !checking ? (
+        <button type="button" className="kkco-promo-toggle" onClick={() => setOpen(true)} aria-expanded="false">
+          <span className="kkco-cc-ask">
+            Have a creator code?
+            <small>{pct}% off your first order</small>
+          </span>
+          <span aria-hidden="true">+</span>
+        </button>
+      ) : (
+        <form onSubmit={submit} noValidate>
+          <label htmlFor="kkco-creator-input" className="kkco-label">Creator code</label>
+          <div className={`kkco-promo-row ${shownError ? 'err' : ''}`}>
+            <input id="kkco-creator-input" value={draft} autoFocus autoComplete="off" autoCapitalize="characters" spellCheck={false}
+              placeholder="e.g. KKAMA24" maxLength={20}
+              onChange={(e) => { setDraft(e.target.value.toUpperCase()); if (localError) setLocalError(''); }}
+              aria-invalid={!!shownError} aria-describedby="kkco-creator-help" />
+            <button type="submit" disabled={checking}>{checking ? <span className="kkco-spin" aria-hidden="true" /> : 'Apply'}</button>
+          </div>
+          <p id="kkco-creator-help" className={`kkco-help${shownError ? ' err' : ''}`} role={shownError ? 'alert' : undefined}>
+            {shownError || `From a KleanKrew creator? Their code gives ${pct}% off the Kleans on your first order.`}
+          </p>
+        </form>
+      )}
     </div>
   );
 }

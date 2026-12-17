@@ -32,6 +32,7 @@ import { AnimatePresence } from 'framer-motion';
 import { btnPrimary, btnSecondary, btnIcon, card, money, CHECKOUT_CSS } from '../components/checkoutUi';
 import { HEARD_ABOUT_OPTIONS } from '../config/heardAbout';
 import CreatorCodeField from '../components/CreatorCodeField';
+import useCreatorOffer from '../hooks/useCreatorOffer';
 
 // One block on the review step, with an Edit link back to its step
 const ReviewRow = ({ title, onEdit, children }) => (
@@ -95,6 +96,7 @@ const Checkout = () => {
   const [askHeardAbout, setAskHeardAbout] = useState(false);
   const [creatorCode, setCreatorCode] = useState('');
   const [creatorOffer, setCreatorOffer] = useState(null);
+  const creator = useCreatorOffer({ code: creatorCode, setCode: setCreatorCode, setOffer: setCreatorOffer });
 
   // Base URL for backend API
   const baseURL = import.meta.env.VITE_BACKEND_URL || 'http://127.0.0.1:10000';
@@ -272,6 +274,15 @@ const Checkout = () => {
       applied={summary?.creditAmount || 0}
       on={useCredit}
       onChange={(on) => { setUseCredit(on); trackEvent(on ? 'credit_applied' : 'credit_removed', { value: credit.balance, currency: 'GHS' }); }}
+    />
+  );
+  const creatorBox = (
+    <CreatorCodeField
+      creator={creator}
+      offer={creatorOffer}
+      applied={Boolean(summary?.canUseKrew)}
+      saving={summary?.krewDiscountAmount || 0}
+      note={summary?.krewNote}
     />
   );
   const promoBox = (
@@ -624,7 +635,7 @@ const Checkout = () => {
                       <PromotionCard appliedPromotion={appliedPromotion} />
                     </div>
                   )}
-                  <div className="lg:hidden space-y-4">{creditBox}{promoBox}</div>
+                  <div className="lg:hidden space-y-4">{creditBox}{creatorBox}{promoBox}</div>
 
                   {/* Steps stay mounted (hidden when inactive) so addresses and inputs keep their state */}
                   <div hidden={step !== 0} className={step === 0 ? stepAnimation : ''}>
@@ -693,7 +704,6 @@ const Checkout = () => {
                         </select>
                         <p id="heard-about-help" className="kkco-help">Optional. It helps us know where to share KleanKickx.</p>
                       </div>}
-                      <CreatorCodeField value={creatorCode} onChange={setCreatorCode} onOffer={setCreatorOffer} note={summary?.krewNote} />
                     </section>
 
                     <PaymentCard />
@@ -760,6 +770,7 @@ const Checkout = () => {
                 <aside className="hidden lg:block space-y-4 lg:sticky lg:top-24">
                   {availablePromotions.length > 0 && !typedCode && <PromotionCard appliedPromotion={appliedPromotion} />}
                   {creditBox}
+                  {creatorBox}
                   {promoBox}
                   <OrderSummaryCard
                     cart={cart}

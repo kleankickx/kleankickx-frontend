@@ -79,8 +79,8 @@ const OrderSummaryCard = ({
         )}
 
         {canUseKrew && creatorOffer && (
-          <Row tone="g" label={`Creator discount · ${creatorOffer.display_name}`} value={`−${money(krewDiscountAmount)}`}
-            note={`${Number(creatorOffer.percentage)}% off your first order`} />
+          <Row tone="g" label="Creator discount" value={`−${money(krewDiscountAmount)}`}
+            note={`${Number(creatorOffer.percentage)}% off your Kleans · thanks to ${creatorOffer.display_name}`} />
         )}
 
         {creditAmount > 0 && (

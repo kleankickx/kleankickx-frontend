@@ -223,6 +223,20 @@ export const CHECKOUT_CSS = `
   .kkco-promo-row button:hover:not(:disabled){background:var(--green)}
   .kkco-promo-row button .kkco-spin{border-color:rgba(255,255,255,.35);border-top-color:#fff}
 
+  /* Creator code: the closed prompt, and the note when a known code gives no discount */
+  .kkco-cc-ask{display:grid;gap:2px;text-align:left}
+  .kkco-cc-ask small{font-size:12px;font-weight:600;color:var(--green)}
+  .kkco-promo-toggle .kkco-cc-ask{font-size:14px;line-height:1.3;transition:none}
+  .kkco-promo-toggle:hover .kkco-cc-ask{transform:none;color:inherit}
+  .kkco-cc{padding:14px 16px 16px}
+  .kkco-cc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .kkco-cc-head small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .kkco-cc-code{font-family:var(--mono);font-weight:700;letter-spacing:.08em;color:var(--ink)}
+  .kkco-cc-x{flex:none;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .kkco-cc-x:hover{color:var(--red)}
+  .kkco-cc-name{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.05;text-transform:uppercase}
+  .kkco-cc-why{margin:6px 0 0;padding-left:10px;border-left:3px solid var(--amber);font-size:14px;line-height:1.45;color:var(--muted)}
+
   /* Mobile summary toggle and step bar */
   .kkco-fold{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer}
   .kkco-fold span:first-child{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
