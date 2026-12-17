@@ -355,7 +355,7 @@ const CartStyles = () => (
     .kkc-body{list-style:none;margin:0;padding:0 24px;overflow-y:auto;flex:1;overscroll-behavior:contain}
     .kkc-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
     .kkc-scroll .kkc-body{flex:none;overflow:visible}
-    .kkc-scroll .kkn{padding-top:16px}
+    .kkc-scroll .kkcn{padding-top:16px}
     .kkc-line{position:relative;display:grid;grid-template-columns:22px 84px 1fr auto;gap:14px;align-items:start;padding:20px 0;border-bottom:1px solid var(--line);overflow:hidden}
     .kkc-line.busy{opacity:.55}
     .kkc-idx{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--muted);padding-top:3px;font-variant-numeric:tabular-nums}
@@ -444,7 +444,7 @@ const CartStyles = () => (
     @keyframes kkcShim{to{background-position:-200% 0}}
 
     @media (max-width:420px){
-      .kkc-head{padding:18px 18px 14px}.kkc-body{padding:0 18px}.kkc-scroll .kkn{padding-left:18px;padding-right:18px}.kkc-foot{padding:18px}
+      .kkc-head{padding:18px 18px 14px}.kkc-body{padding:0 18px}.kkc-scroll .kkcn{padding-left:18px;padding-right:18px}.kkc-foot{padding:18px}
       .kkc-title{font-size:44px}.kkc-line{grid-template-columns:72px 1fr auto;gap:12px}.kkc-idx{display:none}
       .kkc-pic{width:72px}.kkc-name{font-size:22px}.kkc-amt{font-size:24px}.kkc-total-n{font-size:46px}
     }

@@ -7,16 +7,16 @@ import useQuickAdd from '../hooks/useQuickAdd';
 import { logPrompt } from '../utils/tracking';
 
 export const NUDGE_CSS = `
-  .kkn{display:grid;gap:10px;padding:0 24px 16px}
-  .kkn-box{border:1px solid var(--line);padding:12px 14px;font-size:14px;line-height:1.45;background:var(--card, #fff)}
-  .kkn-box b{font-weight:700}
-  .kkn-box.hero{border-color:var(--green);background:var(--tint, #E9F4E7)}
-  .kkn-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .kkn-add{flex:none;border:2px solid var(--ink);background:transparent;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:2px}
-  .kkn-add:hover:not(:disabled){background:var(--ink);color:#fff}
-  .kkn-add:disabled{opacity:.5}
-  .kkn-eyebrow{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .kkn a{color:inherit;font-weight:700}
+  .kkcn{display:grid;gap:10px;padding:0 24px 16px}
+  .kkcn-box{border:1px solid var(--line);padding:12px 14px;font-size:14px;line-height:1.45;background:var(--card, #fff)}
+  .kkcn-box b{font-weight:700}
+  .kkcn-box.kkcn-hero{border-color:var(--green);background:var(--tint, #E9F4E7)}
+  .kkcn-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .kkcn-add{flex:none;border:2px solid var(--ink);background:transparent;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:2px}
+  .kkcn-add:hover:not(:disabled){background:var(--ink);color:#fff}
+  .kkcn-add:disabled{opacity:.5}
+  .kkcn-eyebrow{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .kkcn a{color:inherit;font-weight:700}
 `;
 
 const pairsOf = (item) => (Number(item.service_details?.included_quantity ?? item.included_quantity) || 1) * (Number(item.quantity) || 1);
@@ -67,16 +67,16 @@ export default function CartNudges({ items, onNavigate }) {
 
   if (!next && !bundle && !offers.length) return null;
   return (
-    <div className="kkn">
+    <div className="kkcn">
       {next && (
-        <div className="kkn-box hero" role="status">
+        <div className="kkcn-box kkcn-hero" role="status">
           {pairs >= next.pairs_to_go
             ? <>This order takes you to <b>{next.name}</b>: {next.reward}.</>
             : <>{next.pairs_to_go - pairs} more {next.pairs_to_go - pairs === 1 ? 'pair' : 'pairs'} after this order to <b>{next.name}</b>: {next.reward}.</>}
         </div>
       )}
       {bundle && (
-        <div className="kkn-box kkn-row">
+        <div className="kkcn-box kkcn-row">
           <span>
             {bundle.extra === 0
               ? <>Your {bundle.singlePairs} pairs cost less as the <b>{bundle.pack.name}</b>: save {cedi(Math.round(bundle.saving))}.</>
@@ -86,12 +86,12 @@ export default function CartNudges({ items, onNavigate }) {
         </div>
       )}
       {offers.length > 0 && (
-        <div className="kkn-box">
-          <p className="kkn-eyebrow">Goes well with this</p>
+        <div className="kkcn-box">
+          <p className="kkcn-eyebrow">Goes well with this</p>
           {offers.map((a) => (
-            <div key={a.service_id} className="kkn-row" style={{ marginTop: 6 }}>
+            <div key={a.service_id} className="kkcn-row" style={{ marginTop: 6 }}>
               <span><b>{a.label}</b> {cedi(a.price)}{a.reason ? ` · ${a.reason}` : ''}</span>
-              <button type="button" className="kkn-add" disabled={addingId === a.service_id}
+              <button type="button" className="kkcn-add" disabled={addingId === a.service_id}
                 onClick={() => { logPrompt('cart_addons', 'clicked', { service: a.service_id }); quickAdd({ id: a.service_id, name: a.name, price: a.price }); }}>
                 Add +
               </button>
