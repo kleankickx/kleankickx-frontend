@@ -449,8 +449,12 @@ const Navbar = () => {
             --swift:cubic-bezier(.77,0,.18,1);--spring:cubic-bezier(.2,1.25,.3,1);
             position:fixed;top:0;left:0;bottom:0;z-index:50;width:min(420px,88vw);background:var(--paper);color:var(--ink);
             border-right:2px solid var(--ink);display:flex;flex-direction:column;font-family:"League Spartan",system-ui,sans-serif;
-            transform:translateX(-102%);transition:transform .55s var(--swift);box-shadow:30px 0 80px -30px rgba(10,11,10,.5)}
-          .kkm.open{transform:translateX(0)}
+            transform:translateX(-102%);visibility:hidden;transition:transform .55s var(--swift),box-shadow .55s var(--swift),visibility 0s .55s}
+          /* The shadow and the panel only exist while it's open: parked off-screen, its shadow used to
+             spill a grey strip down the left edge of every page. visibility also keeps its links out of
+             the tab order while closed. */
+          .kkm.open{transform:translateX(0);visibility:visible;box-shadow:30px 0 80px -30px rgba(10,11,10,.5);
+            transition:transform .55s var(--swift),box-shadow .55s var(--swift),visibility 0s}
           .kkm-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:2px solid var(--ink)}
           .kkm-logo{display:block;line-height:0}
           .kkm-logo img{height:40px;width:auto;display:block}
