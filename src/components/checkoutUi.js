@@ -195,6 +195,18 @@ export const CHECKOUT_CSS = `
   .kkco-tix-x:hover{color:var(--red)}
   .kkco-tix-x:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .kkco-tix.has-x .kkco-tix-body{padding-right:78px}
+  /* Compact ticket (creator discount): shorter, so it doesn't crowd the side column */
+  .kkco-tix.compact{--stub:68px}
+  .kkco-tix.compact .kkco-tix-stub{padding:10px 4px}
+  .kkco-tix.compact .kkco-tix-stub .amt{font-size:28px}
+  .kkco-tix.compact .kkco-tix-stub .off{font-size:10px}
+  .kkco-tix.compact .kkco-tix-body{padding:10px 14px 11px 14px}
+  .kkco-tix.compact .kkco-tix-body small{font-size:10px;letter-spacing:.12em}
+  .kkco-tix.compact .kkco-tix-body b{font-size:18px;margin-top:2px}
+  .kkco-tix.compact .kkco-tix-body em{margin-top:4px;font-size:12px}
+  .kkco-tix.compact .kkco-tix-meta{margin-top:5px}
+  .kkco-tix.compact .kkco-tix-x{top:8px;right:10px;font-size:11px}
+  .kkco-tix.compact.has-x .kkco-tix-body{padding-right:70px}
   @keyframes kkco-tix-in{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
   @media (max-width:420px){.kkco-tix{--stub:80px}.kkco-tix-stub .amt{font-size:32px}.kkco-tix-body b{font-size:19px}}
   @media (prefers-reduced-motion:reduce){.kkco-tix{animation:none}}

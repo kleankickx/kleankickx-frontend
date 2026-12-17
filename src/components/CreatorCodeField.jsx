@@ -38,10 +38,10 @@ export default function CreatorCodeField({ creator, offer, applied = false, savi
         label={`${source} · ${code}`}
         pct={n}
         title={`Thanks to ${offer.display_name}`}
-        description={`${n}% off the Kleans on your first order. Pickup and delivery aren't included.`}
         note={note}
-        meta={saving > 0 ? `You save ${money(saving)}` : `${n}% off your Kleans`}
+        meta={saving > 0 ? `You save ${money(saving)} on your Kleans` : `${n}% off your Kleans`}
         onRemove={clear}
+        compact
       />
     );
   }
