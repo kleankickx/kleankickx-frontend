@@ -150,6 +150,11 @@ export default function Krew() {
     { name: 'Krew', referrals: '0–9', free_pairs: 2 }, { name: 'Krew Pro', referrals: '10–24', free_pairs: 4 },
     { name: 'Elite', referrals: 'Invite only', free_pairs: 6 }];
   const pending = ['submitted', 'waitlisted'].includes(me?.application?.status) || sent;
+  const waitlisted = me?.application?.status === 'waitlisted' && !sent;
+  // After a rejection there is a wait (90 days by default); the server says until when.
+  const againISO = me?.application?.status === 'rejected' ? me.application.reapply_from : null;
+  const againDate = againISO ? new Date(`${againISO}T00:00:00`) : null;
+  const mustWait = againDate && againDate > new Date();
 
   return (
     <div className="kkac">
@@ -229,10 +234,12 @@ export default function Krew() {
               <Link className="kkac-btn" to="/auth/register?continue=/krew%23apply">Create account</Link>
             </div>
           </div>
+        ) : waitlisted ? (
+          <div className="kkk-note" role="status"><b>You&apos;re on the waitlist.</b> We&apos;ll email you as soon as a place opens. There&apos;s nothing more you need to do.</div>
         ) : pending ? (
           <div className="kkk-note" role="status"><b>Thanks, we&apos;ve got your application.</b> We&apos;ll email you within 5 working days.</div>
-        ) : me?.application?.status === 'rejected' ? (
-          <div className="kkk-note">We couldn&apos;t offer you a place this time. You&apos;re welcome to apply again in 3 months.</div>
+        ) : mustWait ? (
+          <div className="kkk-note">We couldn&apos;t offer you a place this time. You&apos;re welcome to apply again from <b>{againDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</b>.</div>
         ) : (
           <ApplyForm program={program} onDone={() => setSent(true)} />
         )}

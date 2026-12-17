@@ -198,8 +198,7 @@ const Navbar = () => {
     { to: '/account/vouchers', label: 'Vouchers', hint: 'Vouchers you bought or were given' },
     { to: '/referral-dashboard', label: 'Referrals', hint: 'Invite friends, earn rewards' },
     ...(krew.isCreator ? [
-      { to: '/krew/dashboard', label: 'Creator dashboard', hint: 'Your link, earnings and payouts' },
-      { to: '/krew/leaderboard', label: 'Leaderboard', hint: 'See where you rank in the KleanKrew' },
+      { to: '/krew/dashboard', label: 'KleanKrew', hint: 'Your link, earnings and leaderboard' },
     ] : []),
     { to: '/account', label: 'Account', hint: 'Overview, your details and password' },
   ];
