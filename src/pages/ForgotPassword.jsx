@@ -1,167 +1,89 @@
-import { useState, useContext } from 'react';
-import { toast } from 'react-toastify';
+// src/pages/ForgotPassword.jsx
+// Ask for a link to choose a new password. Same shell and parts as Log in and Sign up.
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import 'react-toastify/dist/ReactToastify.css';
-import { AuthContext } from '../context/AuthContext';
-import { CheckCircleIcon } from '@heroicons/react/24/outline';
+import { toast } from 'react-toastify';
 import api from '../api';
+import AuthLayout, { Field, SubmitButton, apiError } from '../components/AuthLayout';
+
+const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
+  const [touched, setTouched] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  
+  const [sentTo, setSentTo] = useState('');
+
+  const send = async () => {
+    setLoading(true);
+    setError('');
+    try {
+      await api.post('/api/users/password/reset/', { email: email.trim() });
+      setSentTo(email.trim());
+      return true;
+    } catch (err) {
+      setError(err?.response?.status === 429
+        ? 'Too many tries. Wait a minute, then try again.'
+        : apiError(err, "We couldn't send the link. Please try again."));
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
-    setError('');
-    try {
-      await api.post('/api/users/password/reset/', { email });
-      toast.success('Password reset email sent. Check your inbox.');
-      setSuccess(true);
-    } catch (err) {
-      const errMsg = err.response?.data?.error || 'Failed to send reset email.';
-      setError(errMsg);
-      toast.error(errMsg);
-    } finally {
-      setLoading(false);
-    }
+    setTouched(true);
+    if (!validEmail(email)) return setError('Please enter a valid email address.');
+    await send();
   };
 
-  const handleResendLink = async () => {
-    setLoading(true);
-    setError('');
-    try {
-      await api.post('/api/users/password/reset/', { email });
-      toast.success('New password reset link sent. Check your inbox.');
-    } catch (err) {
-      const status = err.response?.status;
-      let errorMessage = 'Failed to process request. Please try again.';
-
-      if (status === 429) {
-            // DRF's default throttle message is often in err.response.data.detail
-            errorMessage = err.response.data?.detail || "You are requesting too quickly. Please wait a moment.";
-            toast.warn(errorMessage);
-      }
-      else if (status === 404 || status === 400) {
-            // Handle specific messages from your views (like "No user exists" or "Already verified")
-            errorMessage = err.response.data?.error || err.response.data?.message;
-            toast.error(errorMessage);
-        } 
-      else {
-            // Handle other general errors
-            toast.error(errorMessage);
-      }
-      setError(errorMessage);
-      
-    } finally {
-      setLoading(false);
-    }
+  const sendAgain = async () => {
+    if (await send()) toast.success('We sent another link. Use the newest email.');
   };
 
-  const handleResetForm = () => {
-    setSuccess(false);
-    setEmail('');
-    setError('');
-  };
+  const startOver = () => { setSentTo(''); setEmail(''); setError(''); setTouched(false); };
 
   return (
-    <div className="h-[calc(100vh-7rem)] flex items-center justify-center bg-gradient-to-br from-green-50 to-white px-4">
-      <div className="bg-white shadow-xl rounded-xl w-full max-w-md p-8 space-y-6 border border-gray-100">
-        
-        {!success ? (
-          <>
-            <div className="text-center">
-              <h2 className="text-3xl font-extrabold mb-2">Forgot Password</h2>
-              <p className="text-sm text-gray-600">Enter your email to receive a password reset link.</p>
-            </div>
+    <AuthLayout
+      title="Forgot password"
+      subtitle="Enter the email you signed up with and we'll send you a link to choose a new password."
+    >
+      {error && <p className="kka-note err" role="alert">{error}</p>}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="relative">
-                <input
-                  type="email"
-                  id="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className={`peer w-full px-4 py-3 border ${
-                    error ? 'border-red-500' : 'border-gray-300'
-                  } rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-200 bg-transparent`}
-                  placeholder=" "
-                />
-                <label
-                  htmlFor="email"
-                  className="absolute left-4 top-3 text-gray-500 text-base transition-all duration-200 transform origin-left bg-white p-0.5 pointer-events-none
-                    peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0
-                    peer-focus:scale-75 peer-focus:-translate-y-6 peer-focus:text-primary
-                    peer-not-placeholder-shown:scale-75 peer-not-placeholder-shown:-translate-y-6"
-                >
-                  Email address
-                </label>
-                {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
-              </div>
+      {sentTo ? (
+        <>
+          <p className="kka-note" role="status">
+            <span>We've sent a link to <strong>{sentTo}</strong>. Open it to choose a new password. It can take a minute to arrive, so check your spam folder too.</span>
+          </p>
+          <SubmitButtonLike onClick={sendAgain} busy={loading}>Send the link again</SubmitButtonLike>
+          <p style={{ margin: '16px 0 0' }}>
+            <button type="button" className="kka-link" onClick={startOver} disabled={loading}>Use a different email</button>
+          </p>
+        </>
+      ) : (
+        <form onSubmit={handleSubmit} noValidate>
+          <Field id="email" label="Email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com"
+            value={email} onChange={(e) => { setEmail(e.target.value); setError(''); }} disabled={loading}
+            invalid={touched && !validEmail(email)} />
+          <SubmitButton busy={loading} busyLabel="Sending the link…">Send the link</SubmitButton>
+        </form>
+      )}
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full cursor-pointer bg-primary hover:bg-primary/80 text-white py-2.5 rounded-md font-medium transition disabled:bg-gray-300 disabled:cursor-not-allowed"
-              >
-                {loading ? 'Sending...' : 'Send Reset Link'}
-              </button>
-            </form>
-
-            <div className="text-center text-sm text-gray-500">
-              <Link to="/auth/login" className="text-primary hover:underline">
-                Back to Login
-              </Link>
-            </div>
-          </>
-        ) : (
-          <div className="text-center space-y-6">
-            <div className="flex justify-center">
-              <CheckCircleIcon className="w-16 h-16 text-green-500" />
-            </div>
-            
-            <div className="space-y-3">
-              <h2 className="text-2xl font-bold text-gray-900">Check Your Email</h2>
-              <p className="text-gray-600">
-                We've sent a password reset link to:
-              </p>
-              <p className="text-primary font-medium">{email}</p>
-            </div>
-
-            <div className="space-y-4 pt-4">
-              <button
-                onClick={handleResendLink}
-                disabled={loading}
-                className="w-full cursor-pointer bg-primary hover:bg-primary/80 text-white py-2.5 rounded-md font-medium transition disabled:bg-gray-300 disabled:cursor-not-allowed"
-              >
-                {loading ? 'Sending...' : "Didn't receive link? Request new one"}
-              </button>
-              
-              <button
-                onClick={handleResetForm}
-                className="w-full cursor-pointer bg-gray-100 hover:bg-gray-200 text-gray-700 py-2.5 rounded-md font-medium transition"
-              >
-                Use different email
-              </button>
-            </div>
-
-            <div className="pt-4 border-t border-gray-200">
-              <Link 
-                to="/auth/login" 
-                className="text-primary hover:underline text-sm"
-              >
-                Back to Login
-              </Link>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+      <p className="kka-switch">
+        <span>Remembered it?</span>
+        <Link to="/auth/login">Back to log in <span aria-hidden="true">→</span></Link>
+      </p>
+    </AuthLayout>
   );
 };
+
+// The submit button's look, for an action outside a form.
+const SubmitButtonLike = ({ onClick, busy, children }) => (
+  <button type="button" className="kka-btn" onClick={onClick} disabled={busy}>
+    {busy ? <><span className="kka-spin" aria-hidden="true" /> Sending…</> : <>{children} <span className="ar" aria-hidden="true">→</span></>}
+  </button>
+);
 
 export default ForgotPassword;

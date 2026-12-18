@@ -53,6 +53,8 @@ export const AuthStyles = () => (
     .kka-input input:focus{border-color:var(--ink);box-shadow:0 3px 0 0 var(--green)}
     .kka-input input:disabled{background:#F0F3EF;color:var(--muted)}
     .kka-input input[aria-invalid="true"]{border-color:var(--red)}
+    /* Edge adds its own reveal eye next to ours: keep one */
+    .kka-input input::-ms-reveal,.kka-input input::-ms-clear{display:none}
     .kka-input .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;border:0;background:none;color:var(--muted);cursor:pointer}
     .kka-input .eye:hover{color:var(--ink)}
     .kka-input .eye svg{width:22px;height:22px}
@@ -91,7 +93,8 @@ export const AuthStyles = () => (
     .kka-legal{margin:16px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
     .kka-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}
     @media (max-width:900px){
-      .kka{grid-template-columns:1fr}
+      /* Spare height goes to the form, so a short form never stretches the photo strip */
+      .kka{grid-template-columns:1fr;grid-template-rows:auto 1fr}
       .kka-brand{min-height:240px;padding:66px 20px 22px;justify-content:flex-end;gap:14px}
       .kka-brand-copy{margin:0}
       .kka-brand-img{object-position:50% 42%}

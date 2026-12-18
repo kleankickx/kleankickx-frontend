@@ -156,6 +156,7 @@ const AppContent = () => {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/about-us" element={<Navigate to="/" replace />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/auth/forgot-password" element={<Navigate to="/forgot-password" replace />} />
           <Route path="/auth/reset-password/:uid/:token" element={<ResetPassword />} />
           <Route path="/legal" element={<KleanKickxLegal />} />
           <Route
