@@ -24,7 +24,7 @@ const ForgotPassword = () => {
       return true;
     } catch (err) {
       setError(err?.response?.status === 429
-        ? 'Too many tries. Wait a minute, then try again.'
+        ? "You've asked for a link several times already. Use the newest email we sent, or try again in an hour."
         : apiError(err, "We couldn't send the link. Please try again."));
       return false;
     } finally {
