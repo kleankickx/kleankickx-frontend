@@ -361,6 +361,8 @@ const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  // Accounts made for a customer by staff (an admin order) have no password yet: the server emails a link.
+  const [info, setInfo] = useState('');
   const [loading, setLoading] = useState(false);
   const [isMerging, setIsMerging] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -513,6 +515,7 @@ useEffect(() => {
     e.preventDefault();
     
     setError('');
+    setInfo('');
     
     if (!email || !password) {
       setError('Please fill in all fields.');
@@ -539,7 +542,10 @@ useEffect(() => {
         const status = err.response.status;
         const data = err.response.data;
         
-        if (status === 401) {
+        if (status === 401 && data?.code === 'no_password') {
+          setInfo(data.detail);
+          toast.info('Check your email to set your password.');
+        } else if (status === 401) {
           setError('Invalid email or password. Please try again.');
           toast.error('Invalid email or password.');
         } else if (status === 400) {
@@ -610,6 +616,7 @@ useEffect(() => {
         )}
         {isMerging && <p className="kka-note" role="status"><span className="kka-spin" style={{ borderColor: 'rgba(22,77,22,.25)', borderTopColor: '#164D16' }} /> Syncing your cart…</p>}
         {error && <p className="kka-note err" role="alert">{error}</p>}
+        {info && <p className="kka-note" role="status">{info}</p>}
 
         <form onSubmit={handleEmailLogin} noValidate>
           <Field id="email" label="Email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com"
