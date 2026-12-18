@@ -32,7 +32,7 @@ const ResetPassword = () => {
     setResend({ busy: true, done: '' });
     try {
       const { data } = await api.post('/api/users/password/reset/resend/', { uid });
-      setResend({ busy: false, done: data.message || "We've emailed you a new link." });
+      setResend({ busy: false, done: data.message || "We've emailed you a new link. Open the newest email and use that link." });
     } catch (err) {
       setResend({ busy: false, done: '' });
       toast.error(err.response?.data?.error || err.response?.data?.detail || "We couldn't send a new link. Try \"Forgot password\".");
@@ -218,9 +218,9 @@ const ResetPassword = () => {
             {formError && !formError.includes('link is invalid or incomplete') && (
               <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
                 <p className="text-red-600 text-sm">{formError}</p>
-                {formError.toLowerCase().includes('invalid') && (
+                {/(invalid|expired|already been used)/i.test(formError) && (
                   resend.done ? (
-                    <p className="text-green-700 text-sm mt-2" role="status">{resend.done} Open the newest email and use that link.</p>
+                    <p className="text-green-700 text-sm mt-2" role="status">{resend.done}</p>
                   ) : uid ? (
                     <button type="button" onClick={resendLink} disabled={resend.busy}
                       className="text-primary underline text-sm mt-2 inline-block">
