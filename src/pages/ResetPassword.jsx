@@ -25,6 +25,19 @@ const ResetPassword = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [formError, setFormError] = useState('');
   const [loading, setLoading] = useState(false);
+  // An expired link can ask for a new one; it goes to the account's own inbox.
+  const [resend, setResend] = useState({ busy: false, done: '' });
+
+  const resendLink = async () => {
+    setResend({ busy: true, done: '' });
+    try {
+      const { data } = await api.post('/api/users/password/reset/resend/', { uid });
+      setResend({ busy: false, done: data.message || "We've emailed you a new link." });
+    } catch (err) {
+      setResend({ busy: false, done: '' });
+      toast.error(err.response?.data?.error || err.response?.data?.detail || "We couldn't send a new link. Try \"Forgot password\".");
+    }
+  };
 
   // Check if UID or token are missing on load
   useEffect(() => {
@@ -58,7 +71,7 @@ const ResetPassword = () => {
         new_password: newPassword,
         confirm_password: confirmPassword,
       });
-      toast.success('Password reset successfully. Please log in.');
+      toast.success('Password saved. You can log in now.');
       navigate('/auth/login');
     } catch (err) {
       const errMsg =
@@ -206,12 +219,18 @@ const ResetPassword = () => {
               <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
                 <p className="text-red-600 text-sm">{formError}</p>
                 {formError.toLowerCase().includes('invalid') && (
-                  <Link 
-                    to="/auth/forgot-password" 
-                    className="text-primary underline text-sm mt-2 inline-block"
-                  >
-                    Request a new reset link
-                  </Link>
+                  resend.done ? (
+                    <p className="text-green-700 text-sm mt-2" role="status">{resend.done} Open the newest email and use that link.</p>
+                  ) : uid ? (
+                    <button type="button" onClick={resendLink} disabled={resend.busy}
+                      className="text-primary underline text-sm mt-2 inline-block">
+                      {resend.busy ? 'Sending…' : 'Email me a new link'}
+                    </button>
+                  ) : (
+                    <Link to="/auth/forgot-password" className="text-primary underline text-sm mt-2 inline-block">
+                      Request a new reset link
+                    </Link>
+                  )
                 )}
               </div>
             )}

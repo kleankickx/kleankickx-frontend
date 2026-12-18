@@ -28,6 +28,7 @@ const Register = () => {
   const [showReferral, setShowReferral] = useState(false);
   const [error, setError] = useState('');
   const [emailTaken, setEmailTaken] = useState(false);
+  const [existing, setExisting] = useState('');
   const [touched, setTouched] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -46,7 +47,7 @@ const Register = () => {
   const handleEmailRegister = async (e) => {
     e.preventDefault();
     setTouched(true);
-    setError(''); setEmailTaken(false);
+    setError(''); setEmailTaken(false); setExisting('');
     if (!firstName.trim()) return setError('Please enter your first name.');
     if (!lastName.trim()) return setError('Please enter your last name.');
     if (!validEmail(email)) return setError('Please enter a valid email address.');
@@ -66,6 +67,12 @@ const Register = () => {
       navigate('/auth/confirm-email/?email=' + encodeURIComponent(email.trim()) + (from ? '&next=' + encodeURIComponent(from) : ''));
     } catch (err) {
       const msg = apiError(err, "We couldn't create your account. Please try again.");
+      if (err?.response?.data?.code === 'account_exists_no_password') {
+        // They already have an account (made with an order); a set-password link is on its way.
+        setExisting(msg);
+        setLoading(false);
+        return;
+      }
       setEmailTaken(/already (exists|in use)/i.test(msg));
       setError(msg);
       setLoading(false);
@@ -101,6 +108,14 @@ const Register = () => {
     >
       {message && <p className="kka-note warn" role="status">{message}</p>}
       {usingReferral && <p className="kka-note" role="status">Referral code applied. Your discount unlocks once you verify your email.</p>}
+      {existing && (
+        <p className="kka-note" role="status">
+          <span>
+            {existing}{' '}
+            <Link to={`/auth/login${continueSearch(location)}`} state={location.state}>Go to log in</Link>
+          </span>
+        </p>
+      )}
       {error && (
         <p className="kka-note err" role="alert">
           <span>
