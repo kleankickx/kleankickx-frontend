@@ -26,6 +26,8 @@ jobs:
           echo "VITE_GOOGLE_MAPS_API_KEY=${{ secrets.VITE_GOOGLE_MAPS_API_KEY }}" >> .env
           echo "VITE_BACKEND_URL=${{ secrets.VITE_BACKEND_URL }}" >> .env
           echo "VITE_GA_MEASUREMENT_ID=${{ secrets.VITE_GA_MEASUREMENT_ID }}" >> .env
+          # The ₵50 sign-up credit is retired; the backend has SIGNUP_CREDIT_ENABLED off too.
+          echo "VITE_SIGNUP_CREDIT_ENABLED=false" >> .env
           
       - name: Build
         run: npm run build

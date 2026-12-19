@@ -7,6 +7,7 @@ import { toast } from 'react-toastify';
 import axios from 'axios';
 import api, { onAuthExpiration } from '../api';
 import { currentPath } from '../utils/returnTo';
+import { storedCreatorRef } from '../utils/tracking';
 
 export const AuthContext = createContext();
 
@@ -233,6 +234,9 @@ const AuthProvider = ({ children }) => {
         ? { access_token: credentialResponse.access_token }
         : { token: credentialResponse.credential };
       if (referralCode) payload.referral_code = referralCode;
+      // A creator's link they came through: names the creator in the welcome email.
+      const krewRef = storedCreatorRef();
+      if (krewRef?.click_id) payload.krew_click_id = krewRef.click_id;
 
       const response = await api.post('/api/users/google-login/', payload);
       const { access, refresh } = response.data;
