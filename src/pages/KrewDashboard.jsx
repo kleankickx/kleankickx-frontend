@@ -57,11 +57,11 @@ function TermsBanner({ terms, onSaved }) {
   };
   return (
     <section className="kkac-card" style={{ border: '2px solid var(--amber)', marginTop: 18 }} aria-labelledby="kd-terms">
-      <div className="kkac-card-head"><h2 id="kd-terms">We&apos;ve updated the Creator Agreement</h2><span>Version {terms.current}</span></div>
+      <div className="kkac-card-head"><h2 id="kd-terms">We&apos;ve updated the Creator Agreement</h2></div>
       <p className="kkac-help" style={{ marginTop: 0 }}>Please read the <Link to="/krew/terms" target="_blank" rel="noopener">new version</Link> and tick to accept it. Nothing you&apos;ve earned changes.</p>
       <label className="kkac-help" style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginTop: 10, color: 'inherit' }}>
         <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ marginTop: 3, width: 18, height: 18 }} />
-        <span>I have read and agree to the KleanKrew Creator Agreement (version {terms.current}). Ticking this box is my signature.</span></label>
+        <span>I have read and agree to the <Link to="/krew/terms" target="_blank" rel="noopener">KleanKrew Creator Agreement</Link>. Ticking this box is my signature.</span></label>
       <div className="kkac-actions" style={{ marginTop: 10 }}><button type="button" className="kkac-btn go" disabled={!agree} onClick={accept}>Accept</button>{err && <span className="kkac-help err" role="alert">{err}</span>}</div>
     </section>
   );

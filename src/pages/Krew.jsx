@@ -5,7 +5,6 @@ import api from '../api';
 import Footer from '../components/Footer';
 import { ACCOUNT_CSS } from '../components/AccountShell';
 import { AuthContext } from '../context/AuthContext';
-import { AGREEMENT_VERSION } from '../content/krewAgreement';
 
 export const KREW_CSS = `
   .kkk-hero{background:var(--ink);color:#F2F5F0;padding:40px 0 34px}
@@ -121,7 +120,7 @@ function ApplyForm({ program, onDone }) {
       <div className="kkac-field"><label htmlFor="kr-why">Why KleanKickx? <i>optional</i></label>
         <textarea id="kr-why" value={f.why} onChange={set('why')} rows={3} style={{ border: '1.5px solid var(--line)', padding: 12, font: 'inherit', fontSize: 16 }} /></div>
       <label className="kkk-check"><input type="checkbox" checked={f.agree} onChange={set('agree')} />
-        <span>I have read and agree to the <Link to="/krew/terms" target="_blank" rel="noopener">KleanKrew Creator Agreement</Link> (version {program?.terms_version || AGREEMENT_VERSION}), including how content I make with KleanKickx is shared and used. Ticking this box is my signature.</span></label>
+        <span>I have read and agree to the <Link to="/krew/terms" target="_blank" rel="noopener">KleanKrew Creator Agreement</Link>, including how content I make with KleanKickx is shared and used. Ticking this box is my signature.</span></label>
       {state.error && <p className="kkac-help err" role="alert">{state.error}</p>}
       <button type="submit" className="kkac-btn go" disabled={state.busy}>{state.busy ? 'Sending…' : 'Send application'} <span className="ar" aria-hidden="true">→</span></button>
       <p className="kkac-help" style={{ marginTop: 10 }}>We read every application and reply within 5 working days.</p>
