@@ -48,7 +48,7 @@ function UsernameForm({ current, onSaved }) {
   );
 }
 
-function TermsBanner({ terms, onSaved }) {
+function TermsBanner({ onSaved }) {
   const [agree, setAgree] = useState(false);
   const [err, setErr] = useState('');
   const accept = async () => {
@@ -160,7 +160,7 @@ export default function KrewDashboard() {
               : `New customers get 20% off their first order with your link or code. You earn ${c.first_rate_bps / 100}% of that first order and ${c.repeat_rate_bps / 100}% of their orders for 90 days.`}</p>
           </div>
         </header>
-        {data.terms && !data.terms.up_to_date && <TermsBanner terms={data.terms} onSaved={setData} />}
+        {data.terms && !data.terms.up_to_date && <TermsBanner onSaved={setData} />}
 
         <div className="kkac-grid">
           <div className="kkac-col">
