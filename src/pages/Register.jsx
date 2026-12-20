@@ -7,6 +7,7 @@ import { AuthContext } from '../context/AuthContext';
 import { trackEvent } from '../utils/analytics';
 import AuthLayout, { Field, SubmitButton, apiError, GoogleButton } from '../components/AuthLayout';
 import { getReturnTo, continueSearch } from '../utils/returnTo';
+import { SIGNUP_CREDIT_ENABLED } from '../config/offers';
 
 const backendUrl = import.meta.env.VITE_BACKEND_URL || 'http://127.0.0.1:10000';
 const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -104,7 +105,7 @@ const Register = () => {
       headline="Fresh pairs start here"
       eyebrow="Create your account"
       title="Sign up"
-      subtitle="Book Kleans, track every pair and get ₵50 credit for your first Klean."
+      subtitle={SIGNUP_CREDIT_ENABLED ? 'Book Kleans, track every pair and get ₵50 credit for your first Klean.' : 'Book Kleans, track every pair and see your climate impact.'}
     >
       {message && <p className="kka-note warn" role="status">{message}</p>}
       {usingReferral && <p className="kka-note" role="status">Referral code applied. Your discount unlocks once you verify your email.</p>}

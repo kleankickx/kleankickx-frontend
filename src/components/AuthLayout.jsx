@@ -7,10 +7,11 @@ import { Link } from 'react-router-dom';
 import { GoogleOAuthProvider, useGoogleLogin } from '@react-oauth/google';
 import { motion, useReducedMotion } from 'framer-motion';
 import { EyeIcon, EyeSlashIcon } from '@heroicons/react/24/outline';
+import { SIGNUP_CREDIT_ENABLED, SIGNUP_CREDIT_LABEL } from '../config/offers';
 
 const SWIFT = [0.77, 0, 0.18, 1];
 const PERKS = [
-  '₵50 credit when you sign up',
+  SIGNUP_CREDIT_ENABLED ? `${SIGNUP_CREDIT_LABEL} credit when you sign up` : 'Every pair tracked, with before and after photos',
   'Pickup and delivery across Accra',
   'Pay by Mobile Money or card',
 ];

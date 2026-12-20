@@ -28,7 +28,7 @@ export const BLOG_POSTS = [
    },
    {
     "heading": "Booking more than one pair",
-    "body": "If the whole household has shoes waiting, bundles bring the cost down: three pairs for GH₵130, five for GH₵210, ten for GH₵410 and twenty for GH₵800, all Standard Klean. One pickup collects every pair together, so you only arrange the handover once. New customers also get GH₵50 credit when they create an account, valid for 7 days, which covers a first Standard Klean."
+    "body": "If the whole household has shoes waiting, bundles bring the cost down: three pairs for GH₵130, five for GH₵210, ten for GH₵410 and twenty for GH₵800, all Standard Klean. One pickup collects every pair together, so you only arrange the handover once."
    }
   ],
   "faqs": [
@@ -458,7 +458,7 @@ export const BLOG_POSTS = [
   "sections": [
    {
     "heading": "Compare the current KleanKickx options",
-    "body": "Standard Klean costs GH₵50 per pair, Priority Klean costs GH₵70 and Deep Klean costs GH₵80. Standard and Deep take about 72 hours, while Priority is next day. Delivery fees apply where relevant. New accounts get GH₵50 sign-up credit for a limited time; the current terms are shown when you sign up."
+    "body": "Standard Klean costs GH₵50 per pair, Priority Klean costs GH₵70 and Deep Klean costs GH₵80. Standard and Deep take about 72 hours, while Priority is next day. Delivery fees apply where relevant."
    },
    {
     "heading": "Save with multiple pairs",
@@ -474,7 +474,7 @@ export const BLOG_POSTS = [
    },
    {
     "heading": "Ways to pay less",
-    "body": "Group pairs into a bundle: five pairs cost GH₵210 instead of GH₵250. Book one pickup for the household rather than several. New customers get GH₵50 credit on sign-up, valid for 7 days, which covers a first Standard Klean. Between cleans, brush off dust after wear so dirt does not build up into a Deep Klean job."
+    "body": "Group pairs into a bundle: five pairs cost GH₵210 instead of GH₵250. Book one pickup for the household rather than several. Between cleans, brush off dust after wear so dirt does not build up into a Deep Klean job."
    }
   ],
   "faqs": [
@@ -798,7 +798,7 @@ export const BLOG_POSTS = [
    },
    {
     "heading": "Use bundles and simple habits",
-    "body": "The KleanKickx three-pair Standard bundle costs GH₵130 rather than GH₵150 at the single-pair price, before any delivery fees. Five pairs cost GH₵210 rather than GH₵250. You can also keep costs down by brushing off loose dirt and dealing with fresh marks between professional cleans. Check eligibility for the current new-customer credit before booking."
+    "body": "The KleanKickx three-pair Standard bundle costs GH₵130 rather than GH₵150 at the single-pair price, before any delivery fees. Five pairs cost GH₵210 rather than GH₵250. You can also keep costs down by brushing off loose dirt and dealing with fresh marks between professional cleans."
    }
   ],
   "faqs": [

@@ -12,7 +12,7 @@ import { CartContext } from '../context/CartContext';
 import { trackBeginCheckout, trackEvent } from '../utils/analytics';
 import useCreditBalance from '../hooks/useCreditBalance';
 import { AuthContext } from '../context/AuthContext';
-import { SIGNUP_CREDIT_LABEL } from '../config/offers';
+import { SIGNUP_CREDIT_ENABLED, SIGNUP_CREDIT_LABEL } from '../config/offers';
 import api from '../api';
 import useQuickAdd from '../hooks/useQuickAdd';
 import { prepareCartPhoto, photoSrc } from '../utils/cartPhoto';
@@ -314,7 +314,7 @@ export const CartPanel = ({ onNavigate, inDrawer = false }) => {
         {credit?.balance > 0 && (
           <p className="kkc-credit"><b>₵{credit.balance.toFixed(0)} credit</b> ready to use at checkout</p>
         )}
-        {!isAuthenticated && (
+        {!isAuthenticated && SIGNUP_CREDIT_ENABLED && (
           <p className="kkc-credit"><b>{SIGNUP_CREDIT_LABEL} credit</b> when you sign up, for any Klean</p>
         )}
         <p className="kkc-note">Discounts, pickup and delivery are added at checkout. Pay by Mobile Money or card.</p>
