@@ -6,10 +6,10 @@ const Tick = () => (
   </svg>
 );
 
-export default function PromoTicket({ label, pct, title, description, meta, note, onRemove, ...rest }) {
+export default function PromoTicket({ label, pct, title, description, meta, note, onRemove, compact = false, ...rest }) {
   const n = Number(pct);
   return (
-    <section className={`kkco-tix${onRemove ? ' has-x' : ''}`} {...rest}>
+    <section className={`kkco-tix${onRemove ? ' has-x' : ''}${compact ? ' compact' : ''}`} {...rest}>
       <div className="kkco-tix-stub" aria-hidden="true">
         {n > 0 ? <span className="amt">{Math.round(n)}<i>%</i></span> : <span className="amt">%</span>}
         <span className="off">OFF</span>

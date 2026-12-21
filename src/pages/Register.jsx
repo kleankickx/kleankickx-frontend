@@ -7,6 +7,7 @@ import { AuthContext } from '../context/AuthContext';
 import { trackEvent } from '../utils/analytics';
 import AuthLayout, { Field, SubmitButton, apiError, GoogleButton } from '../components/AuthLayout';
 import { getReturnTo, continueSearch } from '../utils/returnTo';
+import { storedCreatorRef } from '../utils/tracking';
 import { SIGNUP_CREDIT_ENABLED } from '../config/offers';
 
 const backendUrl = import.meta.env.VITE_BACKEND_URL || 'http://127.0.0.1:10000';
@@ -62,6 +63,8 @@ const Register = () => {
         first_name: firstName.trim(),
         last_name: lastName.trim(),
         referral_code: referralCode || null,
+        // A creator's link they came through: names the creator in the welcome email.
+        krew_click_id: storedCreatorRef()?.click_id || null,
       }, { withCredentials: true });
       trackSignUp('email');
       toast.success('Account created. Check your email to verify it.');

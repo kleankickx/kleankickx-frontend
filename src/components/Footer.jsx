@@ -4,6 +4,7 @@
 // KLEANKICKX wordmark (only the X green, as in the logo) that fades into the
 // background and is cropped by the bottom edge.
 import { Link } from 'react-router-dom';
+import useKrewNav from '../hooks/useKrewNav';
 import { motion, useReducedMotion } from 'framer-motion';
 import { FaXTwitter } from 'react-icons/fa6';
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
@@ -36,6 +37,8 @@ const COLUMNS = [
       { label: 'Track my orders', to: '/orders' },
       { label: 'Redeem a voucher', to: '/redeem' },
       { label: 'Partner with us', to: '/partner/register' },
+      { label: 'KleanKrew creators', to: '/krew', krew: true },
+      { label: 'Creator guide', to: '/krew/guide', krew: true },
       { label: 'Terms of Service', to: '/legal', state: { tab: 'terms' } },
       { label: 'Privacy Policy', to: '/legal', state: { tab: 'privacy' } },
       { label: 'Email us', href: 'mailto:info@kleankickx.com' },
@@ -62,6 +65,7 @@ const FootLink = ({ link }) => (link.href
 
 const Footer = () => {
   const reduce = useReducedMotion();
+  const { enabled: krewOn } = useKrewNav();
   // Text is always visible (no scroll-triggered hiding); only the wordmark rises in
   const rise = () => ({});
 
@@ -129,7 +133,7 @@ const Footer = () => {
             {COLUMNS.map((col, i) => (
               <motion.nav key={col.title} className="kkf-col" aria-label={col.title} {...rise(i * 0.06)}>
                 <h3>{col.logo ? <img src="/images/kleankickx-logo-white.png" alt={col.title} width="126" height="42" /> : col.title}</h3>
-                <ul>{col.links.map((l) => <li key={l.label}><FootLink link={l} /></li>)}</ul>
+                <ul>{col.links.filter((l) => !l.krew || krewOn).map((l) => <li key={l.label}><FootLink link={l} /></li>)}</ul>
               </motion.nav>
             ))}
 

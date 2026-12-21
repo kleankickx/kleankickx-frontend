@@ -38,6 +38,10 @@ export const ACCOUNT_CSS = `
   .kkac-eye{border:0;background:none;padding:0 14px;color:var(--muted);cursor:pointer;display:grid;place-items:center}
   .kkac-eye:hover{color:var(--ink)}
   .kkac-help{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}
+  /* A link inside running text: blue and underlined so it reads as clickable */
+  .kkac-inline-link{color:#1A56DB;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .kkac-inline-link:hover{color:#1E3A8A}
+  .kkac-inline-link:focus-visible{outline:2px solid #1A56DB;outline-offset:2px}
   .kkac-help.err{color:var(--red)}
   .kkac-tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border:1px solid currentColor;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
   .kkac-tag::before{content:"";width:6px;height:6px;background:currentColor}

@@ -195,6 +195,18 @@ export const CHECKOUT_CSS = `
   .kkco-tix-x:hover{color:var(--red)}
   .kkco-tix-x:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .kkco-tix.has-x .kkco-tix-body{padding-right:78px}
+  /* Compact ticket (creator discount): shorter, so it doesn't crowd the side column */
+  .kkco-tix.compact{--stub:68px}
+  .kkco-tix.compact .kkco-tix-stub{padding:10px 4px}
+  .kkco-tix.compact .kkco-tix-stub .amt{font-size:28px}
+  .kkco-tix.compact .kkco-tix-stub .off{font-size:10px}
+  .kkco-tix.compact .kkco-tix-body{padding:10px 14px 11px 14px}
+  .kkco-tix.compact .kkco-tix-body small{font-size:10px;letter-spacing:.12em}
+  .kkco-tix.compact .kkco-tix-body b{font-size:18px;margin-top:2px}
+  .kkco-tix.compact .kkco-tix-body em{margin-top:4px;font-size:12px}
+  .kkco-tix.compact .kkco-tix-meta{margin-top:5px}
+  .kkco-tix.compact .kkco-tix-x{top:8px;right:10px;font-size:11px}
+  .kkco-tix.compact.has-x .kkco-tix-body{padding-right:70px}
   @keyframes kkco-tix-in{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
   @media (max-width:420px){.kkco-tix{--stub:80px}.kkco-tix-stub .amt{font-size:32px}.kkco-tix-body b{font-size:19px}}
   @media (prefers-reduced-motion:reduce){.kkco-tix{animation:none}}
@@ -222,6 +234,20 @@ export const CHECKOUT_CSS = `
   .kkco-promo-row button{flex:none;min-width:84px;border:0;background:var(--ink);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:grid;place-items:center;transition:background .2s}
   .kkco-promo-row button:hover:not(:disabled){background:var(--green)}
   .kkco-promo-row button .kkco-spin{border-color:rgba(255,255,255,.35);border-top-color:#fff}
+
+  /* Creator code: the closed prompt, and the note when a known code gives no discount */
+  .kkco-cc-ask{display:grid;gap:2px;text-align:left}
+  .kkco-cc-ask small{font-size:12px;font-weight:600;color:var(--green)}
+  .kkco-promo-toggle .kkco-cc-ask{font-size:14px;line-height:1.3;transition:none}
+  .kkco-promo-toggle:hover .kkco-cc-ask{transform:none;color:inherit}
+  .kkco-cc{padding:14px 16px 16px}
+  .kkco-cc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .kkco-cc-head small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .kkco-cc-code{font-family:var(--mono);font-weight:700;letter-spacing:.08em;color:var(--ink)}
+  .kkco-cc-x{flex:none;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .kkco-cc-x:hover{color:var(--red)}
+  .kkco-cc-name{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.05;text-transform:uppercase}
+  .kkco-cc-why{margin:6px 0 0;padding-left:10px;border-left:3px solid var(--amber);font-size:14px;line-height:1.45;color:var(--muted)}
 
   /* Mobile summary toggle and step bar */
   .kkco-fold{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer}

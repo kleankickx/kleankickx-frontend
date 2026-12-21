@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
+import { sendOrderAttribution } from '../utils/tracking';
 
 // --- Helper function to build the discounts payload ---
 const buildDiscountsPayload = (summary) => {
@@ -41,6 +42,14 @@ const buildDiscountsPayload = (summary) => {
             amount: summary.promoDiscountAmount,
             promotion_id: summary.appliedPromotion.id,
             promotion_code: summary.appliedPromotion.code
+        });
+    }
+    if (summary.canUseKrew && summary.creatorOffer) {
+        // The server checks the code or link again and works out the amount.
+        appliedDiscounts.push({
+            type: "krew",
+            code: summary.creatorOffer.code,
+            click_id: summary.creatorOffer.click_id || null,
         });
     }
     return appliedDiscounts.length > 0 ? appliedDiscounts : null;
@@ -158,7 +167,7 @@ export const usePlaceOrder = (
         }
     }, [baseURL, logout, navigate, setAccessToken, setRefreshToken]);
 
-    const handlePayment = useCallback(async (summary, cart, phoneNumber, delivery, pickup, useSame, pickupTime, isSelfHandled = false, heardAbout = '') => {
+    const handlePayment = useCallback(async (summary, cart, phoneNumber, delivery, pickup, useSame, pickupTime, isSelfHandled = false, heardAbout = '', creatorCode = '') => {
         if (placingRef.current) return;
 
         setPlacing(true);
@@ -245,6 +254,8 @@ export const usePlaceOrder = (
                 try { localStorage.removeItem('kk_promo_code'); } catch { /* storage blocked */ }
                 
                 const orderRef = response.data.order_reference_code;
+                // The creator code or link behind this order, before leaving for Paystack.
+                await sendOrderAttribution(orderRef, { creatorCode });
                 
                 if (response.data.is_free_order) {
                     toast.success(response.data.message || "Order placed successfully!");

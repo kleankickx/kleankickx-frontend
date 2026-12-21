@@ -6,6 +6,7 @@ import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { useCartDrawer } from './CartDrawer';
 import { CartContext } from '../context/CartContext';
 import { AuthContext } from '../context/AuthContext';
+import useKrewNav from '../hooks/useKrewNav';
 import { toast } from 'react-toastify';
 import Logo from '../assets/logo2.webp';
 
@@ -88,6 +89,7 @@ const Navbar = () => {
   const { getCartItemCount, cartMeta, loading: cartLoading } = useContext(CartContext);
   const { openCart } = useCartDrawer();
   const { isAuthenticated, user, logout } = useContext(AuthContext);
+  const krew = useKrewNav(isAuthenticated);
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -194,11 +196,15 @@ const Navbar = () => {
     { to: '/account/hero', label: 'Climate hero', hint: 'Your level, shields and CO2e' },
     { to: '/account/vouchers', label: 'Vouchers', hint: 'Vouchers you bought or were given' },
     { to: '/referral-dashboard', label: 'Referrals', hint: 'Invite friends, earn rewards' },
+    ...(krew.isCreator ? [
+      { to: '/krew/dashboard', label: 'KleanKrew', hint: 'Your link, earnings and leaderboard' },
+    ] : []),
     { to: '/account', label: 'Account', hint: 'Overview, your details and password' },
   ];
   const accountExtras = [
     { to: '/account#details', label: 'Account details' },
     { to: '/redeem', label: 'Redeem a voucher' },
+    ...(krew.enabled && !krew.isCreator ? [{ to: '/krew', label: 'Join the KleanKrew' }] : []),
   ];
 
   // Desktop dropdown toggle (top nav bar)
