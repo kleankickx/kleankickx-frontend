@@ -126,6 +126,9 @@ export const usePlaceOrder = (
     }
 ) => {
     const [placing, setPlacing] = useState(false);
+    // Set the moment the order is saved: the checkout shows a 'taking you to payment' screen
+    // instead of the emptied cart while the browser leaves for Paystack (or the order page).
+    const [leaving, setLeaving] = useState(null); // null | 'paystack' | 'order'
     const placingRef = useRef(false);
 
     useEffect(() => {
@@ -235,6 +238,7 @@ export const usePlaceOrder = (
             const response = await api.post('/api/orders/', orderData);
 
             if (response.status === 201) {
+                setLeaving(response.data.is_free_order ? 'order' : 'paystack');
                 clearCart();
                 
                 localStorage.removeItem('cart_id');
@@ -292,6 +296,7 @@ export const usePlaceOrder = (
                     window.location.href = authUrl;
                     
                 } else {
+                    setLeaving(null);
                     toast.error('Order placed, but failed to get payment link.');
                     navigate('/orders/');
                     setPlacing(false);
@@ -327,5 +332,5 @@ export const usePlaceOrder = (
         setUseSame, setAppliedPromotion,
     ]);
 
-    return { placing, handlePayment };
+    return { placing, leaving, handlePayment };
 };

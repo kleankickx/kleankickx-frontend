@@ -295,7 +295,7 @@ const Checkout = () => {
 
 
   // Initialize the hook with all necessary dependencies
-  const { placing, handlePayment } = usePlaceOrder({
+  const { placing, leaving, handlePayment } = usePlaceOrder({
       user, navigate, logout, api, baseURL,
       setAccessToken, setRefreshToken, clearCart,
       setDelivery, setPickup, setDeliveryInputValue, setPickupInputValue,
@@ -575,6 +575,14 @@ const Checkout = () => {
                 <div className="kkco-skel" style={{ height: 70 }} />
                 <div className="kkco-skel" style={{ height: 280 }} />
               </div>
+            </div>
+          ) : leaving ? (
+            <div className="kkco-empty" role="status" aria-live="polite">
+              <span className="kkco-spin" aria-hidden="true" style={{ width: 32, height: 32, marginBottom: 16 }} />
+              <h2>{leaving === 'paystack' ? 'Taking you to Paystack…' : 'Opening your order…'}</h2>
+              <p>{leaving === 'paystack'
+                ? 'Your order is saved. Paystack’s secure payment page is opening, so please don’t close this tab.'
+                : 'Your order is placed.'}</p>
             </div>
           ) : cart.length === 0 ? (
             <div className="kkco-empty">
